@@ -6,6 +6,9 @@ AI investigates, code checks, people approve, and the reports for the bank and t
 This is a hackathon prototype by Team Shadow Monarch (Chiranjeet Mishra) for the Paytm Build for India AI Hackathon, Bengaluru.
 It uses made-up data, it is not a Paytm product, and it sends nothing to any bank, 1930 or Paytm.
 
+[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (2 min 37 s, narrated, with captions).
+It shows recorded Gemini runs.
+
 ## Run it
 
 You need Python 3.10 or later and nothing else.
