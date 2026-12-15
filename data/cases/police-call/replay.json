@@ -1,0 +1,232 @@
+{
+ "case": "police-call",
+ "model": "gemini-3.5-flash-lite",
+ "turns": [
+  {
+   "parts": [
+    {
+     "text": "TRANSCRIPT: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।\nSCREENSHOT: The screenshot shows a chat with an unknown number threatening arrest over a parcel containing drugs and demanding ₹18,000 to close the case.",
+     "thoughtSignature": "EqQBCqEBAVjVB3sdnAfjK5+YYiK4WT3syFA13iokMCScwOltkDi/4MVOC5jmp58ZzJeQL8qT9BMtckWVZUd1dzeOw8uFu/bYdma+Lnm4PSDl4GPIWntFWeSMNeEb4JwK88RrZ24YlDdv3o9igahdyM/Jc/F4TtaGd0DfOjrhFRUC4nh1sJZZROXjIPZhEW1mYLIePmT4PhBNNoHjtEFH034LO1cs238="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "list_payments",
+      "args": {
+       "to_date": "2027-01-05",
+       "from_date": "2027-01-05"
+      },
+      "id": "call_4512604806913494885"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3u8qN7zLooH7XoxS8XTRruSsWW/1dj0jPAaqD1527kWRhPjJOHNrEtiP2xc+6giR4o95dOcY+0vaKGKDakS9qsZ+22mPYAjjgvUd6M0mEs08jd72LvR2SptkOZwJrN2qzhU71aUxM7Ly9ZOlp9jF+Ox2vy3PZB6njzS5yY/8JyjKoRYzXO090oPZMmn25G6QbD/2cGchFZOFdIIcA=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payment",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_2859624503573235285"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3u9D0rZoc6VmB33zVrP3kblSrmEJR1IeLdopurGRVixbVJsmsbgZqU1x3vm7vnN1CvJYkybLsmor+4z4Kck5xBzNjt+Kwfn7LLzFvSHN4DbDWVLEysJ4KY2MPu21GxXOs/U8rkYR/syluLYad4mFlvRpgOWnp0cERST1GO4jhsfD+IfYxWSUWEC9Sl5GIZOkRMffbvTBGZeQjTUSA=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payee",
+      "args": {
+       "payee_id": "PYE-310"
+      },
+      "id": "call_16062521338471886349"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3sb/3dkoeTxwvdGSMV/cxfcgtMkhes726e9CDqL+6oYGuAZJMUCXAgJpYODUuLZETqsA8gTsDXjfYxeVza0RO/GSrD9F9ylAo+5ORyEEWtHah0AGxJt4f1ejvVKv4vyMcuhZeW52ZdcqbrG3lsZjVKQKWK8h/WHX1q8xFBJc7v8UnU9NEVaxJhXowf3hrVIF1wJKDKp59lb6ZRi/g=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_app_session",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_15293971259920963592"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3t4G7q9zUuY2jj2bfK88VP61XoKJGAy8qA4ZG8EFBomqlHTXad+QRjgzivyXjaOigf9sWB02bt0MMuj82mSnRPeSnsFvdnK0XInKnvU6U5Md3nexngZE9gyQa3ac5Pw/Qhq6ImBQ7aQzdL+i3uszgTCe+gVO7BZspy4UsDu9fbyDnTY/Yxpn+67NEqV/bh7xxjl/rBcth+1L+2Kzg=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_order",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_11361502582046964607"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3v2XIF8HTwsWQw11mmhrVxgIdLl7rzHaq/KQkaypp9mlOs+rItOlKc9vjKNhoL9MkpjH0HzAUJcVQg+DUWKh75IZel0T97Gprt/BcXuIigoKMjuWMsZR8tbaPM9qEhAgo3nq7i8P3DubokyfT0+lIz6O/LLYL/jtZUIM+mHgqXyAsx61yohJ81CzQfsmpielYTX0VVOR2YQqAH0cw=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "category_evidence": {
+        "why_hi": "आपको गिरफ्तार करने की धमकी दी गई थी यदि आपने भुगतान नहीं किया।",
+        "quote": "आपको गिरफ्तार किया जाएगा।",
+        "why_en": "You were threatened with arrest if you did not make the payment.",
+        "source": "voice"
+       },
+       "occurred_at": "2027-01-05T16:42:00+05:30",
+       "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+       "facts": [
+        {
+         "text_hi": "आपने बताया कि आपको एक कॉल आया जिसमें कहा गया कि आपके नाम के पार्सल में नशे का सामान है और आपको गिरफ्तार किया जाएगा।",
+         "text_en": "You stated you received a call claiming a parcel in your name contained drugs and you would be arrested.",
+         "source": "voice",
+         "quote": "आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।"
+        },
+        {
+         "source": "screenshot",
+         "text_en": "The screenshot shows a demand for ₹18,000 as a verification amount to close the case.",
+         "text_hi": "स्क्रीनशॉट में केस बंद करने के लिए सत्यापन राशि के रूप में ₹18,000 की मांग दिखाई गई है।",
+         "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga."
+        },
+        {
+         "text_en": "You paid ₹18,000 to R K Services.",
+         "text_hi": "आपने आर के सर्विसेज को ₹18,000 का भुगतान किया।",
+         "quote": "amount_inr=18000",
+         "source": "record",
+         "ref": "PAY-7001"
+        },
+        {
+         "ref": "PAY-7001",
+         "source": "record",
+         "quote": "occurred_at=2027-01-05T16:42:00+05:30",
+         "text_hi": "भुगतान 5 जनवरी 2027 को शाम 4:42 बजे हुआ था।",
+         "text_en": "The payment occurred on 5 January 2027 at 4:42 pm."
+        },
+        {
+         "quote": "call_active_during_payment=true",
+         "text_hi": "भुगतान के दौरान एक फोन कॉल चल रही थी।",
+         "text_en": "An active phone call was ongoing during the payment.",
+         "ref": "SES-9001",
+         "source": "record"
+        },
+        {
+         "source": "record",
+         "quote": "previous_payments_by_customer=0",
+         "ref": "PYE-310",
+         "text_hi": "इस प्राप्तकर्ता को यह आपका पहला भुगतान था।",
+         "text_en": "This was your first payment to this payee."
+        }
+       ],
+       "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.",
+       "summary_hi": "आपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।",
+       "amount_inr": 18000,
+       "category": "coercion",
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_4099319747110864709"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3uTaIhNSElu3PjZKQmV+guP7RS5Vt2nvpJME544sWX0AmgYhUGADDrRg3ZKvtaKZF0oN4f0agS28ujZqE1m32CCbxCXCGj1fLS29hB695p8KPCEpFrn7CDFyr8KQakGJFlK23myAHPLBcGFZhxxeKZd2pGS0iF3m6wZF5ntBtIuwDzmiwddHmEOmuHUSETjyWRK0Y7L1Aa44h/m9g=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "amount_inr": 18000,
+       "facts": [
+        {
+         "ref": "",
+         "text_en": "You stated you received a call claiming a parcel in your name contained drugs and you would be arrested.",
+         "quote": "आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।",
+         "text_hi": "आपने बताया कि आपको एक कॉल आया जिसमें कहा गया कि आपके नाम के पार्सल में नशे का सामान है और आपको गिरफ्तार किया जाएगा।",
+         "source": "voice"
+        },
+        {
+         "text_hi": "स्क्रीनशॉट में केस बंद करने के लिए सत्यापन राशि के रूप में ₹18,000 की मांग दिखाई गई है।",
+         "source": "screenshot",
+         "text_en": "The screenshot shows a demand for ₹18,000 as a verification amount to close the case.",
+         "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga.",
+         "ref": ""
+        },
+        {
+         "quote": "amount_inr=18000",
+         "text_en": "You paid ₹18,000 to R K Services.",
+         "text_hi": "आपने आर के सर्विसेज को ₹18,000 का भुगतान किया।",
+         "source": "record",
+         "ref": "PAY-7001"
+        },
+        {
+         "text_hi": "भुगतान 5 जनवरी 2027 को शाम 4:42 बजे हुआ था।",
+         "source": "record",
+         "text_en": "The payment occurred on 5 January 2027 at 4:42 pm.",
+         "ref": "PAY-7001",
+         "quote": "occurred_at=2027-01-05T16:42:00+05:30"
+        },
+        {
+         "text_hi": "भुगतान के दौरान एक फोन कॉल चल रही थी।",
+         "text_en": "An active phone call was ongoing during the payment.",
+         "ref": "SES-9001",
+         "source": "record",
+         "quote": "call_active_during_payment=true"
+        },
+        {
+         "source": "record",
+         "quote": "previous_payments_by_customer=0",
+         "ref": "PYE-310",
+         "text_en": "This was your first payment to this payee.",
+         "text_hi": "इस प्राप्तकर्ता को यह आपका पहला भुगतान था।"
+        }
+       ],
+       "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+       "payment_id": "PAY-7001",
+       "category": "coercion",
+       "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.",
+       "summary_hi": "आपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।",
+       "occurred_at": "2027-01-05T16:42:00+05:30",
+       "category_evidence": {
+        "why_en": "You were threatened with arrest if you did not make the payment.",
+        "quote": "आपको गिरफ्तार किया जाएगा।",
+        "why_hi": "आपको गिरफ्तार करने की धमकी दी गई थी यदि आपने भुगतान नहीं किया।",
+        "source": "voice"
+       }
+      },
+      "id": "call_483912988837949229"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3vZqTUBMsGKohwsRJV/k0p0m4TFMyo3f5tb18r+FwB2jGAbOQM6JSO0zOTDoDybUpqUEGa7WZCrfoQCCnecDM1sReLi6ri9aHUsribzqlBcR93iqds10VNb2PyDcsVCXBpRahNkG8MMJOn4xI+63PugdfmGiB5Yau0XpbqON0Y5W/6nMI4Rlc1zwS8CLtKFCTmGSmMRivK6pT8feg=="
+    }
+   ],
+   "role": "model"
+  }
+ ],
+ "answers": []
+}
