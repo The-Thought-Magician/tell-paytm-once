@@ -457,12 +457,17 @@ function buildTrack(run) {
   if (state.built.has(key)) return;
   state.built.add(key);
   fillTrace("how-track", run);
-  const body = $("tracker").tBodies[0]; body.replaceChildren();
+  const tbl = $("tracker");
+  tbl.setAttribute("role", "table");
+  tbl.tHead.setAttribute("role", "rowgroup");
+  for (const tr of tbl.tHead.rows) { tr.setAttribute("role", "row"); for (const th of tr.cells) th.setAttribute("role", "columnheader"); }
+  const body = tbl.tBodies[0]; body.setAttribute("role", "rowgroup"); body.replaceChildren();
   for (const t of run.tracker || []) {
     const due = str(t.due).slice(0, 10);
-    body.append(h("tr", {},
-      h("td", {}, str(t.label)), h("td", {}, str(t.ref)), h("td", {}, due),
-      h("td", {}, t.days_left == null ? "" : str(t.days_left)), h("td", {}, str(t.state))));
+    const cell = (label, text) => h("td", { role: "cell", "data-label": label }, text);
+    body.append(h("tr", { role: "row" },
+      cell("Item", str(t.label)), cell("Reference", str(t.ref)), cell("Due", due),
+      cell("Days left", t.days_left == null ? "" : str(t.days_left)), cell("State", str(t.state))));
   }
   const full = str(run.case_hash);
   const hash = $("hash");

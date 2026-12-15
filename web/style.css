@@ -58,6 +58,7 @@ button.primary:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px 
 input[type=text], textarea {
   width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
 }
+input[type=file] { min-height: 44px; }
 label { display: block; font-weight: 600; margin: 8px 0 4px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .sticky { position: sticky; bottom: 0; z-index: 2; border-top: 3px solid var(--ink); box-shadow: 0 -6px 12px rgba(0, 0, 0, .12); }
@@ -91,7 +92,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
 .trace .kind { display: inline-block; font-weight: 700; font-size: 1rem; margin-right: 6px; }
 .trace .text { font-size: 1rem; }
 .record { margin-top: 4px; }
-.record summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.record summary { cursor: pointer; font-weight: 600; min-height: 44px; }
 .record-lines { padding: 4px 0 4px 12px; font-size: 0.9375rem; color: var(--muted); overflow-wrap: anywhere; }
 .check-lines { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.9375rem; }
 .check-lines li { padding: 2px 0; border: 0; font-size: inherit; overflow-wrap: anywhere; }
@@ -153,6 +154,20 @@ code { font-family: ui-monospace, monospace; font-size: 1rem; background: #eef1f
   h1 { font-size: 1.25rem; }
   button { width: 100%; }
   .actions > button { margin-right: 0; }
+  .actions { display: flex; flex-wrap: wrap; column-gap: 8px; padding: 8px 12px; }
+  .actions > button, .actions .row > button { flex: 1 1 0; }
+  .actions > label { margin: 0; align-self: center; }
+  .actions > input { flex: 1 1 120px; min-width: 0; }
+  .actions > .row, .actions > #wrong-box { flex-basis: 100%; }
+  #inv-shot { max-height: 140px; }
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tr { border-bottom: 2px solid var(--ink); padding: 6px 0; }
+  td { position: relative; border: 0; padding: 3px 0 3px 104px; overflow-wrap: anywhere; }
+  td:empty { display: none; }
+  td::before { content: attr(data-label); position: absolute; left: 0; font-weight: 600; color: var(--muted); }
+  td:first-child { padding-left: 0; font-weight: 700; }
+  td:first-child::before { content: none; }
   .error { flex-direction: column; align-items: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
