@@ -28,5 +28,10 @@ const START = /^(You made a payment of [^ ]+ to|You paid [^ ]+ to)/;
 export function belief(summary: string): string {
   const first = summary.split(". ")[0].replace(/\.$/, "");
   const swapped = START.test(first) ? first.replace(START, "Meena Devi paid") : first.replace(/^You /, "Meena Devi ");
-  return `${swapped}.`;
+  const third = swapped
+    .replace(/\byour\b/g, "her")
+    .replace(/\byou were\b/g, "she was")
+    .replace(/\b(to|for|from|with|at|by|told|asked|threatened|called|scared|forced|tricked|convinced|owed|gave|sent) you\b/g, "$1 her")
+    .replace(/\byou\b/g, "she");
+  return `${third}.`;
 }
