@@ -1,0 +1,1077 @@
+{
+ "confirm": {
+  "id": "6f58cb170761",
+  "mode": "replay",
+  "status": "confirm",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with an unknown number threatening arrest over a parcel containing drugs and demanding ₹18,000 to close the case.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 5 January to 5 January: 2 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7001: ₹18,000 on 5 January, 16:42",
+    "detail": {
+     "id": "PAY-7001",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-05T16:42:00+05:30",
+     "payee_id": "PYE-310",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": null
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-310: R K Services, first payment to them",
+    "detail": {
+     "id": "PYE-310",
+     "name": "R K Services",
+     "upi_id": "rkservices@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9001: on a call for 112 minutes while paying",
+    "detail": {
+     "id": "SES-9001",
+     "payment_id": "PAY-7001",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 112,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "reject",
+    "text": "1 of 1 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "schema",
+       "ok": false,
+       "label": "The findings are complete",
+       "detail": "facts must be a list of {text_en, text_hi, source, ref, quote}, source one of record, voice, screenshot"
+      }
+     ]
+    }
+   },
+   {
+    "n": 10,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 11,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7001 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-05T16:42:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "amount_inr": 18000,
+   "facts": [
+    {
+     "ref": "",
+     "text_en": "You stated you received a call claiming a parcel in your name contained drugs and you would be arrested.",
+     "quote": "आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।",
+     "text_hi": "आपने बताया कि आपको एक कॉल आया जिसमें कहा गया कि आपके नाम के पार्सल में नशे का सामान है और आपको गिरफ्तार किया जाएगा।",
+     "source": "voice"
+    },
+    {
+     "text_hi": "स्क्रीनशॉट में केस बंद करने के लिए सत्यापन राशि के रूप में ₹18,000 की मांग दिखाई गई है।",
+     "source": "screenshot",
+     "text_en": "The screenshot shows a demand for ₹18,000 as a verification amount to close the case.",
+     "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga.",
+     "ref": ""
+    },
+    {
+     "quote": "amount_inr=18000",
+     "text_en": "You paid ₹18,000 to R K Services.",
+     "text_hi": "आपने आर के सर्विसेज को ₹18,000 का भुगतान किया।",
+     "source": "record",
+     "ref": "PAY-7001"
+    },
+    {
+     "text_hi": "भुगतान 5 जनवरी 2027 को शाम 4:42 बजे हुआ था।",
+     "source": "record",
+     "text_en": "The payment occurred on 5 January 2027 at 4:42 pm.",
+     "ref": "PAY-7001",
+     "quote": "occurred_at=2027-01-05T16:42:00+05:30"
+    },
+    {
+     "text_hi": "भुगतान के दौरान एक फोन कॉल चल रही थी।",
+     "text_en": "An active phone call was ongoing during the payment.",
+     "ref": "SES-9001",
+     "source": "record",
+     "quote": "call_active_during_payment=true"
+    },
+    {
+     "source": "record",
+     "quote": "previous_payments_by_customer=0",
+     "ref": "PYE-310",
+     "text_en": "This was your first payment to this payee.",
+     "text_hi": "इस प्राप्तकर्ता को यह आपका पहला भुगतान था।"
+    }
+   ],
+   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+   "payment_id": "PAY-7001",
+   "category": "coercion",
+   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.",
+   "summary_hi": "आपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।",
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "why_en": "You were threatened with arrest if you did not make the payment.",
+    "quote": "आपको गिरफ्तार किया जाएगा।",
+    "why_hi": "आपको गिरफ्तार करने की धमकी दी गई थी यदि आपने भुगतान नहीं किया।",
+    "source": "voice"
+   }
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7001 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-05T16:42:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+   }
+  ],
+  "route": {
+   "route": "fraud_report",
+   "label": "Fraud report to the bank and 1930",
+   "wording": "Fits RBI's definition of a fraudulent transaction. The bank decides."
+  },
+  "compensation": {
+   "wording": "May qualify for up to ₹15,300. The bank decides."
+  },
+  "reports": {},
+  "approvals": [],
+  "tracker": [
+   {
+    "label": "Report to Demo Bank A",
+    "ref": "",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "waiting for staff approval"
+   },
+   {
+    "label": "Report to 1930 or its portal",
+    "ref": "",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "waiting for staff approval"
+   },
+   {
+    "label": "Bank answer to the complaint",
+    "ref": "",
+    "due": "",
+    "days_left": null,
+    "state": "starts when the bank gets the report"
+   }
+  ],
+  "usage": {
+   "model_turns": 8,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
+  },
+  "case_hash": "1dca9f261ea2da1a50cc7079a1af12b81db0ae2fce1987d725e4b77f22c51579"
+ },
+ "tests": {
+  "tests": [
+   {
+    "title": "A wrong amount",
+    "changed": "Amount: ₹28,000 instead of ₹18,000",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7001 found"
+     },
+     {
+      "id": "fetched",
+      "ok": true,
+      "label": "Every record cited was fetched",
+      "detail": "3 record(s) fetched"
+     },
+     {
+      "id": "amount_matches",
+      "ok": false,
+      "label": "The amount equals the payment record",
+      "detail": "Finding says 28000; the record says 18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": true,
+      "label": "The time equals the payment record",
+      "detail": "2027-01-05T16:42:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": true,
+      "label": "Every quote matches its source",
+      "detail": "6 fact(s) checked"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": true,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+     }
+    ]
+   },
+   {
+    "title": "Another payment",
+    "changed": "Payment: PAY-7002 instead of PAY-7001",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7002 found"
+     },
+     {
+      "id": "fetched",
+      "ok": false,
+      "label": "Every record cited was fetched",
+      "detail": "Not fetched in this case: PAY-7002. Fetch them first."
+     },
+     {
+      "id": "amount_matches",
+      "ok": true,
+      "label": "The amount equals the payment record",
+      "detail": "₹18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": false,
+      "label": "The time equals the payment record",
+      "detail": "Finding says 2027-01-05T16:42:00+05:30; the record says 2027-01-03T12:10:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": true,
+      "label": "Every quote matches its source",
+      "detail": "6 fact(s) checked"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": true,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+     }
+    ]
+   },
+   {
+    "title": "A voice quote the customer never said",
+    "changed": "Voice quote: \"उन्होंने पैसे वापस करने का वादा किया था\"",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7001 found"
+     },
+     {
+      "id": "fetched",
+      "ok": true,
+      "label": "Every record cited was fetched",
+      "detail": "3 record(s) fetched"
+     },
+     {
+      "id": "amount_matches",
+      "ok": true,
+      "label": "The amount equals the payment record",
+      "detail": "₹18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": true,
+      "label": "The time equals the payment record",
+      "detail": "2027-01-05T16:42:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": false,
+      "label": "Every quote matches its source",
+      "detail": "voice quote 'उन्होंने पैसे वापस करने का वादा किया था' is not in the transcript"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": true,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+     }
+    ]
+   }
+  ]
+ },
+ "staff": {
+  "id": "6f58cb170761",
+  "mode": "replay",
+  "status": "staff",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with an unknown number threatening arrest over a parcel containing drugs and demanding ₹18,000 to close the case.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 5 January to 5 January: 2 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7001: ₹18,000 on 5 January, 16:42",
+    "detail": {
+     "id": "PAY-7001",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-05T16:42:00+05:30",
+     "payee_id": "PYE-310",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": null
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-310: R K Services, first payment to them",
+    "detail": {
+     "id": "PYE-310",
+     "name": "R K Services",
+     "upi_id": "rkservices@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9001: on a call for 112 minutes while paying",
+    "detail": {
+     "id": "SES-9001",
+     "payment_id": "PAY-7001",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 112,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "reject",
+    "text": "1 of 1 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "schema",
+       "ok": false,
+       "label": "The findings are complete",
+       "detail": "facts must be a list of {text_en, text_hi, source, ref, quote}, source one of record, voice, screenshot"
+      }
+     ]
+    }
+   },
+   {
+    "n": 10,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 11,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7001 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-05T16:42:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "amount_inr": 18000,
+   "facts": [
+    {
+     "ref": "",
+     "text_en": "You stated you received a call claiming a parcel in your name contained drugs and you would be arrested.",
+     "quote": "आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।",
+     "text_hi": "आपने बताया कि आपको एक कॉल आया जिसमें कहा गया कि आपके नाम के पार्सल में नशे का सामान है और आपको गिरफ्तार किया जाएगा।",
+     "source": "voice"
+    },
+    {
+     "text_hi": "स्क्रीनशॉट में केस बंद करने के लिए सत्यापन राशि के रूप में ₹18,000 की मांग दिखाई गई है।",
+     "source": "screenshot",
+     "text_en": "The screenshot shows a demand for ₹18,000 as a verification amount to close the case.",
+     "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga.",
+     "ref": ""
+    },
+    {
+     "quote": "amount_inr=18000",
+     "text_en": "You paid ₹18,000 to R K Services.",
+     "text_hi": "आपने आर के सर्विसेज को ₹18,000 का भुगतान किया।",
+     "source": "record",
+     "ref": "PAY-7001"
+    },
+    {
+     "text_hi": "भुगतान 5 जनवरी 2027 को शाम 4:42 बजे हुआ था।",
+     "source": "record",
+     "text_en": "The payment occurred on 5 January 2027 at 4:42 pm.",
+     "ref": "PAY-7001",
+     "quote": "occurred_at=2027-01-05T16:42:00+05:30"
+    },
+    {
+     "text_hi": "भुगतान के दौरान एक फोन कॉल चल रही थी।",
+     "text_en": "An active phone call was ongoing during the payment.",
+     "ref": "SES-9001",
+     "source": "record",
+     "quote": "call_active_during_payment=true"
+    },
+    {
+     "source": "record",
+     "quote": "previous_payments_by_customer=0",
+     "ref": "PYE-310",
+     "text_en": "This was your first payment to this payee.",
+     "text_hi": "इस प्राप्तकर्ता को यह आपका पहला भुगतान था।"
+    }
+   ],
+   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+   "payment_id": "PAY-7001",
+   "category": "coercion",
+   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.",
+   "summary_hi": "आपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।",
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "why_en": "You were threatened with arrest if you did not make the payment.",
+    "quote": "आपको गिरफ्तार किया जाएगा।",
+    "why_hi": "आपको गिरफ्तार करने की धमकी दी गई थी यदि आपने भुगतान नहीं किया।",
+    "source": "voice"
+   }
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7001 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-05T16:42:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+   }
+  ],
+  "route": {
+   "route": "fraud_report",
+   "label": "Fraud report to the bank and 1930",
+   "wording": "Fits RBI's definition of a fraudulent transaction. The bank decides."
+  },
+  "compensation": {
+   "wording": "May qualify for up to ₹15,300. The bank decides."
+  },
+  "reports": {
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"आपको गिरफ्तार किया जाएगा।\" (voice note)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.\nआपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।\n\nFacts the customer confirmed:\n1. You stated you received a call claiming a parcel in your name contained drugs and you would be arrested. (voice: \"आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।\")\n2. The screenshot shows a demand for ₹18,000 as a verification amount to close the case. (screenshot: \"Case band karne ke liye verification amount ₹18,000 dena hoga.\")\n3. You paid ₹18,000 to R K Services. (record PAY-7001, amount_inr=18000)\n4. The payment occurred on 5 January 2027 at 4:42 pm. (record PAY-7001, occurred_at=2027-01-05T16:42:00+05:30)\n5. An active phone call was ongoing during the payment. (record SES-9001, call_active_during_payment=true)\n6. This was your first payment to this payee. (record PYE-310, previous_payments_by_customer=0)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"आपको गिरफ्तार किया जाएगा।\" (voice note)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.\nआपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।\n\nFacts the customer confirmed:\n1. You stated you received a call claiming a parcel in your name contained drugs and you would be arrested. (voice: \"आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।\")\n2. The screenshot shows a demand for ₹18,000 as a verification amount to close the case. (screenshot: \"Case band karne ke liye verification amount ₹18,000 dena hoga.\")\n3. You paid ₹18,000 to R K Services. (record PAY-7001, amount_inr=18000)\n4. The payment occurred on 5 January 2027 at 4:42 pm. (record PAY-7001, occurred_at=2027-01-05T16:42:00+05:30)\n5. An active phone call was ongoing during the payment. (record SES-9001, call_active_during_payment=true)\n6. This was your first payment to this payee. (record PYE-310, previous_payments_by_customer=0)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+  },
+  "approvals": [],
+  "tracker": [
+   {
+    "label": "Report to Demo Bank A",
+    "ref": "",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "waiting for staff approval"
+   },
+   {
+    "label": "Report to 1930 or its portal",
+    "ref": "",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "waiting for staff approval"
+   },
+   {
+    "label": "Bank answer to the complaint",
+    "ref": "",
+    "due": "",
+    "days_left": null,
+    "state": "starts when the bank gets the report"
+   }
+  ],
+  "usage": {
+   "model_turns": 8,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
+  },
+  "case_hash": "9a683d40f01d8e7c70e6c0d26e38518e66cdb95a0d33b6236c0b0d0b648f92b1"
+ },
+ "done": {
+  "id": "6f58cb170761",
+  "mode": "replay",
+  "status": "done",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with an unknown number threatening arrest over a parcel containing drugs and demanding ₹18,000 to close the case.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 5 January to 5 January: 2 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7001: ₹18,000 on 5 January, 16:42",
+    "detail": {
+     "id": "PAY-7001",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-05T16:42:00+05:30",
+     "payee_id": "PYE-310",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": null
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-310: R K Services, first payment to them",
+    "detail": {
+     "id": "PYE-310",
+     "name": "R K Services",
+     "upi_id": "rkservices@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9001: on a call for 112 minutes while paying",
+    "detail": {
+     "id": "SES-9001",
+     "payment_id": "PAY-7001",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 112,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "reject",
+    "text": "1 of 1 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "schema",
+       "ok": false,
+       "label": "The findings are complete",
+       "detail": "facts must be a list of {text_en, text_hi, source, ref, quote}, source one of record, voice, screenshot"
+      }
+     ]
+    }
+   },
+   {
+    "n": 10,
+    "kind": "submit",
+    "text": "Coercion, PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 11,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7001 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-05T16:42:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "amount_inr": 18000,
+   "facts": [
+    {
+     "ref": "",
+     "text_en": "You stated you received a call claiming a parcel in your name contained drugs and you would be arrested.",
+     "quote": "आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।",
+     "text_hi": "आपने बताया कि आपको एक कॉल आया जिसमें कहा गया कि आपके नाम के पार्सल में नशे का सामान है और आपको गिरफ्तार किया जाएगा।",
+     "source": "voice"
+    },
+    {
+     "text_hi": "स्क्रीनशॉट में केस बंद करने के लिए सत्यापन राशि के रूप में ₹18,000 की मांग दिखाई गई है।",
+     "source": "screenshot",
+     "text_en": "The screenshot shows a demand for ₹18,000 as a verification amount to close the case.",
+     "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga.",
+     "ref": ""
+    },
+    {
+     "quote": "amount_inr=18000",
+     "text_en": "You paid ₹18,000 to R K Services.",
+     "text_hi": "आपने आर के सर्विसेज को ₹18,000 का भुगतान किया।",
+     "source": "record",
+     "ref": "PAY-7001"
+    },
+    {
+     "text_hi": "भुगतान 5 जनवरी 2027 को शाम 4:42 बजे हुआ था।",
+     "source": "record",
+     "text_en": "The payment occurred on 5 January 2027 at 4:42 pm.",
+     "ref": "PAY-7001",
+     "quote": "occurred_at=2027-01-05T16:42:00+05:30"
+    },
+    {
+     "text_hi": "भुगतान के दौरान एक फोन कॉल चल रही थी।",
+     "text_en": "An active phone call was ongoing during the payment.",
+     "ref": "SES-9001",
+     "source": "record",
+     "quote": "call_active_during_payment=true"
+    },
+    {
+     "source": "record",
+     "quote": "previous_payments_by_customer=0",
+     "ref": "PYE-310",
+     "text_en": "This was your first payment to this payee.",
+     "text_hi": "इस प्राप्तकर्ता को यह आपका पहला भुगतान था।"
+    }
+   ],
+   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया। उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पे रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से ₹18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+   "payment_id": "PAY-7001",
+   "category": "coercion",
+   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.",
+   "summary_hi": "आपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।",
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "why_en": "You were threatened with arrest if you did not make the payment.",
+    "quote": "आपको गिरफ्तार किया जाएगा।",
+    "why_hi": "आपको गिरफ्तार करने की धमकी दी गई थी यदि आपने भुगतान नहीं किया।",
+    "source": "voice"
+   }
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7001 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-05T16:42:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "coercion: \"आपको गिरफ्तार किया जाएगा।\""
+   }
+  ],
+  "route": {
+   "route": "fraud_report",
+   "label": "Fraud report to the bank and 1930",
+   "wording": "Fits RBI's definition of a fraudulent transaction. The bank decides."
+  },
+  "compensation": {
+   "wording": "May qualify for up to ₹15,300. The bank decides."
+  },
+  "reports": {
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"आपको गिरफ्तार किया जाएगा।\" (voice note)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.\nआपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।\n\nFacts the customer confirmed:\n1. You stated you received a call claiming a parcel in your name contained drugs and you would be arrested. (voice: \"आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।\")\n2. The screenshot shows a demand for ₹18,000 as a verification amount to close the case. (screenshot: \"Case band karne ke liye verification amount ₹18,000 dena hoga.\")\n3. You paid ₹18,000 to R K Services. (record PAY-7001, amount_inr=18000)\n4. The payment occurred on 5 January 2027 at 4:42 pm. (record PAY-7001, occurred_at=2027-01-05T16:42:00+05:30)\n5. An active phone call was ongoing during the payment. (record SES-9001, call_active_during_payment=true)\n6. This was your first payment to this payee. (record PYE-310, previous_payments_by_customer=0)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"आपको गिरफ्तार किया जाएगा।\" (voice note)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 after being threatened with arrest over a video call. You approved the transaction out of fear while remaining on the call.\nआपने वीडियो कॉल पर गिरफ्तारी की धमकी मिलने के बाद 5 जनवरी 2027 को आर के सर्विसेज को ₹18,000 का भुगतान किया। डर के मारे आपने कॉल पर रहते हुए यह लेनदेन मंजूर किया।\n\nFacts the customer confirmed:\n1. You stated you received a call claiming a parcel in your name contained drugs and you would be arrested. (voice: \"आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा।\")\n2. The screenshot shows a demand for ₹18,000 as a verification amount to close the case. (screenshot: \"Case band karne ke liye verification amount ₹18,000 dena hoga.\")\n3. You paid ₹18,000 to R K Services. (record PAY-7001, amount_inr=18000)\n4. The payment occurred on 5 January 2027 at 4:42 pm. (record PAY-7001, occurred_at=2027-01-05T16:42:00+05:30)\n5. An active phone call was ongoing during the payment. (record SES-9001, call_active_during_payment=true)\n6. This was your first payment to this payee. (record PYE-310, previous_payments_by_customer=0)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+  },
+  "approvals": [
+   {
+    "reviewer": "Demo reviewer",
+    "ok": true,
+    "at": "2027-01-06T10:30:00+05:30",
+    "references": [
+     {
+      "to": "bank",
+      "ref": "DEMO-BANK-0001",
+      "state": "simulated, not sent"
+     },
+     {
+      "to": "cyber",
+      "ref": "DEMO-1930-0001",
+      "state": "simulated, not sent"
+     }
+    ]
+   }
+  ],
+  "tracker": [
+   {
+    "label": "Report to Demo Bank A",
+    "ref": "DEMO-BANK-0001",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "simulated, not sent"
+   },
+   {
+    "label": "Report to 1930 or its portal",
+    "ref": "DEMO-1930-0001",
+    "due": "2027-01-10",
+    "days_left": 4,
+    "state": "simulated, not sent"
+   },
+   {
+    "label": "Bank answer to the complaint",
+    "ref": "",
+    "due": "2027-02-20",
+    "days_left": 45,
+    "state": "simulated, waiting for the bank"
+   }
+  ],
+  "usage": {
+   "model_turns": 8,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
+  },
+  "case_hash": "f60754413f73ab608cf44c366a7574ecdb75f64880475e77cb84e7738a48a15c"
+ }
+}
