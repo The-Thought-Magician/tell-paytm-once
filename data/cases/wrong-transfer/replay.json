@@ -5,8 +5,8 @@
   {
    "parts": [
     {
-     "text": "TRANSCRIPT: नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\n\nSCREENSHOT: The screenshot shows chat messages where someone asks to return money sent by mistake, and the recipient agrees and sends ₹9,500 back.",
-     "thoughtSignature": "EqQBCqEBAVjVB3sVv5qgDGJRJqr14e0OZr9H9aHgB1VDxAPvj2MfX4fU+rxghGzYtD8iovItieWDF12Luyl1NaEFlE7Ps22Y2rfVF4v6luM8R4x18w0Xu39MxZbemDBBE8jFlhm6nst28MVVq/AKF6BKmjxNdDgF9nTDr62+E8aOJD2ykqetX64ILRBRxV7vlTXDwFC//0VRIqqXQ/fGwDwJYzIEzPs="
+     "text": "TRANSCRIPT: नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फ़ोन आया। उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\n\nSCREENSHOT: The screenshot shows a text chat where someone named Anil Verma asks to return Rs. 9,500 sent by mistake, and the customer replies they sent it.",
+     "thoughtSignature": "EqQBCqEBAVjVB3uH5sRvOgxeMu4VAQFYsFoW0GWWNoRIZ1vIhhBJh5PX6foWfAtcQBD6bx5csMsZJWIhu8UencIhzmIZ6il7nwCAN3DHxp28fjVjyz6PmGF8gve/1QbAcl7B06bk0JL7c4UkS+ieXnvskg6DtRUnpRdvZvYU/Ig0v2spj2m0XM06tIc6jCpPfbUj2xbiVUSfGD35ZH1HmV0RxSjp6Vc="
     }
    ],
    "role": "model"
@@ -17,12 +17,12 @@
      "functionCall": {
       "name": "list_payments",
       "args": {
-       "from_date": "2027-01-04",
-       "to_date": "2027-01-04"
+       "to_date": "2027-01-04",
+       "from_date": "2027-01-04"
       },
-      "id": "call_14127827902002062101"
+      "id": "call_4861738758085994389"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3vkwdG5EK5m/j63ifpjEemzP2uK56D+frteHT0zDL4nYVcsjIoB3h+83MbK2LgiJ0ilt8rK88pcs/BEI5rONVeTwPUGSc8wu2NfQZwvWzFjavooVRd0xIVeL4td0SCj71d5LIgqG2BZMSMusj5EPzYrkAmp2Y+Lj9sNSA3jNtPjnh5FA2yXhSBt4tJVH6YY3RD5UtsIVE+IrkU4dh4="
+     "thoughtSignature": "EqQBCqEBAVjVB3s1hUdaPkNQh9eRNLBWxuOOms98/6cqtNyNdLgnV45eRj9p7zWhdtxD2RE3u+sogpGsZZ9MLDRGHwCLxIhuhow2p1BbzizrXiKtfR7UIhuEkgV/0JQunwqkmXh651n+p2miOoD777hgYJHeSv/MSlwqCLwVPpCkaw4L4b7MdcxwuJjRK553r/3spV50BLKvqLk4qxjY5K5CbHS4tqQ="
     }
    ],
    "role": "model"
@@ -35,9 +35,9 @@
       "args": {
        "payment_id": "PAY-7003"
       },
-      "id": "call_11148252749435841901"
+      "id": "call_10606061039616570160"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3uqMFQmQ3ajdEqL8+IUIn9QBlMKtsWNxHLGmT5v3vaKoMdMsB/SqsB/8ZqpDESujJYubMfloPukSCXLnVmdetdm1dp2XbDwnmmBYAAMlZrjXEg5Q/2IBIuETDVrLSeVzxiezJScideKe2t81BKub77Ua006Sx6OXc4HtNvDQ3yXfWOx/zDj8t2STjPrnnzJ/9+2Qh9EUvPXLW9Yo3g="
+     "thoughtSignature": "EqQBCqEBAVjVB3v5X1m1//YQoq/0y2OK3EeWykWCuLogChAMBMdYlRc+u6zisYJWcTbOKLT4psoGfKMnH/Gn2rBK7rZSbjw6vCz5JUmJc9LsIkKSysH6llpc/NevyowE0dJ4C5XXewE0Szb5XwNuwLD0dERbiD41fuA09LWXnjsvbKvpZ0dCTu+DSrw64kgC5NX+fecGM8TzaSi6Yv5ulGojQJxYV1w="
     }
    ],
    "role": "model"
@@ -50,9 +50,9 @@
       "args": {
        "payee_id": "PYE-331"
       },
-      "id": "call_7143126400750541495"
+      "id": "call_2099039011454834188"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3sO+byc+IT752Z5hTT5B2sy5S/kbdeS8/STl3Z82QUosMcwdeFRozwSpmaSLRds1vPfFn9bMOMqeiNE1YeBxirfY3YTavAj1p/ccqK7P43IblA5Fo+Fd9cKUFMmJIURwF7QToGmYgIJOfNjMEPubd8JV0DyFH3F1tuvL/RPyxJXSJw3xck6oryn3OAKoTya8toSt0e0NT7BPrjsgJ4="
+     "thoughtSignature": "EqQBCqEBAVjVB3t1cWr+4gSfQmZDeSiIT0DKtHVQkxSrc6k5RIOMeCWeW30xVYGVYxtbGfjZHu+mLZhTfySyZfDScbfJwlLYX70g0Xb516+uQ7L+D5VL6Pfgxm0CUBUtwH/MPOy7SeIVm/cPP9UxUOfIpyKnFoKOYvi7eFwA2HPy7jCuZR43lXSSKyW+D0JPFYDlWx35YFBBpZK0RASD3ovfwbE4CVY="
     }
    ],
    "role": "model"
@@ -65,67 +65,9 @@
       "args": {
        "payment_id": "PAY-7003"
       },
-      "id": "call_17427852831321840323"
+      "id": "call_12069092427788080580"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3s1j7ZQUmrq4IqX0l9vk1R7ILWQZGfRU6SmJZy7P6Bc7QfqfNAzuPvjjsV2v9uR1Xd0XmG0HFYcPa21bvBNNTbrClJzg0YTqGkuNviHimRqpUdh/TtSdWZDBDHBxrtopGZzR/GAmv6mLaP42rDrrdkppy3F3ewWV7TudUcrh0qBjgjVZFdFoMMu/3ews2Z/QziOs7UI/LR/ZWhyq1c="
-    }
-   ],
-   "role": "model"
-  },
-  {
-   "parts": [
-    {
-     "functionCall": {
-      "name": "submit_findings",
-      "args": {
-       "facts": [
-        {
-         "text_en": "You stated that someone called you on the evening of 4 January.",
-         "quote": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया",
-         "text_hi": "आपने बताया कि 4 जनवरी की शाम को आपके पास एक फोन आया था।",
-         "ref": "",
-         "source": "voice"
-        },
-        {
-         "text_hi": "स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें दावा किया गया है कि गलती से आपके खाते में पैसे भेज दिए गए थे।",
-         "source": "screenshot",
-         "ref": "",
-         "quote": "Madam, galti se aapke account me paise chale gaye.",
-         "text_en": "The screenshot shows a message claiming money was sent to your account by mistake."
-        },
-        {
-         "text_en": "You transferred ₹9,500 on 4 January at 7:05 pm.",
-         "ref": "PAY-7003",
-         "quote": "amount_inr=9500",
-         "text_hi": "आपने 4 जनवरी को शाम 7:05 बजे ₹9,500 ट्रांसफर किए।",
-         "source": "record"
-        },
-        {
-         "quote": "payee_name=Anil Verma",
-         "ref": "PAY-7003",
-         "text_en": "The payment was made to Anil Verma.",
-         "source": "record",
-         "text_hi": "यह भुगतान अनिल वर्मा को किया गया था।"
-        },
-        {
-         "source": "record",
-         "quote": "call_active_during_payment=true",
-         "text_hi": "रिकॉर्ड से पता चलता है कि भुगतान करते समय आपके डिवाइस पर एक कॉल चल रही थी।",
-         "text_en": "Records show a call was active on your device while you made the payment.",
-         "ref": "PAY-7003"
-        }
-       ],
-       "summary_en": "You transferred ₹9,500 to Anil Verma on 4 January after receiving a call and messages claiming a mistaken transfer. Records show no incoming credit of that amount, and a call was active on your device during the payment.",
-       "category": "deception",
-       "amount_inr": 9500,
-       "payment_id": "PAY-7003",
-       "transcript": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-       "summary_hi": "गलत ट्रांसफर का दावा करने वाले एक फोन और संदेश के बाद आपने 4 जनवरी को अनिल वर्मा को ₹9,500 ट्रांसफर कर दिए। रिकॉर्ड से पता चलता है कि उस राशि का कोई इनकमिंग क्रेडिट नहीं था, और भुगतान के दौरान आपके डिवाइस पर एक कॉल सक्रिय थी।",
-       "occurred_at": "2027-01-04T19:05:00+05:30"
-      },
-      "id": "call_1014251003185965337"
-     },
-     "thoughtSignature": "EqQBCqEBAVjVB3u3qqszfh+0Xd91HXmOcNcUB2GqAsx+OVX1WuIYKME3Gx4A9/jPZIzR1uWGiO8lB+mbpQ9u5L2HwT7OopJToop+Mc13vmr8rPiiGNp0U8kf0d8NVP3bdvbhG5DzIIvIc7Rq2gzdV3Rlu9gHy9/+rdDe9r1te5OR7oiCfYEFnIbucwpJnVH50b20Dgc0cZ+i+g7aBkRhf0XR5J1Z+vk="
+     "thoughtSignature": "EqQBCqEBAVjVB3v04gS9SNRPhyS/cGP3GXnc50d93B4nLjQ/6bzRQ++HbQj4jYbZxkDpI95DN2GehpbFbNfRyrWmiX+EpM6CsNtdpKHx0nBS6GE11kxqgcJqcb7dMutm8bw8eKOWiGlTSaA/WRHDbSMCUbrZS/KBR9oDWVwUx598yo3QTF6s2hE3dqwaotgSevrKjT9z5H7AOJ2Zv9+fKWezjky//lQ="
     }
    ],
    "role": "model"
@@ -138,9 +80,9 @@
       "args": {
        "payment_id": "PAY-7003"
       },
-      "id": "call_8740021369668935698"
+      "id": "call_17321127108963060013"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3u2G1Qup79U0CQgdD3OF+qbqdk3ReFTXE68sf/wlq1IiZVZBqKyxirPJR4ghK2Fv1vHrdwlVdGOQje8FVXxBV/wX+KXR9+X3oOOHUhhQYJj+TQ8kkwJvqfAu/CoOTCnYMZhnuAJjNtbzUxtJDPqNDrqoMjaJ1HNhDU1P07/iKiBiMlkdd61+wLvQYfduS7p/6hnVtjED70dDVNiKBA="
+     "thoughtSignature": "EqQBCqEBAVjVB3sqUuMuEnGFIvUJk9kFPlyNM4cqm9DO4bKX2Ik+pnDcBV+K8WoF9TA+EvaAffdnBnVtp3pruhIQhq7mvV++NEZVCgVdWNjyH0ZvFnVpuVCMljJBAOIqAgYb+8/ak49FCbwAA+Vadb4ylZyZCflQmGnY59nZlTQaCMKimLudjCj3E2DW8MxkZIZdJW3B9U/ecc7/aLBFEkJj05IYrUo="
     }
    ],
    "role": "model"
@@ -151,112 +93,61 @@
      "functionCall": {
       "name": "submit_findings",
       "args": {
-       "payment_id": "PAY-7003",
        "occurred_at": "2027-01-04T19:05:00+05:30",
-       "transcript": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+       "category": "coercion",
        "facts": [
         {
-         "text_hi": "आपने बताया कि 4 जनवरी की शाम को आपके पास एक फोन आया था।",
-         "text_en": "You stated that someone called you on the evening of 4 January.",
-         "ref": "",
          "source": "voice",
-         "quote": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया"
+         "ref": "",
+         "text_en": "You told us that on the evening of 4 January you received a call asking to return money sent by mistake, and you sent about ₹10,000 even though no money had come to your account.",
+         "quote": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फ़ोन आया। उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+         "text_hi": "आपने बताया कि 4 जनवरी की शाम को एक फोन आया था जिसमें गलती से पैसे आने की बात कहकर आपको पैसे लौटाने को कहा गया, और आपने लगभग 10,000 रुपये भेज दिए जबकि आपके खाते में कोई पैसा नहीं आया था।"
         },
         {
-         "ref": "",
+         "text_en": "The screenshot shows a message asking to send ₹9,500 back to Anil Verma.",
+         "quote": "anil.verma@demobank par ₹9,500 wapas bhej dijiye.",
          "source": "screenshot",
-         "text_hi": "स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें दावा किया गया है कि गलती से आपके खाते में पैसे भेज दिए गए थे।",
-         "text_en": "The screenshot shows a message claiming money was sent to your account by mistake.",
-         "quote": "Madam, galti se aapke account me paise chale gaye."
+         "text_hi": "स्क्रीनशॉट में दिखाया गया है कि अनिल वर्मा को 9,500 रुपये वापस भेजने के लिए कहा गया था।",
+         "ref": ""
         },
         {
          "ref": "PAY-7003",
+         "text_hi": "आपने 9,500 रुपये का भुगतान किया।",
+         "source": "record",
          "quote": "amount_inr=9500",
-         "text_hi": "आपने 4 जनवरी को शाम 7:05 बजे ₹9,500 ट्रांसफर किए।",
-         "source": "record",
-         "text_en": "You transferred ₹9,500 on 4 January at 7:05 pm."
+         "text_en": "You paid ₹9,500."
         },
         {
-         "source": "record",
-         "text_en": "The payment was made to Anil Verma.",
-         "quote": "payee_id=PYE-331",
-         "text_hi": "यह भुगतान अनिल वर्मा को किया गया था।",
-         "ref": "PAY-7003"
-        },
-        {
-         "quote": "id=SES-9003",
          "ref": "PAY-7003",
-         "text_hi": "रिकॉर्ड से पता चलता है कि भुगतान करते समय आपके डिवाइस पर एक कॉल चल रही थी।",
-         "text_en": "Records show a call was active on your device while you made the payment.",
-         "source": "record"
+         "text_en": "This payment occurred on 4 January 2027 at 7:05 pm.",
+         "text_hi": "यह भुगतान 4 जनवरी 2027 को शाम 7:05 बजे हुआ।",
+         "source": "record",
+         "quote": "occurred_at=2027-01-04T19:05:00+05:30"
+        },
+        {
+         "quote": "name=Anil Verma",
+         "ref": "PYE-331",
+         "source": "record",
+         "text_hi": "इस भुगतान के प्राप्तकर्ता अनिल वर्मा थे।",
+         "text_en": "The payee for this payment was Anil Verma."
+        },
+        {
+         "quote": "call_active_during_payment=true",
+         "source": "record",
+         "ref": "SES-9003",
+         "text_en": "A phone call was active at the time of payment.",
+         "text_hi": "भुगतान के समय फोन पर बातचीत चल रही थी।"
         }
        ],
-       "summary_en": "You transferred ₹9,500 to Anil Verma on 4 January after receiving a call and messages claiming a mistaken transfer. Records show no incoming credit of that amount, and a call was active on your device during the payment.",
-       "category": "deception",
-       "summary_hi": "गलत ट्रांसफर का दावा करने वाले एक फोन और संदेश के बाद आपने 4 जनवरी को अनिल वर्मा को ₹9,500 ट्रांसफर कर दिए। रिकॉर्ड से पता चलता है कि उस राशि का कोई इनकमिंग क्रेडिट नहीं था, और भुगतान के दौरान आपके डिवाइस पर एक कॉल सक्रिय थी।",
-       "amount_inr": 9500
-      },
-      "id": "call_10353309124969881036"
-     },
-     "thoughtSignature": "EqQBCqEBAVjVB3tl8AV+ZnrZTk5u6ceXu8i1A0ZMBQSkUiGHoBqXCguK1amXgoY9fNO6sCgrT7enGGMppP4ryItnRLx9iSITsAJKtcbGAlwNCIdEt128tvTgHLKhnelmP+oYdDtqbAqpdX5kTAPoGVD9hZfK4Q2LMzet+e5HKGLFT4qnPmyrZv+3D5vww8Cp/2fxLu1KqGGlupp7SEAaNKU2Vib0wRk="
-    }
-   ],
-   "role": "model"
-  },
-  {
-   "parts": [
-    {
-     "functionCall": {
-      "name": "submit_findings",
-      "args": {
-       "transcript": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-       "summary_en": "You transferred ₹9,500 to Anil Verma on 4 January after receiving a call and messages claiming a mistaken transfer. Records show no incoming credit of that amount, and a call was active on your device during the payment.",
+       "summary_en": "You sent ₹9,500 to Anil Verma on 4 January 2027 at 7:05 pm. You made this payment because of pressure and a false claim over a phone call.",
+       "summary_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे अनिल वर्मा को 9,500 रुपये भेजे। फोन पर दबाव और गलत दावे के कारण आपको यह भुगतान करना पड़ा।",
        "amount_inr": 9500,
-       "category": "deception",
-       "summary_hi": "गलत ट्रांसफर का दावा करने वाले एक फोन और संदेश के बाद आपने 4 जनवरी को अनिल वर्मा को ₹9,500 ट्रांसफर कर दिए। रिकॉर्ड से पता चलता है कि उस राशि का कोई इनकमिंग क्रेडिट नहीं था, और भुगतान के दौरान आपके डिवाइस पर एक कॉल सक्रिय थी।",
-       "facts": [
-        {
-         "text_hi": "आपने बताया कि 4 जनवरी की शाम को आपके पास एक फोन आया था।",
-         "ref": "",
-         "quote": "नमस्ते मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया",
-         "text_en": "You stated that someone called you on the evening of 4 January.",
-         "source": "voice"
-        },
-        {
-         "source": "screenshot",
-         "text_hi": "स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें दावा किया गया है कि गलती से आपके खाते में पैसे भेज दिए गए थे।",
-         "ref": "",
-         "quote": "Madam, galti se aapke account me paise chale gaye.",
-         "text_en": "The screenshot shows a message claiming money was sent to your account by mistake."
-        },
-        {
-         "text_hi": "आपने 4 जनवरी को शाम 7:05 बजे ₹9,500 ट्रांसफर किए।",
-         "text_en": "You transferred ₹9,500 on 4 January at 7:05 pm.",
-         "ref": "PAY-7003",
-         "source": "record",
-         "quote": "amount_inr=9500"
-        },
-        {
-         "text_hi": "यह भुगतान अनिल वर्मा को किया गया था।",
-         "quote": "payee_id=PYE-331",
-         "ref": "PAY-7003",
-         "source": "record",
-         "text_en": "The payment was made to Anil Verma."
-        },
-        {
-         "ref": "PAY-7003",
-         "source": "record",
-         "text_hi": "यह लेनदेन 4 जनवरी को शाम 7:05 बजे हुआ था।",
-         "quote": "occurred_at=2027-01-04T19:05:00+05:30",
-         "text_en": "The transaction occurred on 4 January at 7:05 pm."
-        }
-       ],
-       "occurred_at": "2027-01-04T19:05:00+05:30",
+       "transcript": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फ़ोन आया। उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
        "payment_id": "PAY-7003"
       },
-      "id": "call_4750992655099518996"
+      "id": "call_16245518279255267521"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3vgs4gn7L2WaQCtRl1LXif13N9F9QMh13wfXf9penyToNEmH6K3xwiBzoGLt1hYJvtlrHyf6f1AcAkmz+h53y4GgHXevJygOd6Cx2CNb+fmjP0i8mMdGysLJWSk/bikGwaZmLp1g/Ui9mXSltLD8AQItYC/uzCrI3mEFqJHCazk60FUGhjFRLdeHBewmkpwWAmbypaPGbzXyBHLRAc="
+     "thoughtSignature": "EqQBCqEBAVjVB3uviRuIrSuAtngi/Bip38kupOAEHzj9FoyKQWlc2rVJya9QufY7Q1WlNIZLm4Ufkh4Pz3KMkBBwAqOMCteIJERaMZRwRi+m/x4EA3khsWeiPv2mrnLtF5tZ6fueKzaUtCN5cYZdutNy2OAdFLtwxdZDP5uAJGcnyBvnghjszNdofAhX/45zAj03sshnnbo/rPBxWHzXHF8FGMmNYvI="
     }
    ],
    "role": "model"
