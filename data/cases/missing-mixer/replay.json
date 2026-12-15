@@ -1,0 +1,133 @@
+{
+ "case": "missing-mixer",
+ "model": "gemini-3.5-flash-lite",
+ "turns": [
+  {
+   "parts": [
+    {
+     "text": "नमस्ते! यह मीना जी का वॉयस नोट है:\n\n\"नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख"
+    },
+    {
+     "text": " को ₹18,000 दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ लेकिन कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।\"\n\nस्क्रीनशॉट में \"Shree Home Store\" के साथ एक चैट दिखाई गई है, जिसमें ग्राहक ने ₹18,000 भुगतान करने की बात कही है और स्टोर ने 5 जनवरी तक डिलीवरी का वादा किया था। उसके बाद के संदेशों में ग्राहक 5 और 6 जनवरी को डिलीवरी न मिलने की शिकायत कर रही है और स्टोर कोई जवाब नहीं दे रहा है।\n\nइस मामले की जांच के लिए मैं भुगतान के रिकॉर्ड्स देख रहा हूँ।",
+     "thoughtSignature": "EqQBCqEBAVjVB3s5s6SuaXE7Td3549bdLqWLel/DEUa8BWICzFKOu+cxijPBq01eZk4TOW7gy0QNUixfy8XRffSgHpSr6tPUnUFTzuJEJyw3+zqmakLGGYGiGQRah4EUKf1iTlWhZyeAfYr1YTtJpFaZYMFbMM7NlxbSZGNjWWVe15g8tgkQk+iupJBHZzcN0uYzt4Rq50WrpAYmluRZQQwIXqbU3Tc="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "list_payments",
+      "args": {
+       "from_date": "2027-01-01",
+       "to_date": "2027-01-06"
+      },
+      "id": "call_3447946419041168"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3sEz/eIveFQWRHz7OHGerboxRu1JSpCF5p4LWOLbE3WgQXqTtcCs2+fRwlWT16/DeWsaRygiVV0VnleeNFRs0dtmzykkxUO8I0Kj1BSWNNmgoClzHBhoUCd4PeflWW+GHOQBkhoVxm8+SZrWDLGClp/9yr7P7k/v/XwwCqSjaQZsFGtjeijjY/Wa/HtMbrc05oVyVpMbY9NLp7L4jg="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payment",
+      "args": {
+       "payment_id": "PAY-7002"
+      },
+      "id": "call_17740556435126497946"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3sdhCkhW/aq3a5p2VWiwIFYlrAm4FaB+x62MoW/CLIuyekbH++a0AIGYi/9IEGrwxc9jx1c5cpf/PaK1RFGL7+NwKve7cr/m96epfDi5uuUoHBWj+ui378k8U9YlkfRvQBBFkzlf7zISqOi5Dw0oUjZ0aQ/WCx7nd0am+5hs1dMCBprP/yJpfUsTDrbMNXloBeFysWSY6Qm2s2o6rE="
+    },
+    {
+     "functionCall": {
+      "name": "get_payee",
+      "args": {
+       "payee_id": "PAYEE-Shree"
+      },
+      "id": "call_17740556435126500786"
+     }
+    },
+    {
+     "functionCall": {
+      "name": "get_order",
+      "args": {
+       "payment_id": "PAY-7002"
+      },
+      "id": "call_17740556435126499093"
+     }
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "amount_inr": 18000,
+       "facts": [
+        {
+         "source": "screenshot",
+         "ref": "screenshot",
+         "text_hi": "ग्राहक ने बताया कि उसने ₹18,000 का भुगतान किया है और ऑर्डर कन्फर्म करने को कहा।",
+         "text_en": "Customer stated she paid ₹18,000 and asked to confirm the order.",
+         "quote": "Maine abhi ₹18,000 pay kar diye hain, order confirm karein."
+        },
+        {
+         "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak.",
+         "text_hi": "व्यापारी ने मिक्सर ग्राइंडर सेट का ऑर्डर कन्फर्म किया और 5 जनवरी तक डिलीवरी का वादा किया।",
+         "text_en": "Merchant confirmed the mixer grinder set order with delivery promised by January 5.",
+         "source": "screenshot",
+         "ref": "screenshot"
+        },
+        {
+         "text_hi": "ग्राहक ने 5 जनवरी को विलंबित डिलीवरी के बारे में पूछताछ की।",
+         "source": "screenshot",
+         "ref": "screenshot",
+         "quote": "Aaj 5 tarikh hai, mera mixer kab aayega?",
+         "text_en": "Customer followed up on January 5 regarding the delayed delivery."
+        },
+        {
+         "text_hi": "ग्राहक ने कोई जवाब न मिलने की शिकायत की और जवाब या रिफंड मांगा।",
+         "source": "screenshot",
+         "ref": "screenshot",
+         "text_en": "Customer reported no response and asked for a reply or refund.",
+         "quote": "Please reply karein, ya paise wapas kar dein. Phone bhi nahi utha rahe aap."
+        },
+        {
+         "text_en": "Payment PAY-7002 of INR 18,000 was successfully made to Shree Home Store on 2027-01-03.",
+         "source": "record",
+         "quote": "id=PAY-7002",
+         "text_hi": "श्री होम स्टोर को 2027-01-03 को 18,000 रुपये का भुगतान PAY-7002 सफलता से किया गया।",
+         "ref": "PAY-7002"
+        },
+        {
+         "source": "record",
+         "quote": "promised_by=2027-01-05",
+         "text_en": "Order ORD-5501 promised delivery by 2027-01-05.",
+         "ref": "ORD-5501",
+         "text_hi": "ऑर्डर ORD-5501 की डिलीवरी 2027-01-05 तक का वादा था।"
+        }
+       ],
+       "category": "merchant_dispute",
+       "summary_en": "Customer paid ₹18,000 to Shree Home Store for a mixer grinder set with delivery promised by January 5. The items were not delivered, and the merchant is not responding to messages or calls.",
+       "transcript": "नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को ₹18,000 दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ लेकिन कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+       "occurred_at": "2027-01-03T12:10:00+05:30",
+       "summary_hi": "ग्राहक ने मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान डिलीवर नहीं हुआ और व्यापारी संदेशों या कॉलों का जवाब नहीं दे रहा है।",
+       "payment_id": "PAY-7002"
+      },
+      "id": "call_13345221449194745156"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3s7jhj7bwhBgDSR4tV3kHzpm+IDky/QiKsS46Fc1vuWjLrElaI/Brrz8OBmBzokXBVATGBF5OHpZ20rP31n/SJOr3yAUVqpUGB7AhnE93Utb8vZVJuakNmvF0mUQj6WhkVMv2OLCYTAe1MkoQmEVes/0m3F7QIRhshA2AMy+iHRMsH+oOQZey0MVjl6PYAQ54b1znyouVgeJEHtmg8="
+    }
+   ],
+   "role": "model"
+  }
+ ],
+ "answers": []
+}

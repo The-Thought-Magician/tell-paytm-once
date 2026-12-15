@@ -1,0 +1,137 @@
+{
+ "case": "wrong-transfer",
+ "model": "gemini-3.5-flash-lite",
+ "turns": [
+  {
+   "parts": [
+    {
+     "text": "नमस्ते। यह ग्राहक (CUS-2041) का वॉयस नोट है:\n\"नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\"\n\nऔर यह स्क्रीनशॉट (चैट) है:\nस्क्रीनशॉट में एक अज्ञात नंबर के साथ चैट दिखाई गई है:\n- \"Rs.9,500.00 credited to your A/c XX4417 by UPI from ANIL VERMA.\" (18:40)\n- \"Madam, galti se aapke account me paise chale gaye.\" (18:52)\n- \"Please return kar dijiye, bahut zaroori hai.\" (18:53)\n- \"Kahan bhejna hai? UPI ID bhej dijiye.\" (19:03)\n- \"anil.verma@demobank par ₹9,500 wapas bhej dijiye.\" (19:04)\n- \"Bhej diya.\" (19:05)\n- \"Thanks madam.\" (19:10)\n\nअब मैं रिकॉर्ड्स की जांच कर रहा हूँ। 잔सून (List payments) और अन्य विवरण प्राप्त कर रहा हूँ।"
+    },
+    {
+     "functionCall": {
+      "name": "list_payments",
+      "args": {
+       "to_date": "2027-01-04",
+       "from_date": "2027-01-04"
+      },
+      "id": "call_13669524904648008541"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3vQOFp3iqVe9YnkrpSpSgeX7Atu2W69/tgi5VpayZLo//m18NGw0zkztKXTJQkspV35r0pvom3KItFA+RAH0xZkYQjHfvvk1bciucVHybv3rB6f+t72ZFagtGrmQ56K3pqf1oilw+GporoD22pfY9rAh4rBoJdLxxQJu26UGzPrxFMmDsNhdOY4N4vFAlgpxdSYifsLrLHES6dXFw=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payment",
+      "args": {
+       "payment_id": "PAY-7003"
+      },
+      "id": "call_1153735946989202176"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3syJ9girr+eZ0FppBbQZh8mfhqtC7ZDvp7QuKaylvBtkXQT4AKHzRpkWcCbzbsMdQeoxblipntUbDvNW7C1GRLlpWjuc0NFsxInT/40QAuoKMud4vRgK67WCuGz25HHMDXd8/mq3YJCDBitQ6d00vBnHIA7v5+wcC5lOGQ2LK0YTokaH5kEq3pJoMkia35kCq1aiex3a52qf6t/2A=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payee",
+      "args": {
+       "payee_id": "PYE-331"
+      },
+      "id": "call_10615280732910185980"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3uda+kJbitbnDIyKp2CTxt4pF3Q0J9Fhf6OhQzAclH3JoymC7WM3EE5DYXWclLr+hQMCwooheDhsNpPD0kqqAvuwyJisChd4PoBgKAepbyn7qlTq/etqFYtpTm/Qi1WOIz6MlhH+ByvyAsy3D2G1ZGBtMiriO/kqTq++UKjn93+9h9PGYCLGZbtG4tgbDeJ9ZbxIUC0rJ5gUhgCzw=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_app_session",
+      "args": {
+       "payment_id": "PAY-7003"
+      },
+      "id": "call_2647891793897179166"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3s8ciSPtSkD/b9tbQzSC9nLijzW5l5WzJxpfxDly5zgWXpiFotUEYewC8qOJxXKVhfkfnEmMitFRTEDM4LowAkcOWqHQ9iyqej8NGBGUDaY/z5im74+oMsb7tJNv5iY48kjcaT/lrBpSMsXKEfLtwvkAF/UPSwnaHStKzFL7qpMk3b+Doff65BpizoTv8whcxogJPKf4mfuHl10vw=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_order",
+      "args": {
+       "payment_id": "PAY-7003"
+      },
+      "id": "call_16531234035762000859"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3t1NKpwMCFgqpJaQD9h18FBxnQNsKUvtsfrRJhIPupvOKtlDfyoloKskkdNE/9z4wK54VgoA9uH6Phn8tGaLZJW7c7ptZ7MjFHCs8hoVD+kjyfP9qdaq21skRnjYJgOWdryl25IUn5OdeXDqU2erKA7GycqgD15pAeuWyJYNIGQI6CdviQhq7YC90m7NfVJaI33Jsn3pVznty+ECA=="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "category": "deception",
+       "summary_hi": "ग्राहक मीना (CUS-2041) को 2027-01-04 को एक फोन कॉल और मैसेज मिला जिसमें दावा किया गया कि किसी ने गलती से उनके खाते में पैसे भेज दिए हैं। धोखेबाज के झूठे दावे पर विश्वास करके, ग्राहक ने कॉल पर रहते हुए UPI (PAY-7003) के माध्यम से अनिल वर्मा (anil.verma@demobank) को 9,500 रुपये ट्रांसफर कर दिए।",
+       "summary_en": "Customer Meena (CUS-2041) received a phone call and text messages on 2027-01-04 claiming someone mistakenly sent money to her account. Believing the scammer's false claim, the customer transferred INR 9,500 via UPI (PAY-7003) to Anil Verma (anil.verma@demobank), while on an active phone call with the scammer.",
+       "facts": [
+        {
+         "text_hi": "4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था।",
+         "quote": "4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था।",
+         "ref": "voice-note",
+         "source": "voice",
+         "text_en": "On the evening of the 4th, a man called, said he mistakenly sent money to my account, and asked me to return it. I sent him around 10,000 rupees. Later I checked and no money had actually come from him."
+        },
+        {
+         "text_en": "Send back ₹9,500 to anil.verma@demobank.",
+         "source": "screenshot",
+         "text_hi": "anil.verma@demobank par ₹9,500 wapas bhej dijiye.",
+         "ref": "screenshot",
+         "quote": "anil.verma@demobank par ₹9,500 wapas bhej dijiye."
+        },
+        {
+         "source": "record",
+         "text_hi": "भुगतान PAY-7003, राशि 9,500 रुपये, अनिल वर्मा को 2027-01-04T19:05:00+05:30 को हुआ।",
+         "text_en": "Payment PAY-7003 of INR 9,500 to Anil Verma occurred on 2027-01-04T19:05:00+05:30.",
+         "quote": "id=PAY-7003",
+         "ref": "PAY-7003"
+        },
+        {
+         "source": "record",
+         "text_en": "A phone call was active during the payment session (SES-9003).",
+         "ref": "SES-9003",
+         "text_hi": "भुगतान सत्र (SES-9003) के दौरान फोन कॉल सक्रिय थी।",
+         "quote": "call_active_during_payment=true"
+        }
+       ],
+       "occurred_at": "2027-01-04T19:05:00+05:30",
+       "payment_id": "PAY-7003",
+       "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+       "amount_inr": 9500
+      },
+      "id": "call_18189959799467168692"
+     },
+     "thoughtSignature": "EqMBCqABAVjVB3tmh6TH3iPNKx8T2dDb7LVSrr5PEKg7ulpD787GEi4KatCRbi0SAjKTchwlAMN7TEU+DjWKT+skGkoNuWHOJNayZ2ao+Gxjx7LfMpiCIWl9ZwAgsRkz6bZYGoEO2awcwYep8zAoaaP+9BtIUCqn3TBBYT+lwvpSWihlpY4d4iue6caQFjX0bHJhvIbzgXqJ/BmSnus3+IhT0qHkKw=="
+    }
+   ],
+   "role": "model"
+  }
+ ],
+ "answers": []
+}

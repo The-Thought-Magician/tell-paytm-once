@@ -1,0 +1,199 @@
+{
+ "case": "police-call",
+ "model": "gemini-3.5-flash-lite",
+ "turns": [
+  {
+   "parts": [
+    {
+     "text": "Namaste. Main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usme vardi pehene ek aadmi tha, wo bola ki aapke naam ke parcel mein nashe ka saman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call pe rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 manzoor kar diye. Kripya meri madad kijiye.\n\nThe screenshot shows a chat with an \"Unknown number\" titled \"Sample chat, made up for a demo\". The messages read:\n- \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (14:35)\n- \"Call mat kaatna. Kisi ko kuch mat batana.\" (14:37)\n- \"Sir main begunah hoon, please mujhe jaane dijiye.\" (14:40)\n- \"Case band karne ke liye verification amount ₹18,000 dena hoga.\" (15:05)\n- \"R K Services ko ₹18,000 abhi bhejo. Do not cut the call.\" (16:30)\n- \"Bhej diya sir, UPI se approve kar diya.\" (16:42)\n- \"Theek hai, call par bane raho.\" (16:44)\n\nLet's look up the customer's payments to investigate this further."
+    },
+    {
+     "functionCall": {
+      "name": "list_payments",
+      "args": {
+       "to_date": "2027-01-06",
+       "from_date": "2027-01-05"
+      },
+      "id": "call_15154822854353896268"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3vUoqL1XwCNopaAJykLbwhse13vwaCyQllq2Mol5aLNNVD+vra4q4vNB4yogSEhfw/ezyPjRpyn6rilYt7ihGEG3MILxKXuPw17WytX8TcU6O3V3S2xJ7aFTgH/A+LeVTIzcca1jPgO63BtBKLNZP6fsQuyGxl4atrHGkGjmj8bXHYqcsKnFFDENFuVHzu4LHGFpQJ+soyrXromUDA="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payment",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_11962809518726202357"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3tsK5WuydvXSNx65N+K+kZ8dt8YlP6fubGHCpYeXmYEUxFd1SF29bQ1ww/hHx77hbnA3P4S6Lq+APD8IJd2K/6jn1xtwXzuMNEaIbHJe7vf3mcIdaaJKS+EL2eviNUxzvhzbeS2d2d9govZFpdB2jbL+VD7sQsMPi8Bi8u3wuc8Gtm1rkW8I7HKUPaA+2ukC0Umrglj9ajQ+bD6RPY="
+    },
+    {
+     "functionCall": {
+      "name": "get_payee",
+      "args": {
+       "payee_id": "PAYEE-501"
+      },
+      "id": "call_11962809518726204658"
+     }
+    },
+    {
+     "functionCall": {
+      "name": "get_app_session",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_11962809518726202863"
+     }
+    },
+    {
+     "functionCall": {
+      "name": "get_order",
+      "args": {
+       "payment_id": "PAY-7001"
+      },
+      "id": "call_11962809518726205164"
+     }
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "get_payee",
+      "args": {
+       "payee_id": "PYE-310"
+      },
+      "id": "call_12716458737143775853"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3ueatgoEL2CBntCNOxGNTXwCqkNK3NsGDV/yzYpu3CTgC/HeOGBx4FS63b3Q6Jo0Hc//ccpZfnrnDuszmHoIqdzknYqIvgkT6JpvvPeXAcRxBMM53fdYZ4rWk8hDYRGl9y8Zpfs0X1tKzjHjCcDhh/fD44SKFHbNdQ5spTeECYYCooCquBXzpUVh4NC/Vt1vupAz+5SQAQYJcaUe9Q="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "transcript": "Namaste. Main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usme vardi pehene ek aadmi tha, wo bola ki aapke naam ke parcel mein nashe ka saman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call pe rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 manzoor kar diye. Kripya meri madad kijiye.",
+       "facts": [
+        {
+         "text_en": "A successful UPI payment of 18,000 INR was made on 2027-01-05 at 16:42:00.",
+         "ref": "PAY-7001",
+         "source": "record",
+         "text_hi": "18,000 INR ka ek safal UPI bhugtan 2027-01-05 ko 16:42:00 par kiya gaya.",
+         "quote": "amount_inr=18000, occurred_at=2027-01-05T16:42:00+05:30, method=UPI, status=success"
+        },
+        {
+         "ref": "SES-9001",
+         "text_hi": "Bhugtan ke dauran 112 minute tak call active tha.",
+         "quote": "call_active_during_payment=true, call_minutes_so_far=112",
+         "source": "record",
+         "text_en": "A call was active for 112 minutes during the payment."
+        },
+        {
+         "text_hi": "Customer ko vardi pehene ek aadmi ka video call aaya jismein usne kaha ki unke naam ke parcel mein nashe ka saman mila hai aur giraftar kiya jayega.",
+         "text_en": "The customer received a video call from a man in uniform claiming drugs were found in a parcel under her name and threatening arrest.",
+         "quote": "Kal mujhe ek video call aaya, usme vardi pehene ek aadmi tha, wo bola ki aapke naam ke parcel mein nashe ka saman mila hai aur aapko giraftar kiya jayega.",
+         "source": "voice",
+         "ref": "voice note"
+        },
+        {
+         "ref": "screenshot",
+         "text_hi": "Scammer ne case band karne ke liye 18,000 INR verification amount maanga.",
+         "text_en": "The scammer demanded 18,000 INR as verification to close the case.",
+         "source": "screenshot",
+         "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga."
+        }
+       ],
+       "payment_id": "PAY-7001",
+       "category": "coercion",
+       "amount_inr": 18000,
+       "summary_hi": "Customer Meena Devi ko ek video call par ek nakli officer ne drug parcel ke case mein arrest karne ki dhamki di. continuous call par rakh kar aur dabav daakar unhone UPI ke zariye R K Services ko 18,000 INR bhej diye.",
+       "occurred_at": "2027-01-05T16:42:00+05:30",
+       "summary_en": "Customer Meena Devi was threatened over a video call by an impostor claiming to be law enforcement investigating a drug parcel in her name. Kept on a continuous call and pressured under threat of arrest, she transferred INR 18,000 via UPI to R K Services."
+      },
+      "id": "call_6230075971593409165"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3vOARJZteTak2W9VVVrruD8R0dyyES7gViL60gLNx7Jow+VKOw2P+RVRByzq4ySjD0L17pK/OsdXCKhicSmMgkILptUBB8G/SvoA7GayvvFXq7W7sEG2E0gOkOq4i4VBEAPYh2OpwX1/IS5AgDVsrZEb1u/jZDlDg8r26nDszV0CSMLHO36coG/hmfk2yNjxo9js8d17ipmGW6zJOY="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
+    {
+     "functionCall": {
+      "name": "submit_findings",
+      "args": {
+       "occurred_at": "2027-01-05T16:42:00+05:30",
+       "transcript": "Namaste. Main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usme vardi pehene ek aadmi tha, wo bola ki aapke naam ke parcel mein nashe ka saman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call pe rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 manzoor kar diye. Kripya meri madad kijiye.",
+       "summary_hi": "Customer Meena Devi ko ek video call par ek nakli officer ne drug parcel ke case mein arrest karne ki dhamki di. continuous call par rakh kar aur dabav daakar unhone UPI ke zariye R K Services ko 18,000 INR bhej diye.",
+       "payment_id": "PAY-7001",
+       "amount_inr": 18000,
+       "category": "coercion",
+       "summary_en": "Customer Meena Devi was threatened over a video call by an impostor claiming to be law enforcement investigating a drug parcel in her name. Kept on a continuous call and pressured under threat of arrest, she transferred INR 18,000 via UPI to R K Services.",
+       "facts": [
+        {
+         "source": "record",
+         "text_hi": "Bhugtan ki rashi 18,000 INR thi.",
+         "quote": "amount_inr=18000",
+         "ref": "PAY-7001",
+         "text_en": "Payment amount was 18,000 INR."
+        },
+        {
+         "text_hi": "Bhugtan 2027-01-05T16:42:00+05:30 par hua.",
+         "ref": "PAY-7001",
+         "text_en": "Payment occurred at 2027-01-05T16:42:00+05:30.",
+         "quote": "occurred_at=2027-01-05T16:42:00+05:30",
+         "source": "record"
+        },
+        {
+         "text_en": "Call was active during payment.",
+         "text_hi": "Bhugtan ke dauran call active tha.",
+         "source": "record",
+         "quote": "call_active_during_payment=true",
+         "ref": "SES-9001"
+        },
+        {
+         "text_hi": "Call 112 minutes tak chali thi.",
+         "ref": "SES-9001",
+         "text_en": "Call minutes reached 112.",
+         "source": "record",
+         "quote": "call_minutes_so_far=112"
+        },
+        {
+         "ref": "voice note",
+         "source": "voice",
+         "text_en": "The customer received a video call from a man in uniform claiming drugs were found in a parcel under her name and threatening arrest.",
+         "text_hi": "Customer ko vardi pehene ek aadmi ka video call aaya jismein usne kaha ki unke naam ke parcel mein nashe ka saman mila hai aur giraftar kiya jayega.",
+         "quote": "Kal mujhe ek video call aaya, usme vardi pehene ek aadmi tha, wo bola ki aapke naam ke parcel mein nashe ka saman mila hai aur aapko giraftar kiya jayega."
+        },
+        {
+         "text_en": "The scammer demanded 18,000 INR as verification to close the case.",
+         "source": "screenshot",
+         "ref": "screenshot",
+         "quote": "Case band karne ke liye verification amount ₹18,000 dena hoga.",
+         "text_hi": "Scammer ne case band karne ke liye 18,000 INR verification amount maanga."
+        }
+       ]
+      },
+      "id": "call_4874119538856344711"
+     },
+     "thoughtSignature": "EqQBCqEBAVjVB3s2pS6nNdQFQpv3iytfmORO4Otz7FQOlZaxPGp+YGYiAy5xJ8Ij0+TbEySt/oFuNCMs69CJbejPPKc6kdE9uruzBYG/sYdIGL62VcUYzJHy7Y3Yz+jD4WOV98YvlhbsdoJUzTjJx5nMGhIGFcLzI4WMn4qGL4VswHZjkSTQCqm2JiFy4ozbAvQPigm70ihHsr9l/QcGNPtGcKcUOD0="
+    }
+   ],
+   "role": "model"
+  }
+ ],
+ "answers": []
+}
