@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "vitest run --maxWorkers=3",
+    "typecheck": "tsc --noEmit",
+    "evaluate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts-ts/evaluate.ts"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
@@ -25,6 +28,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }
