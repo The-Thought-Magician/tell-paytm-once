@@ -161,7 +161,9 @@ class _Investigation:
         self.accepted = False
 
     def handle(self, call):
-        name, args = call.get("name", ""), call.get("args") or {}
+        name, args = call.get("name", ""), call.get("args")
+        if not isinstance(args, dict):
+            args = {}
         if name == "ask_customer":
             return self._ask(args)
         if name == "submit_findings":

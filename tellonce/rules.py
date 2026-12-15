@@ -50,7 +50,7 @@ def route_for(category):
 
 
 def category_plain(category):
-    en, hi = CATEGORY_PLAIN[category]
+    en, hi = CATEGORY_PLAIN.get(category if isinstance(category, str) else "unclear", CATEGORY_PLAIN["unclear"])
     return {"en": en, "hi": hi}
 
 
