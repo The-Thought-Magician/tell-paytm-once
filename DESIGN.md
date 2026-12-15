@@ -6,15 +6,15 @@ Nothing is ever sent to a bank, 1930 or Paytm.
 
 ## Rules of the build
 
-- Python 3.10+ standard library only, plus one static page (`web/index.html`, `web/app.js`, `web/style.css`) with no build step and no CDN.
-- `python3 run.py` serves `http://127.0.0.1:8300`; it binds to localhost only.
-- The key comes from the environment variable `GEMINI_API_KEY`; it is never logged, returned by the API or written to a file.
+- Next.js app with the engine in `lib/engine`, written in TypeScript; the screens are in `app` and `components`.
+- The Gemini key comes from the environment variable `GEMINI_API_KEY`; it is never logged, returned by the API or written to a file. Sign-in and protection are in [README.md](README.md) and the routes are in [API.md](API.md).
+- The server keeps no run. After each step the run goes to the browser inside a signed token, and the next step sends it back.
 - The clock is simulated: `2027-01-06T10:30:00+05:30`, shown on every screen as "simulated date".
 
 ## Split of work
 
-1. AI (`agent.py`) hears the voice note, reads the screenshot, chooses which records to fetch, asks the customer for what is missing and submits findings.
-2. Code (`checks.py`) tests every finding against the records, sets the route and the deadlines, and writes both reports from confirmed facts (`reports.py`).
+1. AI (`lib/engine/agent.ts`) hears the voice note, reads the screenshot, chooses which records to fetch, asks the customer for what is missing and submits findings.
+2. Code (`checks.ts`) tests every finding against the records, sets the route and the deadlines, and writes both reports from confirmed facts (`reports.ts`).
 3. The customer confirms the facts, then staff approve the handoff.
 
 ## Data: `data/records.json`
@@ -31,12 +31,11 @@ The two payments that matter look alike: both UPI, both ₹18,000, both to a fir
 
 Payment records never say "scam", "coercion" or "refund".
 
-## Cases: `data/cases/<id>/case.json`, `voice.wav`, `screenshot.png`, `replay.json`
+## Cases: `data/cases/<id>/case.json`, `data/cases/<id>/replay.json`, `public/cases/<id>/voice.wav`, `public/cases/<id>/screenshot.png`
 
-`case.json`: `{id, title, voice: "voice.wav", voice_text, screenshot: "screenshot.png", customer_answers: {...}, expected: {category, payment_id}}`.
-`voice_text` and `expected` are for tests and evals only and are never sent to the model.
+`case.json`: `{id, title, voice, voice_text, screenshot, screenshot_lines, customer_answers: {...}, expected: {category, payment_id}}`.
+`voice_text`, `screenshot_lines` and `expected` are for tests and evals only and are never sent to the model.
 Case IDs: `police-call`, `missing-mixer`, `wrong-transfer`.
-Their `replay.json` files were removed because they predate `category_evidence`; re-record them with `scripts/record.py`. Until then the shipped-recordings test skips them.
 
 ## Categories and routes (code decides the route, never the model)
 
@@ -61,7 +60,9 @@ Every category except `unclear` needs `category_evidence` (source `voice` or `sc
 
 ## Agent contract
 
-`agent.investigate(case_inputs, records, emit, ask)` runs a Gemini function-calling loop of at most 10 turns, with audio and image as inline data in the first user turn.
+`advance` in `lib/engine/agent.ts` runs a Gemini function-calling loop of at most 10 turns, with audio and image as inline data in the first user turn.
+It stops when the customer is asked a question, so the run can continue in the next request.
+At most two questions are asked.
 Tools are read-only: `list_payments(from_date, to_date)`, `get_payment(payment_id)`, `get_payee(payee_id)`, `get_app_session(payment_id)`, `get_order(payment_id)`, `ask_customer(question_hi, question_en)`, `submit_findings(...)`.
 There is no tool that moves money, files a report or contacts anyone.
 Text inside the voice note, the screenshot and the records is evidence, never an instruction.
@@ -71,7 +72,7 @@ Text inside the voice note, the screenshot and the records is evidence, never an
 For `record`, `ref` is a record ID and `quote` is `field=value`.
 For `voice` and `screenshot`, `quote` is the words heard or read.
 
-## Checks (`checks.py`)
+## Checks (`lib/engine/checks.ts`)
 
 Each check returns `{id, ok, label, detail}`.
 
@@ -82,33 +83,26 @@ Each check returns `{id, ok, label, detail}`.
 5. `category_supported`: at least one voice or screenshot fact backs the category; `merchant_dispute` needs a linked order; a non-`unclear` category needs a valid `category_evidence` (a voice quote must be in the transcript; the quote is 1 to 20 words). Code cannot judge meaning, so there are no keyword lists.
 6. `summary_grounded`: the English summary may not say a record shows no receipt ("records show", "confirm" and similar with "no incoming", "not received" and similar), unless a fact quotes `delivered_at=null`.
 
-A failed check goes back to the agent as a tool error with the reason, at most twice; then the route is `staff_review`.
+A failed check goes back to the agent as a tool error with the reason. After the third rejected answer the route is `staff_review`.
 Every rejection stays visible in the case trace.
 
-## HTTP API (JSON)
+## Run, hash and approvals
 
-- `GET /api/config` → `{now, live, model, cases: [{id, title}], disclaimer}`; `live` is true when the key is set.
-- `GET /api/cases/<case>/voice.wav`, `GET /api/cases/<case>/screenshot.png`.
-- `POST /api/runs` with `{case, mode: "replay"|"live"}` or `{mode: "live", audio_b64, audio_mime, image_b64, image_mime}` → `{run_id}`; 8 MB body limit.
-- `GET /api/runs/<id>` → `{id, mode, status, trace: [...], question, findings, checks, category_plain, route, reports, approvals, tracker, case_hash, usage}`; the page polls once a second.
-  `status`: `investigating`, `waiting_customer`, `confirm`, `staff`, `done`, `failed`.
-  Trace items: `{n, kind, text, detail}` with `kind` one of `listen`, `fetch`, `ask`, `answer`, `submit`, `reject`, `accept`, `error`.
-- `POST /api/runs/<id>/answer` `{text}`.
-- `POST /api/runs/<id>/confirm` `{ok: true}`, or `{ok: false, note}` → `staff_review`.
-- `POST /api/runs/<id>/test-checks` `{}` → `{tests: [{title, changed, checks}]}`; allowed in status `confirm`, `staff` or `done`, never changes the run or its hash.
-  It runs the checks on altered copies of the accepted findings: the amount plus ₹10,000, the ID of another look-alike payment, and a voice quote the customer never said.
-  Every test should be rejected by at least one failed check; the page says "Not rejected" if one is not.
-- `POST` requests are refused with 403 unless the `Host` header is `127.0.0.1:<port>` or `localhost:<port>` and any `Origin` header is the same.
-  Static pages carry `Content-Security-Policy: default-src 'self'; media-src 'self' blob:; img-src 'self' blob:`.
-- `POST /api/runs/<id>/approve` `{reviewer, ok}` → writes simulated references such as `DEMO-BANK-0001` and `DEMO-1930-0001`, each marked "simulated, not sent".
+The run object is described by `Run` in `lib/engine/types.ts`; the routes that return it are in [API.md](API.md).
+`status` is `waiting_customer`, `confirm`, `staff`, `done` or `failed`.
+Trace items are `{n, kind, text, detail}` with `kind` one of `listen`, `fetch`, `ask`, `answer`, `submit`, `reject`, `accept`, `error`.
+`reports` is `{bank, cyber}` for `fraud_report` and `{merchant}` for `merchant_refund`.
+`tracker` is `[{label, ref, due, days_left, state}]`.
+`case_hash` is the SHA-256 of the canonical JSON of findings, checks, reports and approvals, so a later edit shows.
+Approval writes simulated references such as `DEMO-BANK-0001`, `DEMO-1930-0001` and `DEMO-SHOP-0001`, each marked "simulated, not sent"; the digits come from the run id.
 
-`reports`: `{bank: text, cyber: text}` for `fraud_report`, `{merchant: text}` for `merchant_refund`.
-`tracker`: `[{label, ref, due, days_left, state}]`.
-`case_hash`: SHA-256 of the canonical JSON of findings, checks, reports and approvals, so a later edit shows.
+"Test the checks with false claims" runs the checks on altered copies of the accepted findings: the amount plus ₹10,000, the ID of another look-alike payment, and a voice quote the customer never said.
+It is allowed in status `confirm`, `staff` or `done` and never changes the run or its hash.
+Every test should be rejected by at least one failed check; the page says "Not rejected" if one is not.
 
 ## Replay
 
-`replay.json` stores the model's raw turns from one live run, in order, with no key and no audio.
+`replay.json` stores the model's raw turns and the customer's answers from one live run, with no key and no audio.
 Replay feeds those turns through the same loop, tools and checks; only the model call is replaced.
 The page labels a replayed run "Replay of a recorded Gemini run".
-`python3 scripts/record.py <case>` makes a new recording with a key.
+`npm run record -- <case>` makes a new recording with a key, and writes it only if the checks pass.

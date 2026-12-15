@@ -1,20 +1,7 @@
-import { registerHooks } from "node:module";
-
-registerHooks({
-  resolve(specifier, context, next) {
-    try {
-      return next(specifier, context);
-    } catch (err) {
-      if (specifier.startsWith(".") && !/\.[a-z]+$/.test(specifier)) return next(`${specifier}.ts`, context);
-      throw err;
-    }
-  },
-});
-
-const { advance, newAgentState } = await import("../lib/engine/agent");
-const { CASE_IDS, caseFile, caseInputs, isCaseId, pickAnswer } = await import("../lib/engine/cases");
-const { GeminiModel, ModelError } = await import("../lib/engine/gemini");
-const { RECORDS } = await import("../lib/engine/records");
+import { advance, newAgentState } from "../lib/engine/agent";
+import { CASE_IDS, caseFile, caseInputs, isCaseId, pickAnswer } from "../lib/engine/cases";
+import { GeminiModel, ModelError } from "../lib/engine/gemini";
+import { RECORDS } from "../lib/engine/records";
 
 const key = (process.env.GEMINI_API_KEY ?? "").trim();
 if (!key) {

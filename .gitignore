@@ -1,11 +1,6 @@
 .env*
 !.env.example
-__pycache__/
-.scratch/
-*.webm
-var/
 node_modules/
 .next/
 next-env.d.ts
-.shots/
 *.tsbuildinfo

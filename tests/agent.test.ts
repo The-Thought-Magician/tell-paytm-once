@@ -209,7 +209,7 @@ describe("the agent loop", () => {
     }
   });
 
-  test("the system instruction and the tool declarations equal the Python ones word for word", () => {
+  test("the system instruction and the tool declarations equal the saved contract word for word", () => {
     expect(SYSTEM_INSTRUCTION).toBe(contract.system);
     expect(TOOL_DECLARATIONS).toEqual(contract.tools);
   });

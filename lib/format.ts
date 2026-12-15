@@ -20,11 +20,6 @@ export function dayHi(iso: string): string {
   return `${d} ${HI[m]} ${y}`;
 }
 
-export function dayShortEn(iso: string): string {
-  const { m, d } = parts(iso);
-  return `${d} ${EN[m].slice(0, 3)}`;
-}
-
 export function clock(iso: string): string {
   const h = Number(iso.slice(11, 13));
   const min = iso.slice(14, 16);

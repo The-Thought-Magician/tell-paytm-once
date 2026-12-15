@@ -11,24 +11,43 @@ It shows recorded Gemini runs.
 
 ## Run it
 
-You need Python 3.10 or later and nothing else.
+You need Node.js 22.18 or later.
 
 ```sh
 git clone https://github.com/The-Thought-Magician/tell-paytm-once
 cd tell-paytm-once
-python3 run.py
+npm ci
+cp .env.example .env.local
 ```
 
-Open http://127.0.0.1:8300, pick a case and press Start.
-Without a key, the page replays recorded Gemini runs through the same tools and checks.
-To run the AI live, or to use your own voice note and screenshot, set a Gemini key first:
+Open `.env.local` and set two values:
+
+- `SITE_PASSWORD`: the password you will type on the sign-in page.
+- `SESSION_SECRET`: at least 32 random characters. Make one with `openssl rand -base64 48`.
 
 ```sh
-export GEMINI_API_KEY=...
-python3 run.py
+npm run build
+npm start
 ```
 
-A live run sends the voice note and the screenshot to Google's Gemini API, so use made-up data.
+Open http://localhost:3000, sign in, pick a case and press Start.
+`GEMINI_API_KEY` is optional.
+Without it, the page replays recorded Gemini runs through the same tools and checks.
+With it, you can run the AI live, or use your own voice note and screenshot.
+A live run sends them to Google's Gemini API, so use made-up data.
+`GEMINI_MODEL` is optional too and changes the model.
+
+The hosted demo is at HOSTED_URL.
+It is password protected, and judges get the password from the team.
+
+## How the site is protected
+
+- Every page and API call needs a sign-in, except `/login` and the static build files. The password is checked on the server and compared in constant time.
+- A correct password sets a signed, `HttpOnly` cookie that lasts seven days. After ten wrong passwords from one address in ten minutes, that address waits.
+- The server keeps no run. After each step it sends back the run and a signed run token, and the next step must send the token back. A changed or expired token (two hours) is refused, so the browser cannot alter findings, checks or reports.
+- The Gemini key stays on the server. It is never sent to the browser, logged or written to a file.
+- Live runs are limited to 12 a day per browser, held in a signed cookie, and to 30 an hour and 2 at once per server instance, held in that instance's memory. A person can clear the cookie and each instance counts for itself, so these are soft limits.
+- Other protections: same-origin checks on every POST, a 4 MB body limit, a strict Content-Security-Policy and `no-store` on API replies.
 
 ## Why it matters
 
@@ -49,7 +68,7 @@ The customer's story is what sends them down different routes, and that is the A
 
 ## Who does what
 
-| AI (`tellonce/agent.py`) | Code (`checks.py`, `rules.py`, `reports.py`) | People |
+| AI (`lib/engine/agent.ts`) | Code (`checks.ts`, `rules.ts`, `reports.ts` in `lib/engine`) | People |
 |---|---|---|
 | Hears the voice note and reads the screenshot | Rejects an answer that fails any of seven checks | The customer confirms the facts and the category |
 | Chooses which records to open | Sets the route, the deadlines and the compensation pre-check | Staff read the reports and approve |
@@ -67,9 +86,13 @@ I improved the instructions on these same three cases, so this shows the runs ar
 An earlier version once labelled the wrong-transfer case as coercion.
 That is why the AI must now quote the words behind its category, and why the customer confirms the category in plain language.
 
+EVAL_RESULT
+
 ```sh
-python3 scripts/evaluate.py 5                          # needs a key
-python3 -m unittest discover -s tests -t .             # no key, no network
+npm test                                   # no key, no network
+npm run evaluate -- 5                      # needs GEMINI_API_KEY; 5 live runs per case
+npm run evaluate -- 5 police-call          # one case
+npm run record -- police-call              # needs a key; rewrites that case's replay.json if the checks pass
 ```
 
 ## Limits
@@ -80,6 +103,10 @@ python3 -m unittest discover -s tests -t .             # no key, no network
 - The voices, chats, names, payments and bank are all made up, and the voices are computer-generated.
 - The date is fixed at 6 January 2027 so that the new RBI rules apply.
 - The case hash shows whether a case file changed. It is not a signature.
-- There is no sign-in, storage or consent screen. A real pilot would need all three.
+- The sign-in is one shared password, not accounts. There is still no storage and no consent screen, and a real pilot would need all three.
+- Nothing is saved on the server. The run lives in the signed token that the browser holds, so a lost token is a lost run.
+- Reference numbers such as `DEMO-BANK-0001` come from the run id, are marked "simulated, not sent", and are not unique.
+- Live run limits are soft, as described above.
+- The engine was first written in Python and then moved to TypeScript.
 
 The full contract is in [DESIGN.md](DESIGN.md).

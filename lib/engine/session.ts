@@ -21,7 +21,7 @@ export type Verified = { ok: true; data: Json } | { ok: false; reason: "invalid"
 function mac(purpose: Purpose, body: string): Buffer {
   const secret = sessionSecret();
   if (secret === null) throw new Error("SESSION_SECRET is not set");
-  const key = createHmac("sha256", secret).update(`tellonce:${purpose}`).digest();
+  const key = createHmac("sha256", secret).update(`tell-paytm-once:${purpose}`).digest();
   return createHmac("sha256", key).update(`${purpose}.${body}`).digest();
 }
 

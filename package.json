@@ -1,14 +1,18 @@
 {
-  "name": "tell-paytm-once-design",
+  "name": "tell-paytm-once",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "test": "vitest run --maxWorkers=3",
     "typecheck": "tsc --noEmit",
-    "evaluate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts-ts/evaluate.ts"
+    "evaluate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register.ts scripts/evaluate.ts",
+    "record": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register.ts scripts/record.ts"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

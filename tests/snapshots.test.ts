@@ -54,7 +54,7 @@ function expected(id: CaseId, key: string): Json {
   return isObj(all) ? all[key] : null;
 }
 
-describe.each(CASE_IDS)("the TypeScript engine matches the Python output for %s", (id) => {
+describe.each(CASE_IDS)("the engine output matches the saved snapshot for %s", (id) => {
   test("confirm, staff and done screens", async () => {
     const state = await started(id);
     const same = (key: string): void => expect(plainRefs(toJson(pick(toJson(snapshot(state)))))).toEqual(plainRefs(pick(wording(expected(id, key)))));
