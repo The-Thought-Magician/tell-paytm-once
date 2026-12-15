@@ -49,7 +49,9 @@ function quote(detail: string): string {
   if (differs) return `The AI's quote does not match record ${differs[1]}.`;
   const m = /^(voice|screenshot) quote '(.*)' is not in/.exec(detail);
   if (!m) return "The AI quoted words that are not in what Meena said or showed.";
-  return m[1] === "voice" ? `The AI quoted words Meena never said: “${m[2]}”.` : `The AI quoted words that are not in the screenshot: “${m[2]}”.`;
+  const words = m[2].split(/\s+/);
+  const shown = words.length > 10 ? `${words.slice(0, 8).join(" ")}…` : m[2];
+  return `This quote is not word for word in Meena's ${m[1] === "voice" ? "voice note" : "screenshot"}: “${shown}”.`;
 }
 
 function category(detail: string): string {

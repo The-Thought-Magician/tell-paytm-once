@@ -18,3 +18,8 @@ test("a name taken from the wrong record is explained as that", () => {
   const detail = "PAY-7001 has no field payee_name. Its fields are id, customer_id";
   expect(plainFailure({ id: "quotes_match", ok: false, label: "", detail })).toBe("The AI took the payee's name from the wrong record. PAY-7001 does not hold it.");
 });
+
+test("a long voice quote is cut short", () => {
+  const detail = "voice quote 'a b c d e f g h i j k l' is not in the transcript";
+  expect(plainFailure({ id: "quotes_match", ok: false, label: "", detail })).toBe("This quote is not word for word in Meena's voice note: “a b c d e f g h…”.");
+});
