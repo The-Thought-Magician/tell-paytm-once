@@ -45,13 +45,14 @@ export function takeSlot(newRun: boolean, now: number = Date.now()): Slot {
   };
 }
 
+const recentFails = (ip: string, now: number): number[] => (logins.get(ip) ?? []).filter((t) => now - t < LOGIN_WINDOW_MS);
+
 export function loginAllowed(ip: string, now: number = Date.now()): boolean {
-  const recent = (logins.get(ip) ?? []).filter((t) => now - t < LOGIN_WINDOW_MS);
-  if (logins.size > 5000) logins = new Map([...logins].filter(([, times]) => times.some((t) => now - t < LOGIN_WINDOW_MS)));
-  if (recent.length >= LOGIN_TRIES) {
-    logins.set(ip, recent);
-    return false;
-  }
-  logins.set(ip, [...recent, now]);
-  return true;
+  return recentFails(ip, now).length < LOGIN_TRIES;
+}
+
+// Only wrong passwords count, so many people behind one Wi-Fi address can all sign in.
+export function loginFailed(ip: string, now: number = Date.now()): void {
+  if (logins.size > 5000) logins = new Map([...logins].filter(([key]) => recentFails(key, now).length > 0));
+  logins.set(ip, [...recentFails(ip, now), now]);
 }

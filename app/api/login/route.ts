@@ -1,6 +1,6 @@
 import { Failure, guard, json, readBody, route } from "../../../lib/engine/api";
 import { sleep } from "../../../lib/engine/gemini";
-import { loginAllowed } from "../../../lib/engine/limits";
+import { loginAllowed, loginFailed } from "../../../lib/engine/limits";
 import { passwordMatches, sessionCookie } from "../../../lib/engine/session";
 
 export const runtime = "nodejs";
@@ -17,8 +17,10 @@ export const POST = route(async (request) => {
   if (typeof password !== "string" || password.length < 1 || password.length > 200) {
     throw new Failure(400, "bad_request", "password must be text of 1 to 200 characters");
   }
-  if (!loginAllowed(clientIp(request))) throw new Failure(429, "bad_request", "Too many tries. Wait a few minutes and try again.");
+  const ip = clientIp(request);
+  if (!loginAllowed(ip)) throw new Failure(429, "bad_request", "Too many tries. Wait a few minutes and try again.");
   if (!passwordMatches(password)) {
+    loginFailed(ip);
     await sleep(0.4);
     throw new Failure(401, "signed_out", "That password is not right.");
   }

@@ -161,6 +161,10 @@ describe("login", () => {
     }
   });
 
+  test("correct sign-ins never use up the tries, so one shared address can sign many people in", async () => {
+    for (let i = 0; i < 25; i += 1) expect((await post(loginRoute, "/api/login", { password: PASSWORD }, { cookie: null, headers: { "x-forwarded-for": "9.9.9.9" } })).status).toBe(200);
+  });
+
   test("ten tries in ten minutes per address, then a wait", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const from = (ip: string) => ({ cookie: null, headers: { "x-forwarded-for": ip } });
