@@ -60,6 +60,7 @@ input[type=text], textarea {
 }
 label { display: block; font-weight: 600; margin: 8px 0 4px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sticky { position: sticky; bottom: 0; z-index: 2; border-top: 3px solid var(--ink); box-shadow: 0 -6px 12px rgba(0, 0, 0, .12); }
 .actions .row, .actions > button { margin-top: 8px; }
 .actions > button { margin-right: 8px; }
 
@@ -89,6 +90,16 @@ legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
 .trace li { padding: 8px 10px 8px 12px; border-left: 5px solid var(--line); border-bottom: 1px solid #e3e7ea; font-size: 0.9375rem; }
 .trace .kind { display: inline-block; font-weight: 700; font-size: 1rem; margin-right: 6px; }
 .trace .text { font-size: 1rem; }
+.record { margin-top: 4px; }
+.record summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.record-lines { padding: 4px 0 4px 12px; font-size: 0.9375rem; color: var(--muted); overflow-wrap: anywhere; }
+.check-lines { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.9375rem; }
+.check-lines li { padding: 2px 0; border: 0; font-size: inherit; overflow-wrap: anywhere; }
+.tests { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.tests > li { border: 2px solid var(--ink); padding: 8px 10px; }
+.tests .claim, .tests .verdict { display: block; }
+.tests .verdict { font-weight: 700; margin-top: 4px; color: var(--accent); }
+.tests > .not-rejected { border-color: var(--accent); border-width: 4px; }
 .trace .detail { display: block; color: var(--muted); font-size: 0.9375rem; margin-top: 2px; overflow-wrap: anywhere; }
 .trace li.k-accept { border-left-color: var(--ink); }
 .trace li.k-reject { border: 3px solid var(--accent); background: #fff; margin: 6px 0; }

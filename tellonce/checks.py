@@ -3,6 +3,7 @@ import re
 from . import records as rec
 from .rules import parse_time
 
+MORE_FIELDS = re.compile(r",\s*\w+=")
 PUNCTUATION = re.compile(r"[।.,!?\"'“”‘’]")
 
 
@@ -69,6 +70,8 @@ def _quote_problem(fact, records, transcript):
         field, sign, value = fact["quote"].partition("=")
         if row is None:
             return f"{fact['ref']} is not a record"
+        if MORE_FIELDS.search(value):
+            return f"quote {fact['quote']!r} has more than one field: use one field per fact"
         if not sign or field not in row:
             return f"quote {fact['quote']!r} is not field=value of {fact['ref']}"
         if _value_text(row[field]) != value.strip():
@@ -108,3 +111,29 @@ def run_checks(findings, records, fetched):
         checks += [_amount_matches(findings, payment), _time_matches(findings, payment)]
     checks += [_quotes_match(findings, records), _category_supported(findings, records, payment)]
     return checks
+
+
+FALSE_QUOTE = "उन्होंने पैसे वापस करने का वादा किया था"
+
+
+def _look_alike(records, payment_id):
+    payee_new = {p["id"]: p["previous_payments_by_customer"] == 0 for p in records["payees"]}
+    mine = rec.find(records, payment_id)
+    others = [p for p in records["payments"] if p["id"] != payment_id]
+    others.sort(key=lambda p: (p["amount_inr"] != mine["amount_inr"], not payee_new[p["payee_id"]], abs(p["amount_inr"] - mine["amount_inr"])))
+    return others[0]["id"]
+
+
+def false_claims(findings, records, fetched):
+    """Run the checks on altered copies of accepted findings; used only to show the checks work."""
+    amount = {**findings, "amount_inr": findings["amount_inr"] + 10000}
+    other = _look_alike(records, findings["payment_id"])
+    swapped = {**findings, "payment_id": other}
+    invented = {**findings, "facts": findings["facts"] + [
+        {"text_en": "She was promised a refund", "text_hi": "वापसी का वादा", "source": "voice", "ref": "", "quote": FALSE_QUOTE}]}
+    cases = [
+        ("A wrong amount", f"Amount: ₹{amount['amount_inr']:,} instead of ₹{findings['amount_inr']:,}", amount),
+        ("Another payment", f"Payment: {other} instead of {findings['payment_id']}", swapped),
+        ("A voice quote the customer never said", f"Voice quote: \"{FALSE_QUOTE}\"", invented),
+    ]
+    return [{"title": title, "changed": changed, "checks": run_checks(copy, records, fetched)} for title, changed, copy in cases]

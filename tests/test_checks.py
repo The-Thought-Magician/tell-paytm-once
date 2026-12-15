@@ -55,6 +55,28 @@ class ChecksTest(unittest.TestCase):
         findings["facts"][0]["quote"] = "eighteen thousand"
         self.assertFalse(run(findings)["quotes_match"]["ok"])
 
+    def test_two_fields_in_one_quote_are_refused_with_a_hint(self):
+        findings = good_findings()
+        findings["facts"][0]["quote"] = "amount_inr=18000, method=UPI"
+        result = run(findings)["quotes_match"]
+        self.assertFalse(result["ok"])
+        self.assertIn("use one field per fact", result["detail"])
+
+    def test_false_claims_are_all_rejected(self):
+        tests = checks.false_claims(good_findings(), RECORDS, FETCHED)
+        self.assertEqual(len(tests), 3)
+        for test in tests:
+            self.assertTrue(test["title"] and test["changed"])
+            self.assertTrue(any(not c["ok"] for c in test["checks"]), test["title"])
+        self.assertIn("₹28,000", tests[0]["changed"])
+        self.assertIn("PAY-7002", tests[1]["changed"])
+        self.assertFalse(next(c for c in tests[2]["checks"] if c["id"] == "quotes_match")["ok"])
+
+    def test_false_claims_do_not_change_the_findings(self):
+        findings = good_findings()
+        checks.false_claims(findings, RECORDS, FETCHED)
+        self.assertEqual(findings, good_findings())
+
     def test_voice_quote_must_be_in_the_transcript(self):
         findings = good_findings()
         findings["facts"][2]["quote"] = "मुझे कुछ नहीं पता"

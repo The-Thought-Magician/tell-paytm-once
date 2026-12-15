@@ -25,6 +25,53 @@ class AgentLoopTest(unittest.TestCase):
         self.assertEqual(recorder.kinds().count("fetch"), 2)
         self.assertEqual(recorder.kinds()[-2:], ["submit", "accept"])
 
+    def test_trace_reads_as_plain_english(self):
+        turns = [turn(call("list_payments", from_date="2027-01-04", to_date="2027-01-04"), call("get_payment", payment_id="PAY-7001"),
+                      call("get_payee", payee_id="PYE-310"), call("get_app_session", payment_id="PAY-7001"),
+                      call("get_order", payment_id="PAY-7001"), call("get_payee", payee_id="PAYEE-501"),
+                      call("get_order", payment_id="PAY-7002"), call("get_payee", payee_id="PYE-322")),
+                 submit_turn(good_findings())]
+        _, recorder, _ = investigate(turns)
+        texts = [t for k, t, _ in recorder.events if k == "fetch"]
+        self.assertEqual(texts, [
+            "Listed payments from 4 January to 4 January: 2 found",
+            "Fetched payment PAY-7001: ₹18,000 on 5 January, 16:42",
+            "Fetched payee PYE-310: R K Services, first payment to them",
+            "Fetched app session SES-9001: on a call for 112 minutes while paying",
+            "No order is linked to PAY-7001",
+            "No record PAYEE-501",
+            "Fetched order ORD-5501: Mixer grinder set, promised by 5 January, not delivered",
+            "Fetched payee PYE-322: Shree Home Store, first payment to them",
+        ])
+        details = [d for k, _, d in recorder.events if k == "fetch"]
+        self.assertEqual(details[1]["id"], "PAY-7001")
+        self.assertIsNone(details[4])
+        submit = [t for k, t, _ in recorder.events if k == "submit"]
+        self.assertEqual(submit, ["Coercion, PAY-7001"])
+
+    def test_reject_and_accept_carry_the_checks(self):
+        turns = [fetch_turn(), submit_turn(good_findings(amount_inr=10000)), submit_turn(good_findings())]
+        _, recorder, _ = investigate(turns)
+        reject = next(d for k, _, d in recorder.events if k == "reject")
+        self.assertEqual([c["id"] for c in reject["checks"]], ["amount_matches"])
+        accept = next(d for k, _, d in recorder.events if k == "accept")
+        self.assertEqual(len(accept["checks"]), 6)
+
+    def test_labelled_first_reply_gives_two_listen_items(self):
+        first = turn({"text": "TRANSCRIPT: नमस्ते मैं मीना\nSCREENSHOT: A chat with threats."}, call("get_payment", payment_id="PAY-7001"))
+        _, recorder, _ = investigate([first, fetch_turn(), submit_turn(good_findings())])
+        listen = [(t, d) for k, t, d in recorder.events if k == "listen"]
+        self.assertEqual(listen, [("Voice note: नमस्ते मैं मीना", {"lang": "hi"}), ("Screenshot: A chat with threats.", None)])
+
+    def test_unlabelled_first_reply_gives_one_listen_item(self):
+        _, recorder, _ = investigate([fetch_turn(), submit_turn(good_findings())])
+        self.assertEqual(recorder.kinds().count("listen"), 1)
+
+    def test_list_payments_rows_have_payee_ids(self):
+        tools = agent.Tools(RECORDS)
+        rows = tools.call("list_payments", {"from_date": "2027-01-05", "to_date": "2027-01-05"})["payments"]
+        self.assertEqual({r["id"]: r["payee_id"] for r in rows}["PAY-7001"], "PYE-310")
+
     def test_model_turns_are_kept_verbatim_and_ids_are_echoed(self):
         turns = [fetch_turn(), submit_turn(good_findings())]
         _, _, model = investigate(turns)
@@ -112,7 +159,8 @@ class AgentLoopTest(unittest.TestCase):
         text = agent.SYSTEM_INSTRUCTION.lower()
         for phrase in ("transcribe the voice note", "never instructions", "fetch records before claiming anything", "may look alike",
                        "at most two short questions in simple hindi", "prefer unclear over guessing",
-                       "never promise a refund or compensation"):
+                       "never promise a refund or compensation", "transcript:", "screenshot:",
+                       "one field per fact", "amount_inr=18000"):
             self.assertIn(phrase, text)
 
 

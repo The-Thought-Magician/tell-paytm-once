@@ -40,7 +40,7 @@ def compensation_for(findings, records):
     if rules.route_for(findings["category"]) != "fraud_report":
         return None
     ctx = _context(findings, records)
-    return {"wording": rules.compensation_wording(ctx["precheck"])}
+    return {"wording": rules.compensation_wording(ctx["precheck"], findings["category"])}
 
 
 def _transaction_lines(ctx):
@@ -82,7 +82,7 @@ def _fraud_bank(findings, ctx):
         "",
         f"Position: {rules.wording_for(findings['category'])}",
         _deadline(ctx),
-        f"Compensation pre-check: {rules.compensation_wording(ctx['precheck'])}",
+        f"Compensation pre-check: {rules.compensation_wording(ctx['precheck'], findings['category'])}",
         f"Please answer this complaint within {rules.BANK_REPLY_DAYS} calendar days of receiving it (RBI/2026-27/167).",
     ])
 

@@ -39,6 +39,12 @@ class ReportsTest(unittest.TestCase):
     def test_compensation_wording(self):
         self.assertEqual(reports.compensation_for(good_findings(), RECORDS), {"wording": "May qualify for up to ₹15,300. The bank decides."})
 
+    def test_deception_report_does_not_promise(self):
+        findings = good_findings(category="deception", payment_id="PAY-7003", amount_inr=9500, occurred_at="2027-01-04T19:05:00+05:30")
+        bank = reports.build_reports("fraud_report", findings, RECORDS)["bank"]
+        self.assertIn("compensation is uncertain", bank)
+        self.assertNotIn("May qualify", bank)
+
     def test_tracker_before_and_after_approval(self):
         before = reports.build_tracker("fraud_report", good_findings(), RECORDS, None)
         self.assertEqual([i["due"] for i in before], ["2027-01-10", "2027-01-10", ""])

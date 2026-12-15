@@ -90,6 +90,11 @@ Every rejection stays visible in the case trace.
   Trace items: `{n, kind, text, detail}` with `kind` one of `listen`, `fetch`, `ask`, `answer`, `submit`, `reject`, `accept`, `error`.
 - `POST /api/runs/<id>/answer` `{text}`.
 - `POST /api/runs/<id>/confirm` `{ok: true}`, or `{ok: false, note}` → `staff_review`.
+- `POST /api/runs/<id>/test-checks` `{}` → `{tests: [{title, changed, checks}]}`; allowed in status `confirm`, `staff` or `done`, never changes the run or its hash.
+  It runs the checks on altered copies of the accepted findings: the amount plus ₹10,000, the ID of another look-alike payment, and a voice quote the customer never said.
+  Every test should be rejected by at least one failed check; the page says "Not rejected" if one is not.
+- `POST` requests are refused with 403 unless the `Host` header is `127.0.0.1:<port>` or `localhost:<port>` and any `Origin` header is the same.
+  Static pages carry `Content-Security-Policy: default-src 'self'; media-src 'self' blob:; img-src 'self' blob:`.
 - `POST /api/runs/<id>/approve` `{reviewer, ok}` → writes simulated references such as `DEMO-BANK-0001` and `DEMO-1930-0001`, each marked "simulated, not sent".
 
 `reports`: `{bank: text, cyber: text}` for `fraud_report`, `{merchant: text}` for `merchant_refund`.

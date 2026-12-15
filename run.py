@@ -4,6 +4,7 @@ import binascii
 import json
 import os
 import re
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -22,6 +23,7 @@ STATIC_TYPES = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
     ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".json": "application/json", ".ico": "image/x-icon",
 }
+CSP = "default-src 'self'; media-src 'self' blob:; img-src 'self' blob:"
 RUN_ID = r"([0-9a-f]{12})"
 
 
@@ -147,6 +149,9 @@ class App:
         self._guard(lambda: self.run(run_id).confirm(ok, note))
         return {"ok": True}
 
+    def test_checks(self, run_id, body):
+        return self._guard(lambda: self.run(run_id).test_checks())
+
     def approve(self, run_id, body):
         reviewer, ok = _text(body, "reviewer", 80), _bool(body, "ok")
         self._guard(lambda: self.run(run_id).approve(reviewer, ok, self.store.next_ref))
@@ -155,7 +160,7 @@ class App:
     @staticmethod
     def _guard(action):
         try:
-            action()
+            return action()
         except runs.Conflict as err:
             raise ApiError(409, str(err)) from None
 
@@ -189,7 +194,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        if status in (411, 413):
+        if content_type in STATIC_TYPES.values():
+            self.send_header("Content-Security-Policy", CSP)
+        if status in (403, 411, 413):
             self.send_header("Connection", "close")
             self.close_connection = True
         self.end_headers()
@@ -212,14 +219,22 @@ class Handler(BaseHTTPRequestHandler):
         data, content_type = self.app.static_file(path)
         return 200, data, content_type
 
+    def _own_origin(self):
+        port = self.server.server_address[1]
+        hosts = (f"127.0.0.1:{port}", f"localhost:{port}")
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") not in hosts or (origin is not None and origin not in [f"http://{h}" for h in hosts]):
+            raise ApiError(403, "This request did not come from this page")
+
     def _post(self, path):
+        self._own_origin()
         body = self._read_json()
         if path == "/api/runs":
             return 200, self.app.create_run(body), None
-        match = re.fullmatch(rf"/api/runs/{RUN_ID}/(answer|confirm|approve)", path)
+        match = re.fullmatch(rf"/api/runs/{RUN_ID}/(answer|confirm|approve|test-checks)", path)
         if not match:
             raise ApiError(404, "Not found")
-        action = getattr(self.app, match.group(2))
+        action = getattr(self.app, match.group(2).replace("-", "_"))
         return 200, action(match.group(1), body), None
 
     def _read_json(self):
@@ -238,9 +253,16 @@ class Handler(BaseHTTPRequestHandler):
         return body
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 def make_server(app, port):
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    server.daemon_threads = True
+    server = Server(("127.0.0.1", port), Handler)
     server.app = app
     return server
 

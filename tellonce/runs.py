@@ -5,7 +5,7 @@ import sys
 import threading
 import uuid
 
-from . import agent, reports, rules
+from . import agent, checks, reports, rules
 from .gemini import ModelError
 
 MAX_LIVE = 4
@@ -41,6 +41,7 @@ class Run:
         self.question = None
         self.findings = None
         self.checks = []
+        self.fetched = set()
         self.route = None
         self.reports = {}
         self.approvals = []
@@ -90,6 +91,7 @@ class Run:
     def finish(self, result):
         with self.cond:
             self.findings, self.checks = result["findings"], result["checks"]
+            self.fetched = set(result["fetched"])
             self.route = rules.route_for(self.findings["category"]) if result["passed"] else "staff_review"
             self._set_status("confirm" if self.route in REPORT_ROUTES else "staff")
 
@@ -119,6 +121,13 @@ class Run:
                 references.append({"to": kind, "ref": next_ref(prefix), "state": SIMULATED_NOTE})
             self.approvals.append({"reviewer": reviewer, "ok": ok, "at": rules.NOW.isoformat(), "references": references})
             self._set_status("done")
+
+    def test_checks(self):
+        with self.cond:
+            if self.status not in ("confirm", "staff", "done") or not self.findings or not all(c["ok"] for c in self.checks):
+                raise Conflict("There are no accepted findings to test")
+            findings, fetched = copy.deepcopy(self.findings), set(self.fetched)
+        return {"tests": checks.false_claims(findings, self.records, fetched)}
 
     def set_usage(self, usage):
         with self.cond:

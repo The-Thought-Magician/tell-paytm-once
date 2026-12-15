@@ -51,8 +51,13 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(precheck(50000, "2027-01-05T10:00:00+05:30")["up_to_inr"], 25000)
 
     def test_wording_never_promises(self):
-        text = rules.compensation_wording(precheck(18000, "2027-01-05T16:42:00+05:30"))
+        text = rules.compensation_wording(precheck(18000, "2027-01-05T16:42:00+05:30"), "coercion")
         self.assertEqual(text, "May qualify for up to ₹15,300. The bank decides.")
+
+    def test_deception_wording_is_not_a_promise(self):
+        text = rules.compensation_wording(precheck(9500, "2027-01-04T19:05:00+05:30"), "deception")
+        self.assertEqual(text, "RBI's definition does not clearly cover this, so compensation is uncertain. "
+                               "If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.")
 
 
 if __name__ == "__main__":

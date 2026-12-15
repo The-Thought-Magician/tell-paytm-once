@@ -73,7 +73,11 @@ ROUTE_LABELS = {
 }
 
 
-def compensation_wording(precheck):
-    if precheck["passes"]:
-        return f"May qualify for up to ₹{precheck['up_to_inr']:,}. The bank decides."
-    return "Does not pass the pre-check: " + " ".join(precheck["reasons"]) + " The bank decides."
+def compensation_wording(precheck, category):
+    if not precheck["passes"]:
+        return "Does not pass the pre-check: " + " ".join(precheck["reasons"]) + " The bank decides."
+    limit = f"₹{precheck['up_to_inr']:,}"
+    if category == "deception":
+        return ("RBI's definition does not clearly cover this, so compensation is uncertain. "
+                f"If the bank accepts it as fraud, the limit would be {limit}. The bank decides.")
+    return f"May qualify for up to {limit}. The bank decides."

@@ -7,7 +7,8 @@ import threading
 import unittest
 
 import run
-from tellonce.gemini import GeminiModel
+from tellonce import agent
+from tellonce.gemini import GeminiModel, ReplayModel
 from tests.helpers import FIXTURES, RECORDS, ROOT, ScriptedModel, StubGemini, fetch_turn, good_findings, submit_turn
 
 KEY = "SECRET-KEY-VALUE-123"
@@ -91,7 +92,25 @@ class ReplayFlowTest(ApiBase):
         self.assertEqual([i["ref"] for i in done["tracker"]], ["DEMO-BANK-0001", "DEMO-1930-0001", ""])
         self.assertEqual({r["state"] for r in done["approvals"][0]["references"]}, {"simulated, not sent"})
         self.assertNotEqual(done["case_hash"], staff["case_hash"])
+        self.assertEqual(self.api("POST", f"/api/runs/{run_id}/test-checks", {})[0], 200)
+        self.assertEqual(self.run_data(run_id)["case_hash"], done["case_hash"])
         self.assertRegex(done["case_hash"], r"^[0-9a-f]{64}$")
+
+    def test_test_checks_rejects_every_false_claim_and_changes_nothing(self):
+        run_id = self.start(mode="replay", case="police-call")
+        self.wait(run_id, "waiting_customer")
+        self.assertEqual(self.api("POST", f"/api/runs/{run_id}/test-checks", {})[0], 409)
+        self.api("POST", f"/api/runs/{run_id}/answer", {"text": "ok"})
+        self.wait(run_id, "confirm")
+        before = self.run_data(run_id)
+        status, data = self.api("POST", f"/api/runs/{run_id}/test-checks", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(len(data["tests"]), 3)
+        for test in data["tests"]:
+            self.assertEqual(set(test), {"title", "changed", "checks"})
+            self.assertTrue(any(not c["ok"] for c in test["checks"]), test["title"])
+        self.assertEqual(self.run_data(run_id), before)
+        self.assertEqual(self.api("POST", "/api/runs/abcdefabcdef/test-checks", {})[0], 404)
 
     def test_customer_can_decline_to_confirm(self):
         run_id = self.start(mode="replay", case="police-call")
@@ -189,13 +208,42 @@ class ValidationTest(ApiBase):
 
     def test_body_limit(self):
         with socket.create_connection(("127.0.0.1", self.port), timeout=WAIT) as sock:
-            sock.sendall(f"POST /api/runs HTTP/1.1\r\nHost: x\r\nContent-Length: {run.MAX_BODY + 1}\r\n\r\n".encode())
+            sock.sendall(f"POST /api/runs HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\nContent-Length: {run.MAX_BODY + 1}\r\n\r\n".encode())
             self.assertIn(b" 413 ", sock.recv(4096).split(b"\r\n")[0])
 
     def test_missing_length_is_refused(self):
         with socket.create_connection(("127.0.0.1", self.port), timeout=WAIT) as sock:
-            sock.sendall(b"POST /api/runs HTTP/1.1\r\nHost: x\r\n\r\n")
+            sock.sendall(f"POST /api/runs HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\n\r\n".encode())
             self.assertIn(b" 411 ", sock.recv(4096).split(b"\r\n")[0])
+
+
+class OriginTest(ApiBase):
+    def post(self, host, origin=None):
+        with socket.create_connection(("127.0.0.1", self.port), timeout=WAIT) as sock:
+            lines = [f"POST /api/runs HTTP/1.1", f"Host: {host}", "Content-Length: 2", "Connection: close"]
+            if origin:
+                lines.append(f"Origin: {origin}")
+            sock.sendall(("\r\n".join(lines) + "\r\n\r\n{}").encode())
+            return int(sock.recv(4096).split(b" ", 2)[1])
+
+    def test_own_page_is_allowed(self):
+        own = f"127.0.0.1:{self.port}"
+        self.assertEqual(self.post(own), 400)
+        self.assertEqual(self.post(own, f"http://{own}"), 400)
+        self.assertEqual(self.post(f"localhost:{self.port}", f"http://localhost:{self.port}"), 400)
+
+    def test_other_origin_or_host_is_refused(self):
+        own = f"127.0.0.1:{self.port}"
+        self.assertEqual(self.post(own, "http://evil.example"), 403)
+        self.assertEqual(self.post(own, "null"), 403)
+        self.assertEqual(self.post("evil.example", None), 403)
+        self.assertEqual(self.post("127.0.0.1:1", None), 403)
+
+    def test_static_pages_carry_a_csp(self):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port)
+        connection.request("GET", "/")
+        csp = connection.getresponse().getheader("Content-Security-Policy")
+        self.assertEqual(csp, "default-src 'self'; media-src 'self' blob:; img-src 'self' blob:")
 
 
 class FilesTest(ApiBase):
@@ -255,6 +303,18 @@ class KeyNeverLeaksTest(ApiBase):
         self.assertTrue(self.bodies)
         for payload in self.bodies:
             self.assertNotIn(KEY.encode(), payload)
+
+
+class ShippedRecordingsTest(unittest.TestCase):
+    def test_every_recording_still_replays_to_the_expected_answer(self):
+        for case_id in ("police-call", "missing-mixer", "wrong-transfer"):
+            folder = ROOT / "data" / "cases" / case_id
+            case = json.loads((folder / "case.json").read_text(encoding="utf-8"))
+            model = ReplayModel(json.loads((folder / "replay.json").read_text(encoding="utf-8")), delay=0)
+            result = agent.investigate({}, RECORDS, lambda *a: None, lambda hi, en: model.take_answer(), model)
+            self.assertTrue(result["passed"], case_id)
+            self.assertEqual(result["findings"]["category"], case["expected"]["category"], case_id)
+            self.assertEqual(result["findings"]["payment_id"], case["expected"]["payment_id"], case_id)
 
 
 class ShippedDataTest(unittest.TestCase):

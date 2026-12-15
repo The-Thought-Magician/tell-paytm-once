@@ -4,7 +4,7 @@
 const $ = (id) => document.getElementById(id);
 
 const KINDS = {
-  listen: "Heard", fetch: "Fetched", ask: "Asked", answer: "Answered",
+  listen: "Heard", fetch: "Lookup", ask: "Asked", answer: "Answered",
   submit: "Proposed", reject: "Rejected by code", accept: "Accepted", error: "Error",
 };
 const SOURCES = { record: "Record", voice: "Voice note", screenshot: "Screenshot" };
@@ -215,15 +215,41 @@ const STATUS_TEXT = {
   failed: "The run stopped.",
 };
 
+function checkLines(checks) {
+  const ul = h("ul", { class: "check-lines" });
+  for (const c of checks) ul.append(h("li", {}, (c.ok ? "✓ " : "✗ ") + str(c.label) + ": " + str(c.detail)));
+  return ul;
+}
+
+function recordLines(record) {
+  const box = h("div", { class: "record-lines" });
+  for (const [k, v] of Object.entries(record)) box.append(h("div", {}, `${k}: ${v === null ? "none" : str(v)}`));
+  return h("details", { class: "record" }, h("summary", {}, "Record"), box);
+}
+
+function traceItem(it) {
+  const li = h("li", { class: "k-" + it.kind });
+  const d = it.detail && typeof it.detail === "object" ? it.detail : null;
+  li.append(h("span", { class: "kind" }, KINDS[it.kind] || "Note"));
+  const text = str(it.text);
+  if (d && d.lang) {
+    const cut = text.indexOf(": ");
+    li.append(h("span", { class: "text" }, text.slice(0, cut + 2)), h("span", { class: "text", lang: d.lang }, text.slice(cut + 2)));
+  } else {
+    li.append(h("span", { class: "text" }, text));
+  }
+  if (it.kind === "ask" && d && d.question_hi) li.append(h("span", { class: "detail", lang: "hi" }, str(d.question_hi)));
+  if (d && Array.isArray(d.checks)) li.append(checkLines(d.checks));
+  else if (it.kind === "fetch" && d) li.append(recordLines(d));
+  return li;
+}
+
 function renderInvestigate(run) {
   $("inv-status").textContent = STATUS_TEXT[run.status] || "";
   const list = $("trace");
   for (const it of run.trace || []) {
     if (state.shown.has(it.n)) continue;
-    const kind = KINDS[it.kind] || "Note";
-    const li = h("li", { class: "k-" + it.kind });
-    li.append(h("span", { class: "kind" }, kind), h("span", { class: "text" }, str(it.text)));
-    if (it.detail) li.append(h("span", { class: "detail" }, str(it.detail)));
+    const li = traceItem(it);
     list.append(li);
     state.shown.set(it.n, li);
     list.scrollTop = list.scrollHeight;
@@ -301,6 +327,7 @@ function buildConfirm(run) {
     if (c.detail) li.append(h("span", { class: "detail" }, str(c.detail)));
     checks.append(li);
   }
+  $("test-results").replaceChildren();
   $("wrong-box").hidden = true; $("wrong-note").value = "";
   $("btn-confirm").disabled = false; $("btn-wrong").disabled = false;
 }
@@ -311,6 +338,29 @@ $("btn-wrong-send").addEventListener("click", () => {
   const note = $("wrong-note").value.trim();
   if (!note) { showError("Write a short note about what is wrong."); $("wrong-note").focus(); return; }
   act("confirm", { ok: false, note }, ["btn-confirm", "btn-wrong", "btn-wrong-send"]);
+});
+
+$("btn-test-checks").addEventListener("click", async () => {
+  clearError();
+  const btn = $("btn-test-checks");
+  btn.disabled = true;
+  try {
+    const data = await api(`/api/runs/${encodeURIComponent(state.runId)}/test-checks`, {});
+    const out = $("test-results"); out.replaceChildren();
+    for (const t of data.tests || []) {
+      const failed = (t.checks || []).filter((c) => !c.ok);
+      const li = h("li", { class: failed.length ? "rejected" : "not-rejected" },
+        h("strong", {}, str(t.title)),
+        h("span", { class: "claim" }, "False claim: " + str(t.changed)),
+        h("span", { class: "verdict" }, failed.length ? "Rejected by code" : "Not rejected"));
+      if (failed.length) li.append(checkLines(failed));
+      out.append(li);
+    }
+  } catch (e) {
+    showError(e.message + " You can press the button again.");
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 async function act(path, body, ids) {
@@ -360,6 +410,7 @@ function buildApprove(run) {
     const wrap = h("div", {}, h("h4", {}, titles[k] || k), pre);
     box.append(wrap);
   }
+  if (!box.children.length) box.append(h("p", { class: "hint" }, "No report is prepared for this route."));
   $("btn-approve").disabled = false; $("btn-reject").disabled = false;
 }
 

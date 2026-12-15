@@ -127,7 +127,7 @@
         <ul id="checks" class="checks"></ul>
       </div>
     </div>
-    <div class="panel actions">
+    <div class="panel actions sticky">
       <button type="button" id="btn-confirm" class="primary">Yes, this is right</button>
       <button type="button" id="btn-wrong">Something is wrong</button>
       <div id="wrong-box" hidden>
@@ -135,6 +135,12 @@
         <textarea id="wrong-note" rows="3"></textarea>
         <button type="button" id="btn-wrong-send">Send note to staff</button>
       </div>
+    </div>
+    <div class="panel" id="test-box">
+      <h3>Test the checks</h3>
+      <p class="hint">These false claims are made by the test, not by the AI.</p>
+      <button type="button" id="btn-test-checks">Test the checks with false claims</button>
+      <ol id="test-results" class="tests" aria-live="polite"></ol>
     </div>
   </section>
 
@@ -155,7 +161,7 @@
       <h3>Reports (prepared, not sent)</h3>
       <div id="reports" class="reports"></div>
     </div>
-    <div class="panel actions">
+    <div class="panel actions sticky">
       <label for="reviewer">Reviewer name</label>
       <input type="text" id="reviewer" value="Demo reviewer" autocomplete="off">
       <div class="row">
