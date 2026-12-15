@@ -96,7 +96,7 @@ Trace items are `{n, kind, text, detail}` with `kind` one of `listen`, `fetch`, 
 `case_hash` is the SHA-256 of the canonical JSON of findings, checks, reports and approvals, so a later edit shows.
 Approval writes simulated references such as `DEMO-BANK-0001`, `DEMO-1930-0001` and `DEMO-SHOP-0001`, each marked "simulated, not sent"; the digits come from the run id.
 
-"Test the checks with false claims" runs the checks on altered copies of the accepted findings: the amount plus ₹10,000, the ID of another look-alike payment, and a voice quote the customer never said.
+"Try to fool the checks" runs the checks on altered copies of the accepted findings: the amount plus ₹10,000, the ID of another look-alike payment, and a voice quote the customer never said.
 It is allowed in status `confirm`, `staff` or `done` and never changes the run or its hash.
 Every test should be rejected by at least one failed check; the page says "Not rejected" if one is not.
 

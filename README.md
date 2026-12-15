@@ -6,7 +6,7 @@ AI investigates, code checks, people approve, and the reports for the bank and t
 This is a hackathon prototype by Team Shadow Monarch (Chiranjeet Mishra) for the Paytm Build for India AI Hackathon, Bengaluru.
 It uses made-up data, it is not a Paytm product, and it sends nothing to any bank, 1930 or Paytm.
 
-[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (2 min 37 s, narrated, with captions).
+[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (VIDEO_LENGTH, narrated, with captions).
 It shows recorded Gemini runs.
 
 ## Run it
@@ -30,14 +30,14 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000, sign in, pick a case and press Start.
+Open http://localhost:3000, sign in, pick a case and press "Send report".
 `GEMINI_API_KEY` is optional.
 Without it, the page replays recorded Gemini runs through the same tools and checks.
 With it, you can run the AI live, or use your own voice note and screenshot.
 A live run sends them to Google's Gemini API, so use made-up data.
 `GEMINI_MODEL` is optional too and changes the model.
 
-The hosted demo is at HOSTED_URL.
+The hosted demo is at https://shadow-monarch-demo.vercel.app.
 It is password protected, and judges get the password from the team.
 
 ## How the site is protected
@@ -77,16 +77,17 @@ The customer's story is what sends them down different routes, and that is the A
 The AI has read-only tools.
 It cannot move money, file a report or contact anyone.
 After three rejected answers, the case goes to a person.
-On the Confirm screen, "Test the checks with false claims" feeds the code a wrong amount, a wrong payment and words she never said, and shows each one being rejected.
+On the staff desk, "Try to fool the checks" feeds the code a wrong amount, a wrong payment and words she never said, and shows each one being rejected.
 
 ## Results
 
-On 15 December 2026, 15 of 15 live runs with `gemini-3.5-flash-lite` gave the right category and payment, five runs for each case.
-I improved the instructions on these same three cases, so this shows the runs are repeatable, not how the AI would do on new complaints.
+EVAL_RESULT
+I improved the instructions on these same three cases, so this does not show how the AI would do on new complaints.
+
+Two of the three sample voice notes first had an English instruction to the voice generator spoken at their start, which could have hinted at the category.
+They were replaced on 15 December 2026, the cases were recorded again, and results from before that are withdrawn.
 An earlier version once labelled the wrong-transfer case as coercion.
 That is why the AI must now quote the words behind its category, and why the customer confirms the category in plain language.
-
-EVAL_RESULT
 
 ```sh
 npm test                                   # no key, no network
