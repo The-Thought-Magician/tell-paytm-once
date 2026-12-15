@@ -76,6 +76,7 @@ Each check returns `{id, ok, label, detail}`.
 3. `amount_matches`, `time_matches`: the finding equals the payment record.
 4. `quotes_match`: every `field=value` quote equals the record; every voice quote appears in the transcript the AI submitted.
 5. `category_supported`: at least one voice or screenshot fact backs the category; `merchant_dispute` needs a linked order.
+6. `summary_grounded`: the English summary may not say a record shows no receipt ("records show", "confirm" and similar with "no incoming", "not received" and similar), unless a fact quotes `delivered_at=null`.
 
 A failed check goes back to the agent as a tool error with the reason, at most twice; then the route is `staff_review`.
 Every rejection stays visible in the case trace.

@@ -17,7 +17,7 @@ def fact(source, ref, quote):
 class ChecksTest(unittest.TestCase):
     def test_good_findings_pass_every_check(self):
         result = run(good_findings())
-        self.assertEqual(set(result), {"payment_exists", "fetched", "amount_matches", "time_matches", "quotes_match", "category_supported"})
+        self.assertEqual(set(result), {"payment_exists", "fetched", "amount_matches", "time_matches", "quotes_match", "summary_grounded", "category_supported"})
         self.assertTrue(all(c["ok"] for c in result.values()), result)
         self.assertTrue(all({"id", "ok", "label", "detail"} == set(c) for c in result.values()))
 
@@ -62,6 +62,25 @@ class ChecksTest(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertIn("use one field per fact", result["detail"])
 
+    def test_quote_naming_a_missing_field_lists_the_record_fields(self):
+        findings = good_findings()
+        findings["facts"][1]["quote"] = "payee_name=R K Services"
+        result = run(findings)["quotes_match"]
+        self.assertIn("PYE-310 has no field payee_name. Its fields are id, name, upi_id", result["detail"])
+
+    def test_summary_claiming_records_show_a_missing_receipt_fails(self):
+        findings = good_findings(summary_en="The records show no incoming credit for her.")
+        self.assertFalse(run(findings)["summary_grounded"]["ok"])
+
+    def test_summary_claiming_non_receipt_passes_with_a_null_delivery_fact(self):
+        findings = good_findings(summary_en="The records confirm the order was never received.")
+        findings["facts"].append(fact("record", "ORD-5501", "delivered_at=null"))
+        self.assertTrue(run(findings, FETCHED | {"ORD-5501"})["summary_grounded"]["ok"])
+
+    def test_customer_only_summary_about_non_receipt_passes(self):
+        findings = good_findings(summary_en="You told us that the item was never received.")
+        self.assertTrue(run(findings)["summary_grounded"]["ok"])
+
     def test_false_claims_are_all_rejected(self):
         tests = checks.false_claims(good_findings(), RECORDS, FETCHED)
         self.assertEqual(len(tests), 3)
@@ -98,7 +117,7 @@ class ChecksTest(unittest.TestCase):
     def test_unclear_without_payment_skips_payment_checks(self):
         result = run(good_findings(category="unclear", payment_id=None, amount_inr=None, occurred_at=None,
                                    facts=[fact("voice", "", "दो घंटे तक कॉल पर रखा")]))
-        self.assertEqual(set(result), {"fetched", "quotes_match", "category_supported"})
+        self.assertEqual(set(result), {"fetched", "quotes_match", "summary_grounded", "category_supported"})
         self.assertTrue(all(c["ok"] for c in result.values()))
 
 

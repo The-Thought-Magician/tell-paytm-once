@@ -5,6 +5,9 @@ from .rules import parse_time
 
 MORE_FIELDS = re.compile(r",\s*\w+=")
 PUNCTUATION = re.compile(r"[।.,!?\"'“”‘’]")
+RECORD_OVERCLAIM = re.compile(r"\brecords?\b[^.!?]*\b(show|confirm|indicat)\w*", re.IGNORECASE)
+NO_RECEIPT = re.compile(r"\b(no incoming|no credit|not received|never received|did not receive)\b", re.IGNORECASE)
+NON_DELIVERY_QUOTE = "delivered_at=null"
 
 
 def _check(check_id, ok, label, detail):
@@ -72,7 +75,9 @@ def _quote_problem(fact, records, transcript):
             return f"{fact['ref']} is not a record"
         if MORE_FIELDS.search(value):
             return f"quote {fact['quote']!r} has more than one field: use one field per fact"
-        if not sign or field not in row:
+        if sign and field not in row:
+            return f"{fact['ref']} has no field {field}. Its fields are {', '.join(row)}"
+        if not sign:
             return f"quote {fact['quote']!r} is not field=value of {fact['ref']}"
         if _value_text(row[field]) != value.strip():
             return f"{fact['ref']} has {field}={_value_text(row[field])}, not {value.strip()}"
@@ -88,6 +93,15 @@ def _quotes_match(findings, records):
     if problems:
         return _check("quotes_match", False, label, "; ".join(problems))
     return _check("quotes_match", True, label, f"{len(findings['facts'])} fact(s) checked")
+
+
+def _summary_grounded(findings):
+    label = "The summary does not credit records with more than they show"
+    text = findings["summary_en"]
+    non_delivery = any(f["source"] == "record" and f["quote"].replace(" ", "") == NON_DELIVERY_QUOTE for f in findings["facts"])
+    if RECORD_OVERCLAIM.search(text) and NO_RECEIPT.search(text) and not non_delivery:
+        return _check("summary_grounded", False, label, "Say only what your facts show, or add a fact quoting delivered_at=null")
+    return _check("summary_grounded", True, label, "The summary matches the facts")
 
 
 def _category_supported(findings, records, payment):
@@ -109,7 +123,7 @@ def run_checks(findings, records, fetched):
     checks.append(_fetched(findings, fetched))
     if checks[0]["id"] == "payment_exists":
         checks += [_amount_matches(findings, payment), _time_matches(findings, payment)]
-    checks += [_quotes_match(findings, records), _category_supported(findings, records, payment)]
+    checks += [_quotes_match(findings, records), _summary_grounded(findings), _category_supported(findings, records, payment)]
     return checks
 
 
