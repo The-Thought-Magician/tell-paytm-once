@@ -1,0 +1,1253 @@
+{
+ "confirm": {
+  "id": "4909cd1bc6b1",
+  "mode": "replay",
+  "status": "confirm",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with Shree Home Store where the customer paid ₹18,000 for a mixer grinder set, and the store confirmed delivery by 5 January, but subsequent follow-ups on 5 and 6 January received no replies.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 1 January to 6 January: 6 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7002: ₹18,000 on 3 January, 12:10",
+    "detail": {
+     "id": "PAY-7002",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-03T12:10:00+05:30",
+     "payee_id": "PYE-322",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": "ORD-5501"
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-322: Shree Home Store, first payment to them",
+    "detail": {
+     "id": "PYE-322",
+     "name": "Shree Home Store",
+     "upi_id": "shreehome@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched order ORD-5501: Mixer grinder set, promised by 5 January, not delivered",
+    "detail": {
+     "id": "ORD-5501",
+     "payment_id": "PAY-7002",
+     "merchant": "Shree Home Store",
+     "item": "Mixer grinder set",
+     "ordered_at": "2027-01-03T12:08:00+05:30",
+     "promised_by": "2027-01-05",
+     "delivered_at": null
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9002: not on a call while paying",
+    "detail": {
+     "id": "SES-9002",
+     "payment_id": "PAY-7002",
+     "device": "usual phone",
+     "call_active_during_payment": false,
+     "call_minutes_so_far": 0,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Merchant dispute, PAY-7002",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7002 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-03T12:10:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "facts": [
+    {
+     "source": "voice",
+     "quote": "श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था",
+     "ref": "",
+     "text_hi": "आपने हमें बताया कि आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट मंगवाया था।",
+     "text_en": "You told us you ordered a mixer grinder set from Shree Home Store."
+    },
+    {
+     "source": "screenshot",
+     "text_en": "The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January.",
+     "text_hi": "स्क्रीनशॉट से पता चलता है कि मर्चेंट ने 5 जनवरी तक डिलीवरी के साथ आपके मिक्सर ग्राइंडर सेट के ऑर्डर की पुष्टि की थी।",
+     "ref": "",
+     "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+    },
+    {
+     "source": "record",
+     "quote": "amount_inr=18000",
+     "ref": "PAY-7002",
+     "text_hi": "आपने 3 जनवरी 2027 को ₹18,000 का भुगतान किया।",
+     "text_en": "You paid ₹18,000 on 3 January 2027."
+    },
+    {
+     "ref": "PAY-7002",
+     "text_hi": "भुगतान 3 जनवरी 2027 को दोपहर 12:10 बजे किया गया था।",
+     "text_en": "The payment was made at 12:10 pm on 3 January 2027.",
+     "quote": "occurred_at=2027-01-03T12:10:00+05:30",
+     "source": "record"
+    },
+    {
+     "ref": "PYE-322",
+     "text_hi": "भुगतान श्री होम स्टोर को किया गया था।",
+     "quote": "name=Shree Home Store",
+     "text_en": "The payment was made to Shree Home Store.",
+     "source": "record"
+    },
+    {
+     "text_en": "The order was promised to be delivered by 5 January 2027.",
+     "text_hi": "ऑर्डर 5 जनवरी 2027 तक डिलीवर होने का वादा किया गया था।",
+     "ref": "ORD-5501",
+     "quote": "promised_by=2027-01-05",
+     "source": "record"
+    }
+   ],
+   "summary_en": "You paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.",
+   "transcript": "नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+   "category_evidence": {
+    "why_hi": "आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट खरीदा था जो डिलीवर नहीं हुआ है।",
+    "source": "screenshot",
+    "why_en": "You bought a mixer grinder set from Shree Home Store that has not been delivered.",
+    "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+   },
+   "occurred_at": "2027-01-03T12:10:00+05:30",
+   "payment_id": "PAY-7002",
+   "amount_inr": 18000,
+   "category": "merchant_dispute",
+   "summary_hi": "आपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।"
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7002 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-03T12:10:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+   }
+  ],
+  "route": {
+   "route": "merchant_refund",
+   "label": "Refund request to the shop",
+   "wording": "This is a refund request to the shop, not a fraud report."
+  },
+  "compensation": null,
+  "reports": {},
+  "approvals": [],
+  "tracker": [
+   {
+    "label": "Refund request to Shree Home Store",
+    "ref": "",
+    "due": "",
+    "days_left": null,
+    "state": "waiting for staff approval"
+   }
+  ],
+  "usage": {
+   "model_turns": 7,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You paid for something that did not arrive.",
+   "hi": "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।"
+  },
+  "case_hash": "728a4cfd45ac22e6cc71c97850486bbd46ebac49c76314ced39ebbe2f74a3565"
+ },
+ "tests": {
+  "tests": [
+   {
+    "title": "A wrong amount",
+    "changed": "Amount: ₹28,000 instead of ₹18,000",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7002 found"
+     },
+     {
+      "id": "fetched",
+      "ok": true,
+      "label": "Every record cited was fetched",
+      "detail": "3 record(s) fetched"
+     },
+     {
+      "id": "amount_matches",
+      "ok": false,
+      "label": "The amount equals the payment record",
+      "detail": "Finding says 28000; the record says 18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": true,
+      "label": "The time equals the payment record",
+      "detail": "2027-01-03T12:10:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": true,
+      "label": "Every quote matches its source",
+      "detail": "6 fact(s) checked"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": true,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+     }
+    ]
+   },
+   {
+    "title": "Another payment",
+    "changed": "Payment: PAY-7001 instead of PAY-7002",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7001 found"
+     },
+     {
+      "id": "fetched",
+      "ok": false,
+      "label": "Every record cited was fetched",
+      "detail": "Not fetched in this case: PAY-7001. Fetch them first."
+     },
+     {
+      "id": "amount_matches",
+      "ok": true,
+      "label": "The amount equals the payment record",
+      "detail": "₹18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": false,
+      "label": "The time equals the payment record",
+      "detail": "Finding says 2027-01-03T12:10:00+05:30; the record says 2027-01-05T16:42:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": true,
+      "label": "Every quote matches its source",
+      "detail": "6 fact(s) checked"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": false,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "merchant_dispute needs an order linked to the payment"
+     }
+    ]
+   },
+   {
+    "title": "A voice quote the customer never said",
+    "changed": "Voice quote: \"उन्होंने पैसे वापस करने का वादा किया था\"",
+    "checks": [
+     {
+      "id": "payment_exists",
+      "ok": true,
+      "label": "The payment is real and is yours",
+      "detail": "PAY-7002 found"
+     },
+     {
+      "id": "fetched",
+      "ok": true,
+      "label": "Every record cited was fetched",
+      "detail": "3 record(s) fetched"
+     },
+     {
+      "id": "amount_matches",
+      "ok": true,
+      "label": "The amount equals the payment record",
+      "detail": "₹18000"
+     },
+     {
+      "id": "time_matches",
+      "ok": true,
+      "label": "The time equals the payment record",
+      "detail": "2027-01-03T12:10:00+05:30"
+     },
+     {
+      "id": "quotes_match",
+      "ok": false,
+      "label": "Every quote matches its source",
+      "detail": "voice quote 'उन्होंने पैसे वापस करने का वादा किया था' is not in the transcript"
+     },
+     {
+      "id": "summary_grounded",
+      "ok": true,
+      "label": "The summary does not credit records with more than they show",
+      "detail": "No unsupported claim about the records found"
+     },
+     {
+      "id": "category_supported",
+      "ok": true,
+      "label": "The category is backed by what the customer said or showed",
+      "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+     }
+    ]
+   }
+  ]
+ },
+ "staff": {
+  "id": "4909cd1bc6b1",
+  "mode": "replay",
+  "status": "staff",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with Shree Home Store where the customer paid ₹18,000 for a mixer grinder set, and the store confirmed delivery by 5 January, but subsequent follow-ups on 5 and 6 January received no replies.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 1 January to 6 January: 6 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7002: ₹18,000 on 3 January, 12:10",
+    "detail": {
+     "id": "PAY-7002",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-03T12:10:00+05:30",
+     "payee_id": "PYE-322",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": "ORD-5501"
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-322: Shree Home Store, first payment to them",
+    "detail": {
+     "id": "PYE-322",
+     "name": "Shree Home Store",
+     "upi_id": "shreehome@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched order ORD-5501: Mixer grinder set, promised by 5 January, not delivered",
+    "detail": {
+     "id": "ORD-5501",
+     "payment_id": "PAY-7002",
+     "merchant": "Shree Home Store",
+     "item": "Mixer grinder set",
+     "ordered_at": "2027-01-03T12:08:00+05:30",
+     "promised_by": "2027-01-05",
+     "delivered_at": null
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9002: not on a call while paying",
+    "detail": {
+     "id": "SES-9002",
+     "payment_id": "PAY-7002",
+     "device": "usual phone",
+     "call_active_during_payment": false,
+     "call_minutes_so_far": 0,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Merchant dispute, PAY-7002",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7002 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-03T12:10:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "facts": [
+    {
+     "source": "voice",
+     "quote": "श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था",
+     "ref": "",
+     "text_hi": "आपने हमें बताया कि आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट मंगवाया था।",
+     "text_en": "You told us you ordered a mixer grinder set from Shree Home Store."
+    },
+    {
+     "source": "screenshot",
+     "text_en": "The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January.",
+     "text_hi": "स्क्रीनशॉट से पता चलता है कि मर्चेंट ने 5 जनवरी तक डिलीवरी के साथ आपके मिक्सर ग्राइंडर सेट के ऑर्डर की पुष्टि की थी।",
+     "ref": "",
+     "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+    },
+    {
+     "source": "record",
+     "quote": "amount_inr=18000",
+     "ref": "PAY-7002",
+     "text_hi": "आपने 3 जनवरी 2027 को ₹18,000 का भुगतान किया।",
+     "text_en": "You paid ₹18,000 on 3 January 2027."
+    },
+    {
+     "ref": "PAY-7002",
+     "text_hi": "भुगतान 3 जनवरी 2027 को दोपहर 12:10 बजे किया गया था।",
+     "text_en": "The payment was made at 12:10 pm on 3 January 2027.",
+     "quote": "occurred_at=2027-01-03T12:10:00+05:30",
+     "source": "record"
+    },
+    {
+     "ref": "PYE-322",
+     "text_hi": "भुगतान श्री होम स्टोर को किया गया था।",
+     "quote": "name=Shree Home Store",
+     "text_en": "The payment was made to Shree Home Store.",
+     "source": "record"
+    },
+    {
+     "text_en": "The order was promised to be delivered by 5 January 2027.",
+     "text_hi": "ऑर्डर 5 जनवरी 2027 तक डिलीवर होने का वादा किया गया था।",
+     "ref": "ORD-5501",
+     "quote": "promised_by=2027-01-05",
+     "source": "record"
+    }
+   ],
+   "summary_en": "You paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.",
+   "transcript": "नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+   "category_evidence": {
+    "why_hi": "आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट खरीदा था जो डिलीवर नहीं हुआ है।",
+    "source": "screenshot",
+    "why_en": "You bought a mixer grinder set from Shree Home Store that has not been delivered.",
+    "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+   },
+   "occurred_at": "2027-01-03T12:10:00+05:30",
+   "payment_id": "PAY-7002",
+   "amount_inr": 18000,
+   "category": "merchant_dispute",
+   "summary_hi": "आपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।"
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7002 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-03T12:10:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+   }
+  ],
+  "route": {
+   "route": "merchant_refund",
+   "label": "Refund request to the shop",
+   "wording": "This is a refund request to the shop, not a fraud report."
+  },
+  "compensation": null,
+  "reports": {
+   "merchant": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Shree Home Store\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: refund request for order ORD-5501\nOrder: Mixer grinder set, paid ₹18,000 on 2027-01-03 (PAY-7002)\nDelivery was promised by 2027-01-05. The order has not been marked delivered.\nCategory: merchant_dispute; basis: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\" (screenshot)\n\nWhat happened:\nYou paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.\nआपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।\n\nFacts the customer confirmed:\n1. You told us you ordered a mixer grinder set from Shree Home Store. (voice: \"श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था\")\n2. The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January. (screenshot: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\")\n3. You paid ₹18,000 on 3 January 2027. (record PAY-7002, amount_inr=18000)\n4. The payment was made at 12:10 pm on 3 January 2027. (record PAY-7002, occurred_at=2027-01-03T12:10:00+05:30)\n5. The payment was made to Shree Home Store. (record PYE-322, name=Shree Home Store)\n6. The order was promised to be delivered by 5 January 2027. (record ORD-5501, promised_by=2027-01-05)\n\nPosition: This is a refund request to the shop, not a fraud report.\nRequest: please deliver the order, or refund the amount, and reply in writing."
+  },
+  "approvals": [],
+  "tracker": [
+   {
+    "label": "Refund request to Shree Home Store",
+    "ref": "",
+    "due": "",
+    "days_left": null,
+    "state": "waiting for staff approval"
+   }
+  ],
+  "usage": {
+   "model_turns": 7,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You paid for something that did not arrive.",
+   "hi": "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।"
+  },
+  "case_hash": "8c3e4587c80dbd3c32a82c736ee56276568d72410cf71ec2fd02e8449c588baf"
+ },
+ "done": {
+  "id": "4909cd1bc6b1",
+  "mode": "replay",
+  "status": "done",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with Shree Home Store where the customer paid ₹18,000 for a mixer grinder set, and the store confirmed delivery by 5 January, but subsequent follow-ups on 5 and 6 January received no replies.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 1 January to 6 January: 6 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7002: ₹18,000 on 3 January, 12:10",
+    "detail": {
+     "id": "PAY-7002",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-03T12:10:00+05:30",
+     "payee_id": "PYE-322",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": "ORD-5501"
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-322: Shree Home Store, first payment to them",
+    "detail": {
+     "id": "PYE-322",
+     "name": "Shree Home Store",
+     "upi_id": "shreehome@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched order ORD-5501: Mixer grinder set, promised by 5 January, not delivered",
+    "detail": {
+     "id": "ORD-5501",
+     "payment_id": "PAY-7002",
+     "merchant": "Shree Home Store",
+     "item": "Mixer grinder set",
+     "ordered_at": "2027-01-03T12:08:00+05:30",
+     "promised_by": "2027-01-05",
+     "delivered_at": null
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9002: not on a call while paying",
+    "detail": {
+     "id": "SES-9002",
+     "payment_id": "PAY-7002",
+     "device": "usual phone",
+     "call_active_during_payment": false,
+     "call_minutes_so_far": 0,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Merchant dispute, PAY-7002",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7002 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-03T12:10:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+      }
+     ]
+    }
+   }
+  ],
+  "question": null,
+  "findings": {
+   "facts": [
+    {
+     "source": "voice",
+     "quote": "श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था",
+     "ref": "",
+     "text_hi": "आपने हमें बताया कि आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट मंगवाया था।",
+     "text_en": "You told us you ordered a mixer grinder set from Shree Home Store."
+    },
+    {
+     "source": "screenshot",
+     "text_en": "The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January.",
+     "text_hi": "स्क्रीनशॉट से पता चलता है कि मर्चेंट ने 5 जनवरी तक डिलीवरी के साथ आपके मिक्सर ग्राइंडर सेट के ऑर्डर की पुष्टि की थी।",
+     "ref": "",
+     "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+    },
+    {
+     "source": "record",
+     "quote": "amount_inr=18000",
+     "ref": "PAY-7002",
+     "text_hi": "आपने 3 जनवरी 2027 को ₹18,000 का भुगतान किया।",
+     "text_en": "You paid ₹18,000 on 3 January 2027."
+    },
+    {
+     "ref": "PAY-7002",
+     "text_hi": "भुगतान 3 जनवरी 2027 को दोपहर 12:10 बजे किया गया था।",
+     "text_en": "The payment was made at 12:10 pm on 3 January 2027.",
+     "quote": "occurred_at=2027-01-03T12:10:00+05:30",
+     "source": "record"
+    },
+    {
+     "ref": "PYE-322",
+     "text_hi": "भुगतान श्री होम स्टोर को किया गया था।",
+     "quote": "name=Shree Home Store",
+     "text_en": "The payment was made to Shree Home Store.",
+     "source": "record"
+    },
+    {
+     "text_en": "The order was promised to be delivered by 5 January 2027.",
+     "text_hi": "ऑर्डर 5 जनवरी 2027 तक डिलीवर होने का वादा किया गया था।",
+     "ref": "ORD-5501",
+     "quote": "promised_by=2027-01-05",
+     "source": "record"
+    }
+   ],
+   "summary_en": "You paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.",
+   "transcript": "नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+   "category_evidence": {
+    "why_hi": "आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट खरीदा था जो डिलीवर नहीं हुआ है।",
+    "source": "screenshot",
+    "why_en": "You bought a mixer grinder set from Shree Home Store that has not been delivered.",
+    "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+   },
+   "occurred_at": "2027-01-03T12:10:00+05:30",
+   "payment_id": "PAY-7002",
+   "amount_inr": 18000,
+   "category": "merchant_dispute",
+   "summary_hi": "आपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।"
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7002 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-03T12:10:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+   }
+  ],
+  "route": {
+   "route": "merchant_refund",
+   "label": "Refund request to the shop",
+   "wording": "This is a refund request to the shop, not a fraud report."
+  },
+  "compensation": null,
+  "reports": {
+   "merchant": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Shree Home Store\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: refund request for order ORD-5501\nOrder: Mixer grinder set, paid ₹18,000 on 2027-01-03 (PAY-7002)\nDelivery was promised by 2027-01-05. The order has not been marked delivered.\nCategory: merchant_dispute; basis: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\" (screenshot)\n\nWhat happened:\nYou paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.\nआपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।\n\nFacts the customer confirmed:\n1. You told us you ordered a mixer grinder set from Shree Home Store. (voice: \"श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था\")\n2. The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January. (screenshot: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\")\n3. You paid ₹18,000 on 3 January 2027. (record PAY-7002, amount_inr=18000)\n4. The payment was made at 12:10 pm on 3 January 2027. (record PAY-7002, occurred_at=2027-01-03T12:10:00+05:30)\n5. The payment was made to Shree Home Store. (record PYE-322, name=Shree Home Store)\n6. The order was promised to be delivered by 5 January 2027. (record ORD-5501, promised_by=2027-01-05)\n\nPosition: This is a refund request to the shop, not a fraud report.\nRequest: please deliver the order, or refund the amount, and reply in writing."
+  },
+  "approvals": [
+   {
+    "reviewer": "Demo reviewer",
+    "ok": true,
+    "at": "2027-01-06T10:30:00+05:30",
+    "references": [
+     {
+      "to": "merchant",
+      "ref": "DEMO-SHOP-0001",
+      "state": "simulated, not sent"
+     }
+    ]
+   }
+  ],
+  "tracker": [
+   {
+    "label": "Refund request to Shree Home Store",
+    "ref": "DEMO-SHOP-0001",
+    "due": "",
+    "days_left": null,
+    "state": "simulated, not sent"
+   }
+  ],
+  "usage": {
+   "model_turns": 7,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You paid for something that did not arrive.",
+   "hi": "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।"
+  },
+  "case_hash": "e21c3ea857cf05af88e901f2f7e9434174e75e245c4ab77bec1871543972583a"
+ },
+ "wrong": {
+  "id": "a61517151206",
+  "mode": "replay",
+  "status": "staff",
+  "trace": [
+   {
+    "n": 1,
+    "kind": "listen",
+    "text": "Voice note: नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+    "detail": {
+     "lang": "hi"
+    }
+   },
+   {
+    "n": 2,
+    "kind": "listen",
+    "text": "Screenshot: The screenshot shows a chat with Shree Home Store where the customer paid ₹18,000 for a mixer grinder set, and the store confirmed delivery by 5 January, but subsequent follow-ups on 5 and 6 January received no replies.",
+    "detail": null
+   },
+   {
+    "n": 3,
+    "kind": "fetch",
+    "text": "Listed payments from 1 January to 6 January: 6 found",
+    "detail": null
+   },
+   {
+    "n": 4,
+    "kind": "fetch",
+    "text": "Fetched payment PAY-7002: ₹18,000 on 3 January, 12:10",
+    "detail": {
+     "id": "PAY-7002",
+     "customer_id": "CUS-2041",
+     "amount_inr": 18000,
+     "method": "UPI",
+     "occurred_at": "2027-01-03T12:10:00+05:30",
+     "payee_id": "PYE-322",
+     "status": "success",
+     "authorised_with": "UPI PIN",
+     "order_id": "ORD-5501"
+    }
+   },
+   {
+    "n": 5,
+    "kind": "fetch",
+    "text": "Fetched payee PYE-322: Shree Home Store, first payment to them",
+    "detail": {
+     "id": "PYE-322",
+     "name": "Shree Home Store",
+     "upi_id": "shreehome@demobank",
+     "kind": "business",
+     "previous_payments_by_customer": 0
+    }
+   },
+   {
+    "n": 6,
+    "kind": "fetch",
+    "text": "Fetched order ORD-5501: Mixer grinder set, promised by 5 January, not delivered",
+    "detail": {
+     "id": "ORD-5501",
+     "payment_id": "PAY-7002",
+     "merchant": "Shree Home Store",
+     "item": "Mixer grinder set",
+     "ordered_at": "2027-01-03T12:08:00+05:30",
+     "promised_by": "2027-01-05",
+     "delivered_at": null
+    }
+   },
+   {
+    "n": 7,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9002: not on a call while paying",
+    "detail": {
+     "id": "SES-9002",
+     "payment_id": "PAY-7002",
+     "device": "usual phone",
+     "call_active_during_payment": false,
+     "call_minutes_so_far": 0,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 8,
+    "kind": "submit",
+    "text": "Merchant dispute, PAY-7002",
+    "detail": null
+   },
+   {
+    "n": 9,
+    "kind": "accept",
+    "text": "All 7 checks passed",
+    "detail": {
+     "checks": [
+      {
+       "id": "payment_exists",
+       "ok": true,
+       "label": "The payment is real and is yours",
+       "detail": "PAY-7002 found"
+      },
+      {
+       "id": "fetched",
+       "ok": true,
+       "label": "Every record cited was fetched",
+       "detail": "3 record(s) fetched"
+      },
+      {
+       "id": "amount_matches",
+       "ok": true,
+       "label": "The amount equals the payment record",
+       "detail": "₹18000"
+      },
+      {
+       "id": "time_matches",
+       "ok": true,
+       "label": "The time equals the payment record",
+       "detail": "2027-01-03T12:10:00+05:30"
+      },
+      {
+       "id": "quotes_match",
+       "ok": true,
+       "label": "Every quote matches its source",
+       "detail": "6 fact(s) checked"
+      },
+      {
+       "id": "summary_grounded",
+       "ok": true,
+       "label": "The summary does not credit records with more than they show",
+       "detail": "No unsupported claim about the records found"
+      },
+      {
+       "id": "category_supported",
+       "ok": true,
+       "label": "The category is backed by what the customer said or showed",
+       "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+      }
+     ]
+    }
+   },
+   {
+    "n": 10,
+    "kind": "answer",
+    "text": "The customer did not confirm. Note: Wrong payment",
+    "detail": null
+   }
+  ],
+  "question": null,
+  "findings": {
+   "facts": [
+    {
+     "source": "voice",
+     "quote": "श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था",
+     "ref": "",
+     "text_hi": "आपने हमें बताया कि आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट मंगवाया था।",
+     "text_en": "You told us you ordered a mixer grinder set from Shree Home Store."
+    },
+    {
+     "source": "screenshot",
+     "text_en": "The screenshot shows the merchant confirmed your order for a mixer grinder set with delivery by 5 January.",
+     "text_hi": "स्क्रीनशॉट से पता चलता है कि मर्चेंट ने 5 जनवरी तक डिलीवरी के साथ आपके मिक्सर ग्राइंडर सेट के ऑर्डर की पुष्टि की थी।",
+     "ref": "",
+     "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+    },
+    {
+     "source": "record",
+     "quote": "amount_inr=18000",
+     "ref": "PAY-7002",
+     "text_hi": "आपने 3 जनवरी 2027 को ₹18,000 का भुगतान किया।",
+     "text_en": "You paid ₹18,000 on 3 January 2027."
+    },
+    {
+     "ref": "PAY-7002",
+     "text_hi": "भुगतान 3 जनवरी 2027 को दोपहर 12:10 बजे किया गया था।",
+     "text_en": "The payment was made at 12:10 pm on 3 January 2027.",
+     "quote": "occurred_at=2027-01-03T12:10:00+05:30",
+     "source": "record"
+    },
+    {
+     "ref": "PYE-322",
+     "text_hi": "भुगतान श्री होम स्टोर को किया गया था।",
+     "quote": "name=Shree Home Store",
+     "text_en": "The payment was made to Shree Home Store.",
+     "source": "record"
+    },
+    {
+     "text_en": "The order was promised to be delivered by 5 January 2027.",
+     "text_hi": "ऑर्डर 5 जनवरी 2027 तक डिलीवर होने का वादा किया गया था।",
+     "ref": "ORD-5501",
+     "quote": "promised_by=2027-01-05",
+     "source": "record"
+    }
+   ],
+   "summary_en": "You paid ₹18,000 to Shree Home Store on 3 January for a mixer grinder set that was promised by 5 January. As the item has not arrived and the merchant is unresponsive, we have recorded this as a merchant dispute.",
+   "transcript": "नमस्ते। मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मंगवाया था और तीन तारीख को अट्ठारह हजार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई लेकिन सामान नहीं आया। मैं दुकान को फोन और मैसेज करती हूँ पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+   "category_evidence": {
+    "why_hi": "आपने श्री होम स्टोर से एक मिक्सर ग्राइंडर सेट खरीदा था जो डिलीवर नहीं हुआ है।",
+    "source": "screenshot",
+    "why_en": "You bought a mixer grinder set from Shree Home Store that has not been delivered.",
+    "quote": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+   },
+   "occurred_at": "2027-01-03T12:10:00+05:30",
+   "payment_id": "PAY-7002",
+   "amount_inr": 18000,
+   "category": "merchant_dispute",
+   "summary_hi": "आपने 3 जनवरी को एक मिक्सर ग्राइंडर सेट के लिए श्री होम स्टोर को ₹18,000 का भुगतान किया था, जिसकी डिलीवरी 5 जनवरी तक होनी थी। सामान न मिलने और मर्चेंट द्वारा जवाब न दिए जाने के कारण हमने इसे मर्चेंट विवाद के रूप में दर्ज कर लिया है।"
+  },
+  "checks": [
+   {
+    "id": "payment_exists",
+    "ok": true,
+    "label": "The payment is real and is yours",
+    "detail": "PAY-7002 found"
+   },
+   {
+    "id": "fetched",
+    "ok": true,
+    "label": "Every record cited was fetched",
+    "detail": "3 record(s) fetched"
+   },
+   {
+    "id": "amount_matches",
+    "ok": true,
+    "label": "The amount equals the payment record",
+    "detail": "₹18000"
+   },
+   {
+    "id": "time_matches",
+    "ok": true,
+    "label": "The time equals the payment record",
+    "detail": "2027-01-03T12:10:00+05:30"
+   },
+   {
+    "id": "quotes_match",
+    "ok": true,
+    "label": "Every quote matches its source",
+    "detail": "6 fact(s) checked"
+   },
+   {
+    "id": "summary_grounded",
+    "ok": true,
+    "label": "The summary does not credit records with more than they show",
+    "detail": "No unsupported claim about the records found"
+   },
+   {
+    "id": "category_supported",
+    "ok": true,
+    "label": "The category is backed by what the customer said or showed",
+    "detail": "merchant dispute: \"Order confirmed. Mixer grinder set, delivery 5 January tak.\""
+   }
+  ],
+  "route": {
+   "route": "staff_review",
+   "label": "Staff review",
+   "wording": "A person will read this case."
+  },
+  "compensation": null,
+  "reports": {},
+  "approvals": [],
+  "tracker": [],
+  "usage": {
+   "model_turns": 7,
+   "prompt_tokens": 0,
+   "output_tokens": 0
+  },
+  "error": null,
+  "category_plain": {
+   "en": "You paid for something that did not arrive.",
+   "hi": "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।"
+  },
+  "case_hash": "728a4cfd45ac22e6cc71c97850486bbd46ebac49c76314ced39ebbe2f74a3565"
+ }
+}
