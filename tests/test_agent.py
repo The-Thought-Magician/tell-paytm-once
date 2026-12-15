@@ -55,7 +55,7 @@ class AgentLoopTest(unittest.TestCase):
         reject = next(d for k, _, d in recorder.events if k == "reject")
         self.assertEqual([c["id"] for c in reject["checks"]], ["amount_matches"])
         accept = next(d for k, _, d in recorder.events if k == "accept")
-        self.assertEqual(len(accept["checks"]), 6)
+        self.assertEqual(len(accept["checks"]), 7)
 
     def test_labelled_first_reply_gives_two_listen_items(self):
         first = turn({"text": "TRANSCRIPT: नमस्ते मैं मीना\nSCREENSHOT: A chat with threats."}, call("get_payment", payment_id="PAY-7001"))
