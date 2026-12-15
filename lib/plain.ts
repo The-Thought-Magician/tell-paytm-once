@@ -1,5 +1,5 @@
 import type { Category, Check } from "./engine/types";
-import { has, inr, stamp } from "./format";
+import { has, stamp } from "./format";
 
 export const CHECK_ORDER = ["payment_exists", "fetched", "amount_matches", "time_matches", "quotes_match", "summary_grounded", "category_supported"];
 
@@ -28,13 +28,9 @@ export function checkLabel(c: Check): string {
   return LABELS[c.id] ?? c.label;
 }
 
-function money(s: string): string {
-  return inr(Number(s));
-}
-
-function twoSides(detail: string, fix: (s: string) => string, subject: string): string | null {
+function twoSides(detail: string): string | null {
   const m = /Finding says (.+?); the record says (.+?)$/.exec(detail);
-  return m ? `The AI said ${fix(m[1])}. ${subject} says ${fix(m[2])}.` : null;
+  return m ? `The AI said ${m[1]}. The payment record says ${m[2]}.` : null;
 }
 
 function strip(detail: string): string {
@@ -45,6 +41,12 @@ function strip(detail: string): string {
 }
 
 function quote(detail: string): string {
+  const field = /^([A-Z]+-\d+) has no field payee_name/.exec(detail);
+  if (field) return `The AI took the payee's name from the wrong record. ${field[1]} does not hold it.`;
+  const missing = /^([A-Z]+-\d+) has no field/.exec(detail);
+  if (missing) return `The AI quoted something that is not in record ${missing[1]}.`;
+  const differs = /^([A-Z]+-\d+)\b/.exec(detail);
+  if (differs) return `The AI's quote does not match record ${differs[1]}.`;
   const m = /^(voice|screenshot) quote '(.*)' is not in/.exec(detail);
   if (!m) return "The AI quoted words that are not in what Meena said or showed.";
   return m[1] === "voice" ? `The AI quoted words Meena never said: “${m[2]}”.` : `The AI quoted words that are not in the screenshot: “${m[2]}”.`;
@@ -68,9 +70,9 @@ export function plainFailure(c: Check): string {
       return m ? `The AI cited a record it never opened: ${m[1]}.` : "The AI cited a record it never opened.";
     }
     case "amount_matches":
-      return twoSides(d, money, "The payment record") ?? "The amount does not match the payment record.";
+      return twoSides(d) ?? "The amount does not match the payment record.";
     case "time_matches":
-      return twoSides(d, (s) => stamp(s), "The payment record") ?? "The time does not match the payment record.";
+      return twoSides(d) ?? "The time does not match the payment record.";
     case "quotes_match":
       return quote(d);
     case "summary_grounded":

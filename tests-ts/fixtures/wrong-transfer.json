@@ -1,13 +1,13 @@
 {
  "confirm": {
-  "id": "0a430678ed5b",
+  "id": "6d2a13be5a2f",
   "mode": "replay",
   "status": "confirm",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
     "detail": {
      "lang": "hi"
     }
@@ -15,7 +15,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: A messaging chat shows a notification of Rs.9,500.00 credited from Anil Verma, followed by messages asking to return the money to anil.verma@demobank.",
+    "text": "Screenshot: A chat screenshot shows messages about Rs.9,500 credited by UPI from ANIL VERMA, followed by a request to return it, and confirmation that it was sent back.",
     "detail": null
    },
    {
@@ -54,12 +54,47 @@
    },
    {
     "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9003: on a call for 6 minutes while paying",
+    "detail": {
+     "id": "SES-9003",
+     "payment_id": "PAY-7003",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 6,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
     "kind": "submit",
     "text": "Deception, PAY-7003",
     "detail": null
    },
    {
-    "n": 7,
+    "n": 8,
+    "kind": "reject",
+    "text": "1 of 7 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "quotes_match",
+       "ok": false,
+       "label": "Every quote matches its source",
+       "detail": "PAY-7003 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+      }
+     ]
+    }
+   },
+   {
+    "n": 9,
+    "kind": "submit",
+    "text": "Deception, PAY-7003",
+    "detail": null
+   },
+   {
+    "n": 10,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -74,7 +109,7 @@
        "id": "fetched",
        "ok": true,
        "label": "Every record cited was fetched",
-       "detail": "2 record(s) fetched"
+       "detail": "3 record(s) fetched"
       },
       {
        "id": "amount_matches",
@@ -104,7 +139,7 @@
        "id": "category_supported",
        "ok": true,
        "label": "The category is backed by what the customer said or showed",
-       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
       }
      ]
     }
@@ -112,58 +147,56 @@
   ],
   "question": null,
   "findings": {
+   "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
+   "occurred_at": "2027-01-04T19:05:00+05:30",
+   "payment_id": "PAY-7003",
+   "amount_inr": 9500,
+   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
+   "category": "deception",
    "facts": [
     {
-     "text_en": "You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back.",
-     "quote": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+     "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
      "ref": "",
-     "source": "voice",
-     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को एक आदमी ने फोन करके कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं, और आपने उसे लगभग दस हजार रुपये वापस भेज दिए।"
+     "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account.",
+     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
+     "source": "voice"
     },
     {
+     "ref": "",
+     "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।",
+     "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
      "source": "screenshot",
-     "why_en": "",
-     "text_hi": "चैट के स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें गलती से भेजे गए पैसे वापस करने के लिए कहा गया है।",
-     "text_en": "The chat screenshot shows a message asking you to return money sent by mistake.",
-     "ref": "",
-     "why_hi": "",
-     "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye"
+     "quote": "Madam, galti se aapke account me paise chale gaye."
     },
     {
-     "text_en": "You paid ₹9,500 on 4 January 2027.",
-     "source": "record",
-     "quote": "amount_inr=9500",
-     "text_hi": "आपने 4 जनवरी 2027 को ₹9,500 का भुगतान किया।",
-     "ref": "PAY-7003"
-    },
-    {
-     "quote": "occurred_at=2027-01-04T19:05:00+05:30",
-     "text_en": "The payment occurred at 7:05 pm on 4 January 2027.",
      "ref": "PAY-7003",
-     "text_hi": "भुगतान 4 जनवरी 2027 को शाम 7:05 बजे हुआ।",
-     "source": "record"
+     "quote": "amount_inr=9500",
+     "source": "record",
+     "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
+     "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।"
     },
     {
-     "source": "record",
-     "text_en": "The payee was Anil Verma.",
      "ref": "PYE-331",
-     "quote": "name=Anil Verma",
-     "text_hi": "पाने वाले व्यक्ति अनिल वर्मा थे।"
+     "source": "record",
+     "text_hi": "भुगतान अनिल वर्मा को गया।",
+     "text_en": "The payment went to Anil Verma.",
+     "quote": "name=Anil Verma"
+    },
+    {
+     "ref": "SES-9003",
+     "text_en": "A phone call was active during the payment.",
+     "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
+     "quote": "call_active_during_payment=true",
+     "source": "record"
     }
    ],
-   "amount_inr": 9500,
+   "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।",
    "category_evidence": {
-    "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye",
+    "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
+    "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
     "source": "screenshot",
-    "why_en": "You transferred money because you believed a false story that you had received money by mistake.",
-    "why_hi": "आपने इस झूठे विश्वास पर पैसे भेजे कि आपको गलती से पैसे मिले थे।"
-   },
-   "payment_id": "PAY-7003",
-   "summary_hi": "गलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।",
-   "summary_en": "You paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.",
-   "category": "deception",
-   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-   "occurred_at": "2027-01-04T19:05:00+05:30"
+    "quote": "Madam, galti se aapke account me paise chale gaye."
+   }
   },
   "checks": [
    {
@@ -176,7 +209,7 @@
     "id": "fetched",
     "ok": true,
     "label": "Every record cited was fetched",
-    "detail": "2 record(s) fetched"
+    "detail": "3 record(s) fetched"
    },
    {
     "id": "amount_matches",
@@ -206,7 +239,7 @@
     "id": "category_supported",
     "ok": true,
     "label": "The category is backed by what the customer said or showed",
-    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
    }
   ],
   "route": {
@@ -243,7 +276,7 @@
    }
   ],
   "usage": {
-   "model_turns": 4,
+   "model_turns": 5,
    "prompt_tokens": 0,
    "output_tokens": 0
   },
@@ -252,7 +285,7 @@
    "en": "You approved this payment yourself because you were told something false.",
    "hi": "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।"
   },
-  "case_hash": "16261e2948392e5d019d1a6420e1a3df291496462150b8f126acaff6c8a2a0d1"
+  "case_hash": "a26a3d5185ec2918cd27d4e62ee4f04eb68bf69d8eec35b4fdc22b79cd05fc01"
  },
  "tests": {
   "tests": [
@@ -270,7 +303,7 @@
       "id": "fetched",
       "ok": true,
       "label": "Every record cited was fetched",
-      "detail": "2 record(s) fetched"
+      "detail": "3 record(s) fetched"
      },
      {
       "id": "amount_matches",
@@ -300,7 +333,7 @@
       "id": "category_supported",
       "ok": true,
       "label": "The category is backed by what the customer said or showed",
-      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
      }
     ]
    },
@@ -348,7 +381,7 @@
       "id": "category_supported",
       "ok": true,
       "label": "The category is backed by what the customer said or showed",
-      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
      }
     ]
    },
@@ -366,7 +399,7 @@
       "id": "fetched",
       "ok": true,
       "label": "Every record cited was fetched",
-      "detail": "2 record(s) fetched"
+      "detail": "3 record(s) fetched"
      },
      {
       "id": "amount_matches",
@@ -396,21 +429,21 @@
       "id": "category_supported",
       "ok": true,
       "label": "The category is backed by what the customer said or showed",
-      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+      "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
      }
     ]
    }
   ]
  },
  "staff": {
-  "id": "0a430678ed5b",
+  "id": "6d2a13be5a2f",
   "mode": "replay",
   "status": "staff",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
     "detail": {
      "lang": "hi"
     }
@@ -418,7 +451,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: A messaging chat shows a notification of Rs.9,500.00 credited from Anil Verma, followed by messages asking to return the money to anil.verma@demobank.",
+    "text": "Screenshot: A chat screenshot shows messages about Rs.9,500 credited by UPI from ANIL VERMA, followed by a request to return it, and confirmation that it was sent back.",
     "detail": null
    },
    {
@@ -457,12 +490,47 @@
    },
    {
     "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9003: on a call for 6 minutes while paying",
+    "detail": {
+     "id": "SES-9003",
+     "payment_id": "PAY-7003",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 6,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
     "kind": "submit",
     "text": "Deception, PAY-7003",
     "detail": null
    },
    {
-    "n": 7,
+    "n": 8,
+    "kind": "reject",
+    "text": "1 of 7 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "quotes_match",
+       "ok": false,
+       "label": "Every quote matches its source",
+       "detail": "PAY-7003 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+      }
+     ]
+    }
+   },
+   {
+    "n": 9,
+    "kind": "submit",
+    "text": "Deception, PAY-7003",
+    "detail": null
+   },
+   {
+    "n": 10,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -477,7 +545,7 @@
        "id": "fetched",
        "ok": true,
        "label": "Every record cited was fetched",
-       "detail": "2 record(s) fetched"
+       "detail": "3 record(s) fetched"
       },
       {
        "id": "amount_matches",
@@ -507,7 +575,7 @@
        "id": "category_supported",
        "ok": true,
        "label": "The category is backed by what the customer said or showed",
-       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
       }
      ]
     }
@@ -515,58 +583,56 @@
   ],
   "question": null,
   "findings": {
+   "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
+   "occurred_at": "2027-01-04T19:05:00+05:30",
+   "payment_id": "PAY-7003",
+   "amount_inr": 9500,
+   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
+   "category": "deception",
    "facts": [
     {
-     "text_en": "You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back.",
-     "quote": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+     "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
      "ref": "",
-     "source": "voice",
-     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को एक आदमी ने फोन करके कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं, और आपने उसे लगभग दस हजार रुपये वापस भेज दिए।"
+     "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account.",
+     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
+     "source": "voice"
     },
     {
+     "ref": "",
+     "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।",
+     "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
      "source": "screenshot",
-     "why_en": "",
-     "text_hi": "चैट के स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें गलती से भेजे गए पैसे वापस करने के लिए कहा गया है।",
-     "text_en": "The chat screenshot shows a message asking you to return money sent by mistake.",
-     "ref": "",
-     "why_hi": "",
-     "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye"
+     "quote": "Madam, galti se aapke account me paise chale gaye."
     },
     {
-     "text_en": "You paid ₹9,500 on 4 January 2027.",
-     "source": "record",
-     "quote": "amount_inr=9500",
-     "text_hi": "आपने 4 जनवरी 2027 को ₹9,500 का भुगतान किया।",
-     "ref": "PAY-7003"
-    },
-    {
-     "quote": "occurred_at=2027-01-04T19:05:00+05:30",
-     "text_en": "The payment occurred at 7:05 pm on 4 January 2027.",
      "ref": "PAY-7003",
-     "text_hi": "भुगतान 4 जनवरी 2027 को शाम 7:05 बजे हुआ।",
-     "source": "record"
+     "quote": "amount_inr=9500",
+     "source": "record",
+     "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
+     "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।"
     },
     {
-     "source": "record",
-     "text_en": "The payee was Anil Verma.",
      "ref": "PYE-331",
-     "quote": "name=Anil Verma",
-     "text_hi": "पाने वाले व्यक्ति अनिल वर्मा थे।"
+     "source": "record",
+     "text_hi": "भुगतान अनिल वर्मा को गया।",
+     "text_en": "The payment went to Anil Verma.",
+     "quote": "name=Anil Verma"
+    },
+    {
+     "ref": "SES-9003",
+     "text_en": "A phone call was active during the payment.",
+     "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
+     "quote": "call_active_during_payment=true",
+     "source": "record"
     }
    ],
-   "amount_inr": 9500,
+   "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।",
    "category_evidence": {
-    "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye",
+    "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
+    "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
     "source": "screenshot",
-    "why_en": "You transferred money because you believed a false story that you had received money by mistake.",
-    "why_hi": "आपने इस झूठे विश्वास पर पैसे भेजे कि आपको गलती से पैसे मिले थे।"
-   },
-   "payment_id": "PAY-7003",
-   "summary_hi": "गलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।",
-   "summary_en": "You paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.",
-   "category": "deception",
-   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-   "occurred_at": "2027-01-04T19:05:00+05:30"
+    "quote": "Madam, galti se aapke account me paise chale gaye."
+   }
   },
   "checks": [
    {
@@ -579,7 +645,7 @@
     "id": "fetched",
     "ok": true,
     "label": "Every record cited was fetched",
-    "detail": "2 record(s) fetched"
+    "detail": "3 record(s) fetched"
    },
    {
     "id": "amount_matches",
@@ -609,7 +675,7 @@
     "id": "category_supported",
     "ok": true,
     "label": "The category is backed by what the customer said or showed",
-    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
    }
   ],
   "route": {
@@ -621,8 +687,8 @@
    "wording": "RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides."
   },
   "reports": {
-   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\" (screenshot)\n\nWhat happened:\nYou paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.\nगलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।\n\nFacts the customer confirmed:\n1. You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back. (voice: \"नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\")\n2. The chat screenshot shows a message asking you to return money sent by mistake. (screenshot: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\")\n3. You paid ₹9,500 on 4 January 2027. (record PAY-7003, amount_inr=9500)\n4. The payment occurred at 7:05 pm on 4 January 2027. (record PAY-7003, occurred_at=2027-01-04T19:05:00+05:30)\n5. The payee was Anil Verma. (record PYE-331, name=Anil Verma)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nCompensation pre-check: RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
-   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nBank: Demo Bank A\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\" (screenshot)\n\nWhat happened:\nYou paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.\nगलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।\n\nFacts the customer confirmed:\n1. You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back. (voice: \"नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\")\n2. The chat screenshot shows a message asking you to return money sent by mistake. (screenshot: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\")\n3. You paid ₹9,500 on 4 January 2027. (record PAY-7003, amount_inr=9500)\n4. The payment occurred at 7:05 pm on 4 January 2027. (record PAY-7003, occurred_at=2027-01-04T19:05:00+05:30)\n5. The payee was Anil Verma. (record PYE-331, name=Anil Verma)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye.\" (screenshot)\n\nWhat happened:\nYou transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.\nआपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।\n\nFacts the customer confirmed:\n1. You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account. (voice: \"नमस्ते, मैं मीना बोल रही हूँ।\")\n2. The chat shows a message claiming money was credited to your account and asking you to return it. (screenshot: \"Madam, galti se aapke account me paise chale gaye.\")\n3. You paid ₹9,500 on 4 January 2027 at 7:05 pm. (record PAY-7003, amount_inr=9500)\n4. The payment went to Anil Verma. (record PYE-331, name=Anil Verma)\n5. A phone call was active during the payment. (record SES-9003, call_active_during_payment=true)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nCompensation pre-check: RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nBank: Demo Bank A\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye.\" (screenshot)\n\nWhat happened:\nYou transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.\nआपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।\n\nFacts the customer confirmed:\n1. You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account. (voice: \"नमस्ते, मैं मीना बोल रही हूँ।\")\n2. The chat shows a message claiming money was credited to your account and asking you to return it. (screenshot: \"Madam, galti se aapke account me paise chale gaye.\")\n3. You paid ₹9,500 on 4 January 2027 at 7:05 pm. (record PAY-7003, amount_inr=9500)\n4. The payment went to Anil Verma. (record PYE-331, name=Anil Verma)\n5. A phone call was active during the payment. (record SES-9003, call_active_during_payment=true)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
   },
   "approvals": [],
   "tracker": [
@@ -649,7 +715,7 @@
    }
   ],
   "usage": {
-   "model_turns": 4,
+   "model_turns": 5,
    "prompt_tokens": 0,
    "output_tokens": 0
   },
@@ -658,17 +724,17 @@
    "en": "You approved this payment yourself because you were told something false.",
    "hi": "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।"
   },
-  "case_hash": "6554f6e7e233faada2801a9f66dc1e637b7d6adf471cac3f59b3cd817dd00c76"
+  "case_hash": "88695684d9237b6b71beb7ba317c91321d7c0e3c133a788ca0761ef227e4f2bb"
  },
  "done": {
-  "id": "0a430678ed5b",
+  "id": "6d2a13be5a2f",
   "mode": "replay",
   "status": "done",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
     "detail": {
      "lang": "hi"
     }
@@ -676,7 +742,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: A messaging chat shows a notification of Rs.9,500.00 credited from Anil Verma, followed by messages asking to return the money to anil.verma@demobank.",
+    "text": "Screenshot: A chat screenshot shows messages about Rs.9,500 credited by UPI from ANIL VERMA, followed by a request to return it, and confirmation that it was sent back.",
     "detail": null
    },
    {
@@ -715,12 +781,47 @@
    },
    {
     "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9003: on a call for 6 minutes while paying",
+    "detail": {
+     "id": "SES-9003",
+     "payment_id": "PAY-7003",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 6,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
     "kind": "submit",
     "text": "Deception, PAY-7003",
     "detail": null
    },
    {
-    "n": 7,
+    "n": 8,
+    "kind": "reject",
+    "text": "1 of 7 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "quotes_match",
+       "ok": false,
+       "label": "Every quote matches its source",
+       "detail": "PAY-7003 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+      }
+     ]
+    }
+   },
+   {
+    "n": 9,
+    "kind": "submit",
+    "text": "Deception, PAY-7003",
+    "detail": null
+   },
+   {
+    "n": 10,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -735,7 +836,7 @@
        "id": "fetched",
        "ok": true,
        "label": "Every record cited was fetched",
-       "detail": "2 record(s) fetched"
+       "detail": "3 record(s) fetched"
       },
       {
        "id": "amount_matches",
@@ -765,7 +866,7 @@
        "id": "category_supported",
        "ok": true,
        "label": "The category is backed by what the customer said or showed",
-       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
       }
      ]
     }
@@ -773,58 +874,56 @@
   ],
   "question": null,
   "findings": {
+   "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
+   "occurred_at": "2027-01-04T19:05:00+05:30",
+   "payment_id": "PAY-7003",
+   "amount_inr": 9500,
+   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
+   "category": "deception",
    "facts": [
     {
-     "text_en": "You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back.",
-     "quote": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+     "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
      "ref": "",
-     "source": "voice",
-     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को एक आदमी ने फोन करके कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं, और आपने उसे लगभग दस हजार रुपये वापस भेज दिए।"
+     "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account.",
+     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
+     "source": "voice"
     },
     {
+     "ref": "",
+     "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।",
+     "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
      "source": "screenshot",
-     "why_en": "",
-     "text_hi": "चैट के स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें गलती से भेजे गए पैसे वापस करने के लिए कहा गया है।",
-     "text_en": "The chat screenshot shows a message asking you to return money sent by mistake.",
-     "ref": "",
-     "why_hi": "",
-     "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye"
+     "quote": "Madam, galti se aapke account me paise chale gaye."
     },
     {
-     "text_en": "You paid ₹9,500 on 4 January 2027.",
-     "source": "record",
-     "quote": "amount_inr=9500",
-     "text_hi": "आपने 4 जनवरी 2027 को ₹9,500 का भुगतान किया।",
-     "ref": "PAY-7003"
-    },
-    {
-     "quote": "occurred_at=2027-01-04T19:05:00+05:30",
-     "text_en": "The payment occurred at 7:05 pm on 4 January 2027.",
      "ref": "PAY-7003",
-     "text_hi": "भुगतान 4 जनवरी 2027 को शाम 7:05 बजे हुआ।",
-     "source": "record"
+     "quote": "amount_inr=9500",
+     "source": "record",
+     "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
+     "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।"
     },
     {
-     "source": "record",
-     "text_en": "The payee was Anil Verma.",
      "ref": "PYE-331",
-     "quote": "name=Anil Verma",
-     "text_hi": "पाने वाले व्यक्ति अनिल वर्मा थे।"
+     "source": "record",
+     "text_hi": "भुगतान अनिल वर्मा को गया।",
+     "text_en": "The payment went to Anil Verma.",
+     "quote": "name=Anil Verma"
+    },
+    {
+     "ref": "SES-9003",
+     "text_en": "A phone call was active during the payment.",
+     "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
+     "quote": "call_active_during_payment=true",
+     "source": "record"
     }
    ],
-   "amount_inr": 9500,
+   "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।",
    "category_evidence": {
-    "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye",
+    "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
+    "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
     "source": "screenshot",
-    "why_en": "You transferred money because you believed a false story that you had received money by mistake.",
-    "why_hi": "आपने इस झूठे विश्वास पर पैसे भेजे कि आपको गलती से पैसे मिले थे।"
-   },
-   "payment_id": "PAY-7003",
-   "summary_hi": "गलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।",
-   "summary_en": "You paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.",
-   "category": "deception",
-   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-   "occurred_at": "2027-01-04T19:05:00+05:30"
+    "quote": "Madam, galti se aapke account me paise chale gaye."
+   }
   },
   "checks": [
    {
@@ -837,7 +936,7 @@
     "id": "fetched",
     "ok": true,
     "label": "Every record cited was fetched",
-    "detail": "2 record(s) fetched"
+    "detail": "3 record(s) fetched"
    },
    {
     "id": "amount_matches",
@@ -867,7 +966,7 @@
     "id": "category_supported",
     "ok": true,
     "label": "The category is backed by what the customer said or showed",
-    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
    }
   ],
   "route": {
@@ -879,8 +978,8 @@
    "wording": "RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides."
   },
   "reports": {
-   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\" (screenshot)\n\nWhat happened:\nYou paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.\nगलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।\n\nFacts the customer confirmed:\n1. You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back. (voice: \"नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\")\n2. The chat screenshot shows a message asking you to return money sent by mistake. (screenshot: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\")\n3. You paid ₹9,500 on 4 January 2027. (record PAY-7003, amount_inr=9500)\n4. The payment occurred at 7:05 pm on 4 January 2027. (record PAY-7003, occurred_at=2027-01-04T19:05:00+05:30)\n5. The payee was Anil Verma. (record PYE-331, name=Anil Verma)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nCompensation pre-check: RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
-   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nBank: Demo Bank A\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\" (screenshot)\n\nWhat happened:\nYou paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.\nगलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।\n\nFacts the customer confirmed:\n1. You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back. (voice: \"नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?\")\n2. The chat screenshot shows a message asking you to return money sent by mistake. (screenshot: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\")\n3. You paid ₹9,500 on 4 January 2027. (record PAY-7003, amount_inr=9500)\n4. The payment occurred at 7:05 pm on 4 January 2027. (record PAY-7003, occurred_at=2027-01-04T19:05:00+05:30)\n5. The payee was Anil Verma. (record PYE-331, name=Anil Verma)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye.\" (screenshot)\n\nWhat happened:\nYou transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.\nआपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।\n\nFacts the customer confirmed:\n1. You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account. (voice: \"नमस्ते, मैं मीना बोल रही हूँ।\")\n2. The chat shows a message claiming money was credited to your account and asking you to return it. (screenshot: \"Madam, galti se aapke account me paise chale gaye.\")\n3. You paid ₹9,500 on 4 January 2027 at 7:05 pm. (record PAY-7003, amount_inr=9500)\n4. The payment went to Anil Verma. (record PYE-331, name=Anil Verma)\n5. A phone call was active during the payment. (record SES-9003, call_active_during_payment=true)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nCompensation pre-check: RBI's definition does not clearly cover this, so compensation is uncertain. If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7003\nTransaction: PAY-7003, ₹9,500 by UPI on 2027-01-04 19:05 IST\nPaid to: Anil Verma (PYE-331, anil.verma@demobank)\nBank: Demo Bank A\nCategory: deception; basis: \"Madam, galti se aapke account me paise chale gaye.\" (screenshot)\n\nWhat happened:\nYou transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.\nआपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।\n\nFacts the customer confirmed:\n1. You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account. (voice: \"नमस्ते, मैं मीना बोल रही हूँ।\")\n2. The chat shows a message claiming money was credited to your account and asking you to return it. (screenshot: \"Madam, galti se aapke account me paise chale gaye.\")\n3. You paid ₹9,500 on 4 January 2027 at 7:05 pm. (record PAY-7003, amount_inr=9500)\n4. The payment went to Anil Verma. (record PYE-331, name=Anil Verma)\n5. A phone call was active during the payment. (record SES-9003, call_active_during_payment=true)\n\nPosition: RBI's definition does not clearly cover this. Report it now; the bank decides.\nReporting deadline: 2027-01-09 (3 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
   },
   "approvals": [
    {
@@ -925,7 +1024,7 @@
    }
   ],
   "usage": {
-   "model_turns": 4,
+   "model_turns": 5,
    "prompt_tokens": 0,
    "output_tokens": 0
   },
@@ -934,17 +1033,17 @@
    "en": "You approved this payment yourself because you were told something false.",
    "hi": "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।"
   },
-  "case_hash": "8c9118b5e1f8f6614e9cb329ae76acc362f82bca9b12df0c22f325c3ea83d5c6"
+  "case_hash": "09b74d871d96b1dce3633c3bb98312f2702a856443b838beea098bfd157d5fc1"
  },
  "wrong": {
-  "id": "215077ba8ba5",
+  "id": "60ad6e95ca11",
   "mode": "replay",
   "status": "staff",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+    "text": "Voice note: नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
     "detail": {
      "lang": "hi"
     }
@@ -952,7 +1051,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: A messaging chat shows a notification of Rs.9,500.00 credited from Anil Verma, followed by messages asking to return the money to anil.verma@demobank.",
+    "text": "Screenshot: A chat screenshot shows messages about Rs.9,500 credited by UPI from ANIL VERMA, followed by a request to return it, and confirmation that it was sent back.",
     "detail": null
    },
    {
@@ -991,12 +1090,47 @@
    },
    {
     "n": 6,
+    "kind": "fetch",
+    "text": "Fetched app session SES-9003: on a call for 6 minutes while paying",
+    "detail": {
+     "id": "SES-9003",
+     "payment_id": "PAY-7003",
+     "device": "usual phone",
+     "call_active_during_payment": true,
+     "call_minutes_so_far": 6,
+     "screen_shared": false,
+     "pin_attempts": 1
+    }
+   },
+   {
+    "n": 7,
     "kind": "submit",
     "text": "Deception, PAY-7003",
     "detail": null
    },
    {
-    "n": 7,
+    "n": 8,
+    "kind": "reject",
+    "text": "1 of 7 checks failed",
+    "detail": {
+     "checks": [
+      {
+       "id": "quotes_match",
+       "ok": false,
+       "label": "Every quote matches its source",
+       "detail": "PAY-7003 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+      }
+     ]
+    }
+   },
+   {
+    "n": 9,
+    "kind": "submit",
+    "text": "Deception, PAY-7003",
+    "detail": null
+   },
+   {
+    "n": 10,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -1011,7 +1145,7 @@
        "id": "fetched",
        "ok": true,
        "label": "Every record cited was fetched",
-       "detail": "2 record(s) fetched"
+       "detail": "3 record(s) fetched"
       },
       {
        "id": "amount_matches",
@@ -1041,13 +1175,13 @@
        "id": "category_supported",
        "ok": true,
        "label": "The category is backed by what the customer said or showed",
-       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+       "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
       }
      ]
     }
    },
    {
-    "n": 8,
+    "n": 11,
     "kind": "answer",
     "text": "The customer did not confirm. Note: Wrong payment",
     "detail": null
@@ -1055,58 +1189,56 @@
   ],
   "question": null,
   "findings": {
+   "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
+   "occurred_at": "2027-01-04T19:05:00+05:30",
+   "payment_id": "PAY-7003",
+   "amount_inr": 9500,
+   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
+   "category": "deception",
    "facts": [
     {
-     "text_en": "You told us that someone called you on the evening of 4 January claiming he sent money to your account by mistake, and you sent him about ten thousand rupees back.",
-     "quote": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
+     "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
      "ref": "",
-     "source": "voice",
-     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को एक आदमी ने फोन करके कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं, और आपने उसे लगभग दस हजार रुपये वापस भेज दिए।"
+     "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account.",
+     "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
+     "source": "voice"
     },
     {
+     "ref": "",
+     "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।",
+     "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
      "source": "screenshot",
-     "why_en": "",
-     "text_hi": "चैट के स्क्रीनशॉट में एक संदेश दिखाया गया है जिसमें गलती से भेजे गए पैसे वापस करने के लिए कहा गया है।",
-     "text_en": "The chat screenshot shows a message asking you to return money sent by mistake.",
-     "ref": "",
-     "why_hi": "",
-     "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye"
+     "quote": "Madam, galti se aapke account me paise chale gaye."
     },
     {
-     "text_en": "You paid ₹9,500 on 4 January 2027.",
-     "source": "record",
-     "quote": "amount_inr=9500",
-     "text_hi": "आपने 4 जनवरी 2027 को ₹9,500 का भुगतान किया।",
-     "ref": "PAY-7003"
-    },
-    {
-     "quote": "occurred_at=2027-01-04T19:05:00+05:30",
-     "text_en": "The payment occurred at 7:05 pm on 4 January 2027.",
      "ref": "PAY-7003",
-     "text_hi": "भुगतान 4 जनवरी 2027 को शाम 7:05 बजे हुआ।",
-     "source": "record"
+     "quote": "amount_inr=9500",
+     "source": "record",
+     "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
+     "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।"
     },
     {
-     "source": "record",
-     "text_en": "The payee was Anil Verma.",
      "ref": "PYE-331",
-     "quote": "name=Anil Verma",
-     "text_hi": "पाने वाले व्यक्ति अनिल वर्मा थे।"
+     "source": "record",
+     "text_hi": "भुगतान अनिल वर्मा को गया।",
+     "text_en": "The payment went to Anil Verma.",
+     "quote": "name=Anil Verma"
+    },
+    {
+     "ref": "SES-9003",
+     "text_en": "A phone call was active during the payment.",
+     "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
+     "quote": "call_active_during_payment=true",
+     "source": "record"
     }
    ],
-   "amount_inr": 9500,
+   "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।",
    "category_evidence": {
-    "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye",
+    "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
+    "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
     "source": "screenshot",
-    "why_en": "You transferred money because you believed a false story that you had received money by mistake.",
-    "why_hi": "आपने इस झूठे विश्वास पर पैसे भेजे कि आपको गलती से पैसे मिले थे।"
-   },
-   "payment_id": "PAY-7003",
-   "summary_hi": "गलती से पैसे मिलने के झूठे संदेश पर विश्वास करके आपने 4 जनवरी 2027 को ₹9,500 भेज दिए। बाद में आपको पता चला कि कोई पैसा नहीं आया था।",
-   "summary_en": "You paid ₹9,500 on 4 January 2027 after believing a false message about receiving money by mistake. You later realised no money had arrived.",
-   "category": "deception",
-   "transcript": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हजार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए?",
-   "occurred_at": "2027-01-04T19:05:00+05:30"
+    "quote": "Madam, galti se aapke account me paise chale gaye."
+   }
   },
   "checks": [
    {
@@ -1119,7 +1251,7 @@
     "id": "fetched",
     "ok": true,
     "label": "Every record cited was fetched",
-    "detail": "2 record(s) fetched"
+    "detail": "3 record(s) fetched"
    },
    {
     "id": "amount_matches",
@@ -1149,7 +1281,7 @@
     "id": "category_supported",
     "ok": true,
     "label": "The category is backed by what the customer said or showed",
-    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye. Please return kar dijiye\""
+    "detail": "deception: \"Madam, galti se aapke account me paise chale gaye.\""
    }
   ],
   "route": {
@@ -1162,7 +1294,7 @@
   "approvals": [],
   "tracker": [],
   "usage": {
-   "model_turns": 4,
+   "model_turns": 5,
    "prompt_tokens": 0,
    "output_tokens": 0
   },
@@ -1171,6 +1303,6 @@
    "en": "You approved this payment yourself because you were told something false.",
    "hi": "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।"
   },
-  "case_hash": "16261e2948392e5d019d1a6420e1a3df291496462150b8f126acaff6c8a2a0d1"
+  "case_hash": "a26a3d5185ec2918cd27d4e62ee4f04eb68bf69d8eec35b4fdc22b79cd05fc01"
  }
 }

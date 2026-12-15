@@ -10,7 +10,7 @@ export interface ReplayCursor {
 
 export function replayDelay(): number {
   const value = process.env.REPLAY_DELAY;
-  return value === undefined || value === "" || Number.isNaN(Number(value)) ? 1.2 : Number(value);
+  return value === undefined || value === "" || Number.isNaN(Number(value)) ? 0 : Number(value);
 }
 
 export class ReplayModel implements Model {
