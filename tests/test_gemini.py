@@ -33,14 +33,15 @@ class GeminiTest(unittest.TestCase):
         self.addCleanup(stub.close)
         self.model(stub).generate([], "s", [])
         self.assertEqual(len(stub.requests), 3)
-        self.assertEqual(len(self.sleeps), 2)
+        self.assertEqual(self.sleeps, [5.0, 20.0])
 
-    def test_gives_up_after_two_retries_without_leaking_the_key(self):
+    def test_gives_up_after_three_retries_without_leaking_the_key(self):
         stub = StubGemini([(500, LEAKY)])
         self.addCleanup(stub.close)
         with self.assertRaises(ModelError) as caught:
             self.model(stub).generate([], "s", [])
-        self.assertEqual(len(stub.requests), 3)
+        self.assertEqual(len(stub.requests), 4)
+        self.assertEqual(self.sleeps, [5.0, 20.0, 35.0])
         self.assertEqual(str(caught.exception), "Gemini returned HTTP 500")
         self.assertNotIn(KEY, str(caught.exception))
 

@@ -8,7 +8,7 @@ import urllib.request
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 TIMEOUT_SECONDS = 60
-BACKOFF_SECONDS = (1.0, 3.0)
+BACKOFF_SECONDS = (5.0, 20.0, 35.0)
 RETRY_CODES = (429, 500, 502, 503, 504)
 
 
