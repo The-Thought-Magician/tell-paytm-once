@@ -36,7 +36,6 @@ Payment records never say "scam", "coercion" or "refund".
 `case.json`: `{id, title, voice: "voice.wav", voice_text, screenshot: "screenshot.png", customer_answers: {...}, expected: {category, payment_id}}`.
 `voice_text` and `expected` are for tests and evals only and are never sent to the model.
 Case IDs: `police-call`, `missing-mixer`, `wrong-transfer`.
-Their `replay.json` files were removed because they predate `category_evidence`; re-record them with `scripts/record.py`. Until then the shipped-recordings test skips them.
 
 ## Categories and routes (code decides the route, never the model)
 

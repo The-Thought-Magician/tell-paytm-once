@@ -6,7 +6,7 @@ AI investigates, code checks, people approve, and the reports for the bank and t
 This is a hackathon prototype by Team Shadow Monarch (Chiranjeet Mishra) for the Paytm Build for India AI Hackathon, Bengaluru.
 It uses made-up data, it is not a Paytm product, and it sends nothing to any bank, 1930 or Paytm.
 
-[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (2 min 37 s, narrated, with captions).
+[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (1 min 44 s, narrated, with captions).
 It shows recorded Gemini runs.
 
 ## Run it
@@ -62,8 +62,8 @@ On the Confirm screen, "Test the checks with false claims" feeds the code a wron
 
 ## Results
 
-On 15 December 2026, 15 of 15 live runs with `gemini-3.5-flash-lite` gave the right category and payment, five runs for each case.
-I improved the instructions on these same three cases, so this shows the runs are repeatable, not how the AI would do on new complaints.
+Two of the three sample voice notes first had an English instruction to the voice generator spoken at their start, which could have hinted at the category.
+They were replaced on 15 December 2026 and the cases were recorded again, so results from before that date are withdrawn.
 An earlier version once labelled the wrong-transfer case as coercion.
 That is why the AI must now quote the words behind its category, and why the customer confirms the category in plain language.
 
