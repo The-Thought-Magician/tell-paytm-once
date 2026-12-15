@@ -1,0 +1,110 @@
+import re
+
+from . import records as rec
+from .rules import parse_time
+
+PUNCTUATION = re.compile(r"[।.,!?\"'“”‘’]")
+
+
+def _check(check_id, ok, label, detail):
+    return {"id": check_id, "ok": ok, "label": label, "detail": detail}
+
+
+def _payment(records, findings):
+    payment = rec.find(records, findings.get("payment_id"))
+    mine = records["customer"]["id"]
+    return payment if payment and payment.get("customer_id") == mine else None
+
+
+def _payment_exists(findings, payment):
+    label = "The payment is real and is yours"
+    if payment:
+        return _check("payment_exists", True, label, f"{payment['id']} found")
+    return _check("payment_exists", False, label, f"No payment {findings.get('payment_id')!r} for this customer")
+
+
+def _fetched(findings, fetched):
+    label = "Every record cited was fetched"
+    cited = {fact["ref"] for fact in findings["facts"] if fact["source"] == "record"}
+    if findings.get("payment_id"):
+        cited.add(findings["payment_id"])
+    missing = sorted(cited - fetched)
+    if missing:
+        return _check("fetched", False, label, f"Not fetched in this case: {', '.join(missing)}. Fetch them first.")
+    return _check("fetched", True, label, f"{len(cited)} record(s) fetched")
+
+
+def _amount_matches(findings, payment):
+    label = "The amount equals the payment record"
+    if payment and findings.get("amount_inr") == payment["amount_inr"]:
+        return _check("amount_matches", True, label, f"₹{payment['amount_inr']}")
+    actual = payment["amount_inr"] if payment else None
+    return _check("amount_matches", False, label, f"Finding says {findings.get('amount_inr')}; the record says {actual}")
+
+
+def _time_matches(findings, payment):
+    label = "The time equals the payment record"
+    try:
+        same = payment and parse_time(findings["occurred_at"]) == parse_time(payment["occurred_at"])
+    except (ValueError, TypeError):
+        same = False
+    actual = payment["occurred_at"] if payment else None
+    detail = actual if same else f"Finding says {findings.get('occurred_at')}; the record says {actual}"
+    return _check("time_matches", bool(same), label, detail)
+
+
+def _value_text(value):
+    if isinstance(value, bool) or value is None:
+        return {True: "true", False: "false", None: "null"}[value]
+    return str(value)
+
+
+def _normal(text):
+    return " ".join(PUNCTUATION.sub(" ", text).casefold().split())
+
+
+def _quote_problem(fact, records, transcript):
+    if fact["source"] == "record":
+        row = rec.find(records, fact["ref"])
+        field, sign, value = fact["quote"].partition("=")
+        if row is None:
+            return f"{fact['ref']} is not a record"
+        if not sign or field not in row:
+            return f"quote {fact['quote']!r} is not field=value of {fact['ref']}"
+        if _value_text(row[field]) != value.strip():
+            return f"{fact['ref']} has {field}={_value_text(row[field])}, not {value.strip()}"
+    elif fact["source"] == "voice":
+        if not _normal(fact["quote"]) or _normal(fact["quote"]) not in _normal(transcript):
+            return f"voice quote {fact['quote']!r} is not in the transcript"
+    return None
+
+
+def _quotes_match(findings, records):
+    label = "Every quote matches its source"
+    problems = [p for f in findings["facts"] if (p := _quote_problem(f, records, findings["transcript"]))]
+    if problems:
+        return _check("quotes_match", False, label, "; ".join(problems))
+    return _check("quotes_match", True, label, f"{len(findings['facts'])} fact(s) checked")
+
+
+def _category_supported(findings, records, payment):
+    label = "The category is backed by what the customer said or showed"
+    if not any(f["source"] in ("voice", "screenshot") for f in findings["facts"]):
+        return _check("category_supported", False, label, "Add at least one fact from the voice note or screenshot")
+    if findings["category"] == "merchant_dispute":
+        order = payment and rec.find(records, payment.get("order_id"))
+        if not order or order.get("payment_id") != payment["id"]:
+            return _check("category_supported", False, label, "merchant_dispute needs an order linked to the payment")
+    return _check("category_supported", True, label, findings["category"])
+
+
+def run_checks(findings, records, fetched):
+    payment = _payment(records, findings)
+    checks = []
+    if findings["category"] != "unclear" or findings.get("payment_id"):
+        checks += [_payment_exists(findings, payment)]
+    checks.append(_fetched(findings, fetched))
+    if checks[0]["id"] == "payment_exists":
+        checks += [_amount_matches(findings, payment), _time_matches(findings, payment)]
+    checks += [_quotes_match(findings, records), _category_supported(findings, records, payment)]
+    return checks
