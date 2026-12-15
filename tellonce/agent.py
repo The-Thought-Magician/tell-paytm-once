@@ -22,7 +22,9 @@ Rules:
 6. Choose the category: coercion (approved under threat or pressure), stolen_credentials (someone else used her details), deception (tricked, but approved it freely), merchant_dispute (goods or service not received), unclear. Prefer unclear over guessing.
 7. Write summary_hi and text_hi in Hindi, Devanagari script. Finish with submit_findings. Each fact has a source: record (ref is a record ID, quote is exactly one field=value copied from the record; use one field per fact, for example ref PAY-7001 with quote amount_inr=18000, and write a second fact for a second field), voice or screenshot (quote is the exact words heard or read; the voice quote must appear in your transcript).
 8. Never promise a refund or compensation. Code decides the route and the deadlines, not you.
-9. If submit_findings is rejected, read the reason, fix it and submit again."""
+9. If submit_findings is rejected, read the reason, fix it and submit again.
+10. Plain customer text: summary_en and summary_hi are two short sentences each, in plain words, spoken to the customer as "you" ("आप" in Hindi). No IDs, no field names, and dates like "5 January" ("5 जनवरी"). Each fact's text_en and text_hi is one short plain sentence the customer can check, for example "You paid ₹18,000 on 5 January at 4:42 pm." No IDs or field names there; they go only in ref and quote.
+11. Facts and quotes: send 4 to 7 facts covering what the customer said, what the screenshot shows, the amount, the time, and the records that support or contradict the story. For voice and screenshot quotes, copy at most 12 words in a row, only the words that matter, in the script they appear in. Leave ref empty for voice and screenshot facts."""
 
 _STRING = {"type": "STRING"}
 
