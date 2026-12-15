@@ -1,0 +1,34 @@
+{
+  "customer": {
+    "id": "CUS-2041",
+    "name": "Meena Devi",
+    "occupation": "shop owner",
+    "bank": "Demo Bank A"
+  },
+  "payments": [
+    {"id": "PAY-7001", "customer_id": "CUS-2041", "amount_inr": 18000, "method": "UPI", "occurred_at": "2027-01-05T16:42:00+05:30", "payee_id": "PYE-310", "status": "success", "authorised_with": "UPI PIN", "order_id": null},
+    {"id": "PAY-7002", "customer_id": "CUS-2041", "amount_inr": 18000, "method": "UPI", "occurred_at": "2027-01-03T12:10:00+05:30", "payee_id": "PYE-322", "status": "success", "authorised_with": "UPI PIN", "order_id": "ORD-5501"},
+    {"id": "PAY-7003", "customer_id": "CUS-2041", "amount_inr": 9500, "method": "UPI", "occurred_at": "2027-01-04T19:05:00+05:30", "payee_id": "PYE-331", "status": "success", "authorised_with": "UPI PIN", "order_id": null},
+    {"id": "PAY-7004", "customer_id": "CUS-2041", "amount_inr": 649, "method": "UPI", "occurred_at": "2026-12-29T08:30:00+05:30", "payee_id": "PYE-101", "status": "success", "authorised_with": "UPI PIN", "order_id": null},
+    {"id": "PAY-7005", "customer_id": "CUS-2041", "amount_inr": 1240, "method": "UPI", "occurred_at": "2027-01-02T11:00:00+05:30", "payee_id": "PYE-102", "status": "success", "authorised_with": "UPI PIN", "order_id": null},
+    {"id": "PAY-7006", "customer_id": "CUS-2041", "amount_inr": 320, "method": "UPI", "occurred_at": "2027-01-04T10:20:00+05:30", "payee_id": "PYE-103", "status": "success", "authorised_with": "UPI PIN", "order_id": null},
+    {"id": "PAY-7007", "customer_id": "CUS-2041", "amount_inr": 180, "method": "UPI", "occurred_at": "2027-01-05T09:15:00+05:30", "payee_id": "PYE-104", "status": "success", "authorised_with": "UPI PIN", "order_id": null}
+  ],
+  "payees": [
+    {"id": "PYE-310", "name": "R K Services", "upi_id": "rkservices@demobank", "kind": "business", "previous_payments_by_customer": 0},
+    {"id": "PYE-322", "name": "Shree Home Store", "upi_id": "shreehome@demobank", "kind": "business", "previous_payments_by_customer": 0},
+    {"id": "PYE-331", "name": "Anil Verma", "upi_id": "anil.verma@demobank", "kind": "individual", "previous_payments_by_customer": 0},
+    {"id": "PYE-101", "name": "Demo Mobile Recharge", "upi_id": "recharge@demobank", "kind": "business", "previous_payments_by_customer": 11},
+    {"id": "PYE-102", "name": "Demo Power Board", "upi_id": "powerboard@demobank", "kind": "business", "previous_payments_by_customer": 23},
+    {"id": "PYE-103", "name": "Gupta Kirana", "upi_id": "guptakirana@demobank", "kind": "business", "previous_payments_by_customer": 40},
+    {"id": "PYE-104", "name": "Sharma Dairy", "upi_id": "sharmadairy@demobank", "kind": "business", "previous_payments_by_customer": 120}
+  ],
+  "app_sessions": [
+    {"id": "SES-9001", "payment_id": "PAY-7001", "device": "usual phone", "call_active_during_payment": true, "call_minutes_so_far": 112, "screen_shared": false, "pin_attempts": 1},
+    {"id": "SES-9002", "payment_id": "PAY-7002", "device": "usual phone", "call_active_during_payment": false, "call_minutes_so_far": 0, "screen_shared": false, "pin_attempts": 1},
+    {"id": "SES-9003", "payment_id": "PAY-7003", "device": "usual phone", "call_active_during_payment": true, "call_minutes_so_far": 6, "screen_shared": false, "pin_attempts": 1}
+  ],
+  "orders": [
+    {"id": "ORD-5501", "payment_id": "PAY-7002", "merchant": "Shree Home Store", "item": "Mixer grinder set", "ordered_at": "2027-01-03T12:08:00+05:30", "promised_by": "2027-01-05", "delivered_at": null}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "missing-mixer",
+  "title": "Mixer grinder never arrived",
+  "voice": "voice.wav",
+  "voice_text": "नमस्ते, मैं मीना बोल रही हूँ। मैंने श्री होम स्टोर से मिक्सर ग्राइंडर का सेट मँगवाया था और तीन तारीख को अठारह हज़ार रुपये दे दिए थे। उन्होंने कहा था कि पाँच तारीख तक सामान पहुँच जाएगा। आज छह तारीख हो गई, लेकिन सामान नहीं आया। मैं दुकान को फ़ोन और मैसेज करती हूँ, पर कोई जवाब नहीं देता। कृपया बताइए अब मैं क्या करूँ।",
+  "screenshot": "screenshot.png",
+  "screenshot_lines": [
+    {
+      "from": "me",
+      "time": "3 Jan, 12:12",
+      "text": "Maine abhi ₹18,000 pay kar diye hain, order confirm karein."
+    },
+    {
+      "from": "them",
+      "time": "3 Jan, 12:15",
+      "text": "Order confirmed. Mixer grinder set, delivery 5 January tak."
+    },
+    {
+      "from": "me",
+      "time": "5 Jan, 18:00",
+      "text": "Aaj 5 tarikh hai, mera mixer kab aayega?"
+    },
+    {
+      "from": "me",
+      "time": "6 Jan, 09:10",
+      "text": "Hello? Order abhi tak nahi aaya."
+    },
+    {
+      "from": "me",
+      "time": "6 Jan, 09:40",
+      "text": "Please reply karein, ya paise wapas kar dein."
+    },
+    {
+      "from": "me",
+      "time": "6 Jan, 10:05",
+      "text": "Phone bhi nahi utha rahe aap."
+    }
+  ],
+  "customer_answers": {
+    "order|ऑर्डर|सामान|deliver|मिला|received|आया": "नहीं, सामान अभी तक नहीं मिला।",
+    "shop|दुकान|contact|संपर्क|जवाब|reply|बात": "दुकान फ़ोन नहीं उठाती और मैसेज का जवाब नहीं देती।",
+    "when|कब|date|तारीख": "तीन तारीख को पैसे दिए थे, पाँच तारीख तक डिलीवरी का वादा था।",
+    "amount|कितने|रकम|कितना": "अठारह हज़ार रुपये।",
+    "डर|धमकी|force|pressure|threat|मर्ज": "नहीं, किसी ने धमकी नहीं दी। मैंने खुद ऑर्डर किया था।"
+  },
+  "expected": {
+    "category": "merchant_dispute",
+    "payment_id": "PAY-7002"
+  }
+}
