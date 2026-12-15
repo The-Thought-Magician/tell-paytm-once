@@ -118,13 +118,16 @@
         ]
        },
        "payment_id": {
-        "type": "STRING"
+        "type": "STRING",
+        "description": "Always send this unless category is unclear."
        },
        "amount_inr": {
-        "type": "NUMBER"
+        "type": "NUMBER",
+        "description": "Always send this unless category is unclear. Copy it from the payment record."
        },
        "occurred_at": {
-        "type": "STRING"
+        "type": "STRING",
+        "description": "Always send this unless category is unclear. Copy it from the payment record, for example 2027-01-05T16:42:00+05:30."
        },
        "summary_hi": {
         "type": "STRING"

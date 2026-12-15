@@ -218,7 +218,8 @@ describe("the agent loop", () => {
 describe("findings validation", () => {
   test("a missing payment is fine for unclear and not for anything else", () => {
     expect(validateFindings({ ...goodFindings({ category: "unclear", payment_id: undefined, amount_inr: undefined, occurred_at: undefined }) })).toHaveProperty("findings");
-    expect(validateFindings(goodFindings({ payment_id: undefined }))).toEqual({ error: "payment_id and occurred_at must be text" });
+    expect(validateFindings(goodFindings({ payment_id: undefined }))).toEqual({ error: expect.stringMatching(/^payment_id is missing/) });
+    expect(validateFindings(goodFindings({ occurred_at: undefined }))).toEqual({ error: expect.stringMatching(/^occurred_at is missing/) });
     expect(validateFindings(goodFindings({ amount_inr: "18000" }))).toEqual({ error: "amount_inr must be a number" });
     expect(validateFindings(goodFindings({ category: "__proto__" }))).toHaveProperty("error");
   });

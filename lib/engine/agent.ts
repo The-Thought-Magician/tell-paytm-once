@@ -176,7 +176,8 @@ export function validateFindings(args: Obj): { error: string } | { findings: Fin
     return { error: "facts must be a list of {text_en, text_hi, source, ref, quote}, source one of record, voice, screenshot" };
   }
   if (category !== "unclear" || truthy(args.payment_id)) {
-    if (typeof args.payment_id !== "string" || typeof args.occurred_at !== "string") return { error: "payment_id and occurred_at must be text" };
+    if (typeof args.payment_id !== "string") return { error: "payment_id is missing. Add it as text, for example PAY-1234" };
+    if (typeof args.occurred_at !== "string") return { error: "occurred_at is missing. Add it at the top level, next to payment_id, copied from the payment record" };
     if (typeof args.amount_inr !== "number") return { error: "amount_inr must be a number" };
   }
   const findings: Findings = {

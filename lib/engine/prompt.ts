@@ -59,9 +59,9 @@ export const TOOL_DECLARATIONS: Json = [
         "Submit the findings. Code checks them against the records.",
         {
           category: { type: "STRING", enum: ["coercion", "stolen_credentials", "deception", "merchant_dispute", "unclear"] },
-          payment_id: text,
-          amount_inr: { type: "NUMBER" },
-          occurred_at: text,
+          payment_id: { type: "STRING", description: "Always send this unless category is unclear." },
+          amount_inr: { type: "NUMBER", description: "Always send this unless category is unclear. Copy it from the payment record." },
+          occurred_at: { type: "STRING", description: "Always send this unless category is unclear. Copy it from the payment record, for example 2027-01-05T16:42:00+05:30." },
           summary_hi: text,
           summary_en: text,
           transcript: text,

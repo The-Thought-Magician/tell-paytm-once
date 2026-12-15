@@ -56,6 +56,16 @@ describe("GeminiModel", () => {
     expect(waits).toEqual([5, 20]);
   });
 
+  test("a dropped connection is tried again, then reported", async () => {
+    const replies = [() => Promise.reject(new TypeError("fetch failed")), () => Promise.resolve(new Response(JSON.stringify(GOOD)))];
+    const fetcher = vi.fn(() => (replies.shift() ?? (() => Promise.reject(new TypeError("fetch failed"))))());
+    vi.stubGlobal("fetch", fetcher);
+    const model = new GeminiModel(KEY, { sleep: async () => undefined });
+    expect(await model.generate([], "s", [])).toEqual(fetchTurn());
+    await expect(model.generate([], "s", [])).rejects.toThrow("Could not reach Gemini");
+    expect(fetcher).toHaveBeenCalledTimes(6);
+  });
+
   test("it gives up after three retries without leaking the key", async () => {
     const { sent } = stub([[500, LEAKY]]);
     const slept: number[] = [];

@@ -16,6 +16,7 @@ export interface Model {
 }
 
 export class ModelError extends Error {}
+class Unreachable extends ModelError {}
 export class Aborted extends Error {}
 
 export function modelName(): string {
@@ -86,13 +87,21 @@ export class GeminiModel implements Model {
     } catch {
       if (this.signal?.aborted) throw new Aborted();
       if (timeout.aborted) throw new ModelError("Gemini did not answer in 60 seconds");
-      throw new ModelError("Could not reach Gemini");
+      throw new Unreachable("Could not reach Gemini");
     }
   }
 
   private async call(body: Json): Promise<Json> {
     for (let attempt = 0; ; attempt += 1) {
-      const response = await this.post(body);
+      let response: Response;
+      try {
+        response = await this.post(body);
+      } catch (err) {
+        if (!(err instanceof Unreachable) || attempt >= BACKOFF_SECONDS.length) throw err;
+        this.onWait(BACKOFF_SECONDS[attempt]);
+        await this.pause(BACKOFF_SECONDS[attempt], this.signal);
+        continue;
+      }
       if (response.ok) {
         try {
           const data: Json = await response.json();
