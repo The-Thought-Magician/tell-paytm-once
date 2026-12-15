@@ -5,6 +5,7 @@ __pycache__/
 var/
 node_modules/
 .next/
+.next-work/
 next-env.d.ts
 .shots/
 *.tsbuildinfo

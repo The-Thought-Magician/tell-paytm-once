@@ -1,33 +1,34 @@
 "use client";
 
-import { motion } from "motion/react";
-import { run } from "@/lib/data";
 import { inr } from "@/lib/format";
-import { CHECK_COUNT, type ReplayState } from "@/lib/replay";
+import { belief } from "@/lib/desk";
+import type { Run } from "@/lib/engine/types";
 
-const f = run.confirm.findings;
-const BELIEF = f.summary_en
-  .split(". ")[0]
-  .replace(/^You made a payment of [^ ]+ to/, "Meena Devi paid")
-  .concat(".");
+interface CaseHeadingProps {
+  run: Run | null;
+  cleared: boolean;
+  started: boolean;
+}
 
-export function CaseHeading({ r }: { r: ReplayState }) {
-  if (r.passed < CHECK_COUNT) {
-    return (
-      <h1 className="flex min-h-[88px] items-center text-xl font-extrabold leading-snug">
-        {r.stage === "idle"
-          ? "Waiting for Meena to send her voice note and screenshot."
-          : "The AI is working. What it believes appears here once the checks pass."}
-      </h1>
-    );
-  }
+export function CaseHeading({ run, cleared, started }: CaseHeadingProps) {
+  const f = run?.findings;
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="flex min-h-[88px] flex-wrap items-center gap-x-6 gap-y-2">
-      <p className="fig text-[76px] desk:text-[88px]">{inr(f.amount_inr)}</p>
-      <div className="min-w-[240px] flex-1">
-        <h1 className="max-w-[34ch] text-xl font-extrabold leading-snug">{BELIEF}</h1>
-        <p className="mt-1 text-sm text-navy/80">{run.confirm.category_plain.en}</p>
+    <div className="shrink-0 border-b-2 border-navy/15 px-4 py-2 desk:px-8 desk:py-2.5">
+      <div className="mx-auto flex min-h-[56px] max-w-[1000px] items-center gap-x-4">
+        {cleared && f ? (
+          <>
+            {typeof f.amount_inr === "number" ? <p className="fig shrink-0 text-[40px] desk:text-5xl">{inr(f.amount_inr)}</p> : null}
+            <div className="min-w-0">
+              <h1 className="text-base font-extrabold leading-snug desk:text-lg">{belief(f.summary_en)}</h1>
+              {run.category_plain.en ? <p className="text-sm leading-snug text-navy/80 max-[430px]:hidden">{run.category_plain.en}</p> : null}
+            </div>
+          </>
+        ) : (
+          <h1 className="text-lg font-extrabold leading-snug desk:text-xl">
+            {started ? "The AI is working. What it believes appears here once the checks pass." : "Waiting for Meena to send her voice note and screenshot."}
+          </h1>
+        )}
       </div>
-    </motion.div>
+    </div>
   );
 }

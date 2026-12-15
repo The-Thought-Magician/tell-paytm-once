@@ -34,3 +34,16 @@ export function clock(iso: string): string {
 export function sentence(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+export function stamp(iso: string): string {
+  return `${dayEn(iso)}, ${clock(iso)}`;
+}
+
+export function mmss(sec: number): string {
+  const s = Math.max(0, Math.round(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+export function has(s: string | null | undefined): s is string {
+  return typeof s === "string" && s.trim() !== "";
+}
