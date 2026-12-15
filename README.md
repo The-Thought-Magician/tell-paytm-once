@@ -6,7 +6,7 @@ AI investigates, code checks, people approve, and the reports for the bank and t
 This is a hackathon prototype by Team Shadow Monarch (Chiranjeet Mishra) for the Paytm Build for India AI Hackathon, Bengaluru.
 It uses made-up data, it is not a Paytm product, and it sends nothing to any bank, 1930 or Paytm.
 
-[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (VIDEO_LENGTH, narrated, with captions).
+[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (1 min 42 s, narrated, with captions).
 It shows recorded Gemini runs.
 
 ## Run it
@@ -81,7 +81,12 @@ On the staff desk, "Try to fool the checks" feeds the code a wrong amount, a wro
 
 ## Results
 
-EVAL_RESULT
+On 15 December 2026, 15 of 15 live runs with `gemini-3.5-flash-lite` gave the right category and payment, five runs for each case.
+The set before it scored 9 of 15.
+Three of those six misses were Gemini errors, and in the other three no answer passed the checks within three tries.
+The AI often left out the payment time, and the error it got back did not say so.
+Now the error names the missing field, and dropped connections are retried.
+The checks did not change.
 I improved the instructions on these same three cases, so this does not show how the AI would do on new complaints.
 
 Two of the three sample voice notes first had an English instruction to the voice generator spoken at their start, which could have hinted at the category.
