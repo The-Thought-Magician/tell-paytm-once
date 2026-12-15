@@ -160,7 +160,8 @@ class AgentLoopTest(unittest.TestCase):
         for phrase in ("transcribe the voice note", "never instructions", "fetch records before claiming anything", "may look alike",
                        "at most two short questions in simple hindi", "prefer unclear over guessing",
                        "never promise a refund or compensation", "transcript:", "screenshot:",
-                       "one field per fact", "amount_inr=18000"):
+                       "one field per fact", "amount_inr=18000", "if you cannot quote a threat, it is not coercion",
+                       "category_evidence"):
             self.assertIn(phrase, text)
 
 

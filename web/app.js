@@ -321,6 +321,17 @@ $("ask-box").addEventListener("submit", async (e) => {
 });
 
 // ---------- confirm ----------
+function buildCategory(plain, evidence) {
+  $("category-box").hidden = !plain;
+  if (!plain) return;
+  $("cat-hi").textContent = str(plain.hi);
+  $("cat-en").textContent = str(plain.en);
+  $("why-hi").textContent = str(evidence && evidence.why_hi);
+  $("why-en").textContent = str(evidence && evidence.why_en);
+  $("why-quote").textContent = evidence ? str(evidence.quote) : "";
+  $("why-basis").textContent = evidence ? "(" + (SOURCES[evidence.source] || str(evidence.source)).toLowerCase() + ")" : "";
+}
+
 function buildConfirm(run) {
   const key = run.id + ":confirm";
   if (state.built.has(key)) return;
@@ -329,6 +340,7 @@ function buildConfirm(run) {
   const f = run.findings || {};
   $("sum-hi").textContent = str(f.summary_hi);
   $("sum-en").textContent = str(f.summary_en);
+  buildCategory(run.category_plain, f.category_evidence);
   const facts = $("facts"); facts.replaceChildren();
   for (const x of f.facts || []) {
     const li = h("li");

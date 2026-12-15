@@ -13,6 +13,8 @@ TRANSCRIPT = json.loads((ROOT / "data" / "cases" / "police-call" / "case.json").
 def good_findings(**changes):
     findings = {
         "category": "coercion",
+        "category_evidence": {"source": "voice", "quote": "दो घंटे तक कॉल पर रखा", "why_en": "Someone kept you on a call and threatened you.",
+                              "why_hi": "किसी ने आपको कॉल पर रखा और धमकाया।"},
         "payment_id": "PAY-7001",
         "amount_inr": 18000,
         "occurred_at": "2027-01-05T16:42:00+05:30",

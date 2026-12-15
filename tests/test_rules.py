@@ -60,5 +60,13 @@ class RulesTest(unittest.TestCase):
                                "If the bank accepts it as fraud, the limit would be ₹8,075. The bank decides.")
 
 
+class CategoryPlainTest(unittest.TestCase):
+    def test_every_category_has_english_and_hindi(self):
+        for category in rules.CATEGORIES:
+            plain = rules.category_plain(category)
+            self.assertTrue(plain["en"] and plain["hi"], category)
+        self.assertEqual(rules.category_plain("coercion")["en"], "You approved this payment because someone threatened or pressured you.")
+
+
 if __name__ == "__main__":
     unittest.main()

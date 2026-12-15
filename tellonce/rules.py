@@ -26,6 +26,18 @@ WORDINGS = {
     "unclear": "A person will read this case.",
 }
 CATEGORIES = tuple(ROUTES)
+CATEGORY_PLAIN = {
+    "coercion": ("You approved this payment because someone threatened or pressured you.",
+                 "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"),
+    "stolen_credentials": ("Someone else made this payment using your details.",
+                           "किसी और ने आपकी जानकारी से यह भुगतान किया।"),
+    "deception": ("You approved this payment yourself because you were told something false.",
+                  "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।"),
+    "merchant_dispute": ("You paid for something that did not arrive.",
+                         "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।"),
+    "unclear": ("We could not tell what kind of problem this is.",
+                "हम नहीं बता सकते कि यह किस तरह की समस्या है।"),
+}
 
 
 def parse_time(text):
@@ -35,6 +47,11 @@ def parse_time(text):
 
 def route_for(category):
     return ROUTES.get(category, "staff_review")
+
+
+def category_plain(category):
+    en, hi = CATEGORY_PLAIN[category]
+    return {"en": en, "hi": hi}
 
 
 def wording_for(category):

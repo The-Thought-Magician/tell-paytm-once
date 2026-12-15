@@ -43,6 +43,14 @@ def compensation_for(findings, records):
     return {"wording": rules.compensation_wording(ctx["precheck"], findings["category"])}
 
 
+def _category_line(findings):
+    evidence = findings.get("category_evidence")
+    if findings["category"] == "unclear" or not evidence:
+        return f"Category: {findings['category']}"
+    basis = "voice note" if evidence["source"] == "voice" else "screenshot"
+    return f"Category: {findings['category']}; basis: \"{evidence['quote']}\" ({basis})"
+
+
 def _transaction_lines(ctx):
     payment, payee = ctx["payment"], ctx["payee"]
     when = ctx["occurred"].strftime("%Y-%m-%d %H:%M IST")
@@ -76,7 +84,7 @@ def _fraud_bank(findings, ctx):
         *_header(findings, ctx, f"{ctx['customer']['bank']}, fraud and disputes team"),
         f"Subject: report of a suspected fraudulent transaction {ctx['payment']['id']}",
         *_transaction_lines(ctx),
-        f"Category: {findings['category']}",
+        _category_line(findings),
         "",
         *_story(findings),
         "",
@@ -93,7 +101,7 @@ def _fraud_cyber(findings, ctx):
         f"Subject: online financial fraud report for {ctx['payment']['id']}",
         *_transaction_lines(ctx),
         f"Bank: {ctx['customer']['bank']}",
-        f"Category: {findings['category']}",
+        _category_line(findings),
         "",
         *_story(findings),
         "",
@@ -112,6 +120,7 @@ def _merchant(findings, records):
         f"Subject: refund request for order {order['id']}",
         f"Order: {order['item']}, paid {_inr(payment['amount_inr'])} on {ctx['occurred'].strftime('%Y-%m-%d')} ({payment['id']})",
         f"Delivery was promised by {order['promised_by']}. The order has not been marked delivered.",
+        _category_line(findings),
         "",
         *_story(findings),
         "",

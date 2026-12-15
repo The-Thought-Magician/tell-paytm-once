@@ -19,7 +19,7 @@ Rules:
 3. Fetch records before claiming anything. Use list_payments, get_payment, get_payee, get_app_session and get_order. A record you did not fetch cannot be cited.
 4. Two payments may look alike, with the same amount and a first-time payee. Use the customer's story, such as the day and what happened, to pick the right one. The record is the truth for amount and time, even when the customer says a rounder figure.
 5. Ask at most two short questions in simple Hindi with ask_customer, only for facts that would change the category or the payment. Do not ask what the records already show.
-6. Choose the category: coercion (approved under threat or pressure), stolen_credentials (someone else used her details), deception (tricked, but approved it freely), merchant_dispute (goods or service not received), unclear. Prefer unclear over guessing.
+6. Choose the category by these definitions. coercion: someone threatened harm, arrest, exposure or loss, or held the person so she could not leave or tell anyone, and the payment was approved out of that fear. An urgent request, a lie, or merely being on a phone call is not coercion. deception: she believed a false story and approved the payment willingly, with no threat. stolen_credentials: the payment was made by someone else using her details. merchant_dispute: she bought goods or a service that did not come. unclear: none of these fits. If you cannot quote a threat, it is not coercion. Prefer unclear over guessing. For every category except unclear, submit category_evidence: source (voice or screenshot), quote (the shortest words that show the category itself), why_en and why_hi (one plain sentence each, spoken to the customer as "you").
 7. Write summary_hi and text_hi in Hindi, Devanagari script. Finish with submit_findings. Each fact has a source: record (ref is a record ID, quote is exactly one field=value copied from the record; use one field per fact, for example ref PAY-7001 with quote amount_inr=18000, and write a second fact for a second field), voice or screenshot (quote is the exact words heard or read; the voice quote must appear in your transcript). Quote a field only from the record that has it: the payee's name is field name of the PYE record, call details are in the SES record, delivery details in the ORD record.
 8. Never promise a refund or compensation. Code decides the route and the deadlines, not you.
 9. If submit_findings is rejected, read the reason, fix it and submit again.
@@ -33,6 +33,13 @@ def _declaration(name, description, properties, required):
     schema = {"type": "OBJECT", "properties": properties, "required": required}
     return {"name": name, "description": description, "parameters": schema}
 
+
+_EVIDENCE = {
+    "type": "OBJECT",
+    "properties": {key: _STRING for key in ("quote", "why_en", "why_hi")}
+    | {"source": {"type": "STRING", "enum": ["voice", "screenshot"]}},
+    "required": ["source", "quote", "why_en", "why_hi"],
+}
 
 _FACT = {
     "type": "OBJECT",
@@ -59,7 +66,8 @@ TOOL_DECLARATIONS = [{"functionDeclarations": [
         "summary_en": _STRING,
         "transcript": _STRING,
         "facts": {"type": "ARRAY", "items": _FACT},
-    }, ["category", "summary_hi", "summary_en", "transcript", "facts"]),
+        "category_evidence": _EVIDENCE,
+    }, ["category", "summary_hi", "summary_en", "transcript", "facts", "category_evidence"]),
 ]}]
 
 

@@ -142,6 +142,7 @@ class Run:
                 "route": self._route_body(), "compensation": self._compensation(),
                 "reports": dict(self.reports), "approvals": copy.deepcopy(self.approvals),
                 "tracker": self._tracker(), "usage": dict(self.usage), "error": self.error,
+                "category_plain": rules.category_plain(self.findings["category"]) if self.findings else None,
             }
         body["case_hash"] = _case_hash(body)
         return body

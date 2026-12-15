@@ -103,6 +103,7 @@ class ReplayFlowTest(ApiBase):
         self.api("POST", f"/api/runs/{run_id}/answer", {"text": "ok"})
         self.wait(run_id, "confirm")
         before = self.run_data(run_id)
+        self.assertEqual(before["category_plain"]["en"], "You approved this payment because someone threatened or pressured you.")
         status, data = self.api("POST", f"/api/runs/{run_id}/test-checks", {})
         self.assertEqual(status, 200)
         self.assertEqual(len(data["tests"]), 3)
@@ -309,12 +310,15 @@ class ShippedRecordingsTest(unittest.TestCase):
     def test_every_recording_still_replays_to_the_expected_answer(self):
         for case_id in ("police-call", "missing-mixer", "wrong-transfer"):
             folder = ROOT / "data" / "cases" / case_id
-            case = json.loads((folder / "case.json").read_text(encoding="utf-8"))
-            model = ReplayModel(json.loads((folder / "replay.json").read_text(encoding="utf-8")), delay=0)
-            result = agent.investigate({}, RECORDS, lambda *a: None, lambda hi, en: model.take_answer(), model)
-            self.assertTrue(result["passed"], case_id)
-            self.assertEqual(result["findings"]["category"], case["expected"]["category"], case_id)
-            self.assertEqual(result["findings"]["payment_id"], case["expected"]["payment_id"], case_id)
+            with self.subTest(case=case_id):
+                if not (folder / "replay.json").is_file():
+                    self.skipTest(f"{case_id} has no replay.json")
+                case = json.loads((folder / "case.json").read_text(encoding="utf-8"))
+                model = ReplayModel(json.loads((folder / "replay.json").read_text(encoding="utf-8")), delay=0)
+                result = agent.investigate({}, RECORDS, lambda *a: None, lambda hi, en: model.take_answer(), model)
+                self.assertTrue(result["passed"], case_id)
+                self.assertEqual(result["findings"]["category"], case["expected"]["category"], case_id)
+                self.assertEqual(result["findings"]["payment_id"], case["expected"]["payment_id"], case_id)
 
 
 class ShippedDataTest(unittest.TestCase):

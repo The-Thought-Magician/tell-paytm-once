@@ -81,6 +81,35 @@ class ChecksTest(unittest.TestCase):
         findings = good_findings(summary_en="You told us that the item was never received.")
         self.assertTrue(run(findings)["summary_grounded"]["ok"])
 
+    def test_category_needs_evidence(self):
+        findings = good_findings()
+        del findings["category_evidence"]
+        result = run(findings)["category_supported"]
+        self.assertFalse(result["ok"])
+        self.assertIn("category_evidence", result["detail"])
+
+    def test_evidence_voice_quote_must_be_in_the_transcript(self):
+        findings = good_findings()
+        findings["category_evidence"]["quote"] = "मुझे कुछ नहीं पता"
+        self.assertFalse(run(findings)["category_supported"]["ok"])
+
+    def test_evidence_quote_is_at_most_twenty_words(self):
+        findings = good_findings()
+        findings["category_evidence"]["source"] = "screenshot"
+        findings["category_evidence"]["quote"] = " ".join(["word"] * 21)
+        self.assertFalse(run(findings)["category_supported"]["ok"])
+        findings["category_evidence"]["quote"] = " ".join(["word"] * 20)
+        self.assertTrue(run(findings)["category_supported"]["ok"])
+
+    def test_passing_detail_names_the_category_and_quote(self):
+        detail = run(good_findings())["category_supported"]["detail"]
+        self.assertEqual(detail, 'coercion: "दो घंटे तक कॉल पर रखा"')
+
+    def test_unclear_needs_no_evidence(self):
+        findings = good_findings(category="unclear", payment_id=None, amount_inr=None, occurred_at=None)
+        del findings["category_evidence"]
+        self.assertTrue(run(findings)["category_supported"]["ok"])
+
     def test_false_claims_are_all_rejected(self):
         tests = checks.false_claims(good_findings(), RECORDS, FETCHED)
         self.assertEqual(len(tests), 3)

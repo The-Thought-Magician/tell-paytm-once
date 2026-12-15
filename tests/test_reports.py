@@ -32,6 +32,10 @@ class ReportsTest(unittest.TestCase):
         self.assertIsNone(reports.compensation_for(MIXER, RECORDS))
         self.assertNotIn("ompensation", built["merchant"])
 
+    def test_category_line_names_the_basis(self):
+        bank = reports.build_reports("fraud_report", good_findings(), RECORDS)["bank"]
+        self.assertIn('Category: coercion; basis: "दो घंटे तक कॉल पर रखा" (voice note)', bank)
+
     def test_staff_review_has_no_reports(self):
         self.assertEqual(reports.build_reports("staff_review", good_findings(), RECORDS), {})
         self.assertEqual(reports.build_tracker("staff_review", good_findings(), RECORDS, None), [])

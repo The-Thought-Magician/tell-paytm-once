@@ -101,7 +101,19 @@ def _summary_grounded(findings):
     non_delivery = any(f["source"] == "record" and f["quote"].replace(" ", "") == NON_DELIVERY_QUOTE for f in findings["facts"])
     if RECORD_OVERCLAIM.search(text) and NO_RECEIPT.search(text) and not non_delivery:
         return _check("summary_grounded", False, label, "Say only what your facts show, or add a fact quoting delivered_at=null")
-    return _check("summary_grounded", True, label, "The summary matches the facts")
+    return _check("summary_grounded", True, label, "No unsupported claim about the records found")
+
+
+def _evidence_problem(findings):
+    evidence = findings.get("category_evidence")
+    if not isinstance(evidence, dict) or evidence.get("source") not in ("voice", "screenshot") or not isinstance(evidence.get("quote"), str):
+        return "Give category_evidence: the source and the quote that show the category"
+    quote = evidence["quote"]
+    if not quote.strip() or len(quote.split()) > 20:
+        return "The category_evidence quote must be 1 to 20 words"
+    if evidence["source"] == "voice" and _normal(quote) not in _normal(findings["transcript"]):
+        return f"The category_evidence voice quote {quote!r} is not in the transcript"
+    return None
 
 
 def _category_supported(findings, records, payment):
@@ -112,7 +124,13 @@ def _category_supported(findings, records, payment):
         order = payment and rec.find(records, payment.get("order_id"))
         if not order or order.get("payment_id") != payment["id"]:
             return _check("category_supported", False, label, "merchant_dispute needs an order linked to the payment")
-    return _check("category_supported", True, label, findings["category"])
+    if findings["category"] == "unclear":
+        return _check("category_supported", True, label, findings["category"])
+    problem = _evidence_problem(findings)
+    if problem:
+        return _check("category_supported", False, label, problem)
+    evidence = findings["category_evidence"]
+    return _check("category_supported", True, label, f"{findings['category'].replace('_', ' ')}: \"{evidence['quote']}\"")
 
 
 def run_checks(findings, records, fetched):
