@@ -21,7 +21,7 @@ const state = {
   shown: new Map(),        // trace n -> li
   askKey: null, built: new Set(), lastScreen: null, busy: false,
   own: { audioB64: null, audioUrl: null, imageB64: null, imageMime: null, imageUrl: null },
-  rec: null,
+  rec: null, released: false,
 };
 
 function h(tag, attrs, ...kids) {
@@ -154,6 +154,7 @@ async function startRun() {
 function beginRun(runId, useOwn) {
   stopPolling();
   state.gen++;
+  state.released = false;
   state.runId = runId; state.run = null; state.shown.clear(); state.askKey = null; state.built.clear();
   $("trace").replaceChildren();
   $("ask-box").hidden = true; $("failed-box").hidden = true; $("wrong-box").hidden = true;
@@ -203,6 +204,10 @@ function render(run) {
   if (run.mode) $("replay-note").hidden = run.mode !== "replay";
   const st = run.status;
   const step = STEP_OF[st] ?? 1;
+  const finished = st === "confirm" || st === "staff" || st === "done";
+  if (finished && state.lastScreen === "investigate" && !state.released) {
+    showScreen("investigate", 1); renderInvestigate(run); return;
+  }
   if (st === "confirm") { showScreen("confirm", step); buildConfirm(run); }
   else if (st === "staff") { showScreen("approve", step); buildApprove(run); }
   else if (st === "done") { showScreen("track", step); buildTrack(run); }
@@ -245,7 +250,10 @@ function traceItem(it) {
 }
 
 function renderInvestigate(run) {
-  $("inv-status").textContent = STATUS_TEXT[run.status] || "";
+  const finished = ["confirm", "staff", "done"].includes(run.status);
+  $("finished-box").hidden = !finished;
+  $("h-inv").textContent = finished ? "Investigation done" : "Investigating";
+  $("inv-status").textContent = finished ? "" : STATUS_TEXT[run.status] || "";
   const list = $("trace");
   for (const it of run.trace || []) {
     if (state.shown.has(it.n)) continue;
@@ -287,6 +295,15 @@ function renderInvestigate(run) {
   } else fb.hidden = true;
 }
 
+$("btn-see-findings").addEventListener("click", () => {
+  state.released = true;
+  if (state.run) render(state.run);
+});
+
+function fillTrace(id, run) {
+  $(id).replaceChildren(...(run.trace || []).map(traceItem));
+}
+
 $("ask-box").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("answer-text").value.trim();
@@ -308,6 +325,7 @@ function buildConfirm(run) {
   const key = run.id + ":confirm";
   if (state.built.has(key)) return;
   state.built.add(key);
+  fillTrace("how-conf", run);
   const f = run.findings || {};
   $("sum-hi").textContent = str(f.summary_hi);
   $("sum-en").textContent = str(f.summary_en);
@@ -388,6 +406,7 @@ function buildApprove(run) {
   const key = run.id + ":approve";
   if (state.built.has(key)) return;
   state.built.add(key);
+  fillTrace("how-app", run);
   const r = run.route;
   const code = r && typeof r === "object" ? r.route || r.id : r;
   const known = ROUTES[code];
@@ -423,6 +442,7 @@ function buildTrack(run) {
   const key = run.id + ":track";
   if (state.built.has(key)) return;
   state.built.add(key);
+  fillTrace("how-track", run);
   const body = $("tracker").tBodies[0]; body.replaceChildren();
   for (const t of run.tracker || []) {
     const due = str(t.due).slice(0, 10);

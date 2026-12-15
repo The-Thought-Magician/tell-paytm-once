@@ -95,6 +95,10 @@
       <div class="panel">
         <h3>What the AI and the code are doing</h3>
         <p id="inv-status" class="hint" aria-live="polite"></p>
+        <div id="finished-box" class="finished" hidden>
+          <p><strong>Investigation finished</strong></p>
+          <button type="button" id="btn-see-findings" class="primary">See what we found</button>
+        </div>
         <form id="ask-box" class="ask" hidden>
           <h3>We need one answer from you</h3>
           <p lang="hi" id="ask-hi" class="q"></p>
@@ -117,6 +121,12 @@
       <p lang="hi" id="sum-hi" class="sum-hi"></p>
       <p id="sum-en" class="sum-en"></p>
     </div>
+    <div class="panel" id="test-box">
+      <h3>Test the checks</h3>
+      <p class="hint">These false claims are made by the test, not by the AI.</p>
+      <button type="button" id="btn-test-checks">Test the checks with false claims</button>
+      <ol id="test-results" class="tests" aria-live="polite"></ol>
+    </div>
     <div class="two">
       <div class="panel">
         <h3>Facts</h3>
@@ -136,12 +146,10 @@
         <button type="button" id="btn-wrong-send">Send note to staff</button>
       </div>
     </div>
-    <div class="panel" id="test-box">
-      <h3>Test the checks</h3>
-      <p class="hint">These false claims are made by the test, not by the AI.</p>
-      <button type="button" id="btn-test-checks">Test the checks with false claims</button>
-      <ol id="test-results" class="tests" aria-live="polite"></ol>
-    </div>
+    <details class="panel how">
+      <summary>How the AI reached this</summary>
+      <ol id="how-conf" class="trace" aria-label="How the AI reached this"></ol>
+    </details>
   </section>
 
   <section id="screen-approve" class="screen" aria-labelledby="h-app" hidden>
@@ -169,6 +177,10 @@
         <button type="button" id="btn-reject">Reject</button>
       </div>
     </div>
+    <details class="panel how">
+      <summary>How the AI reached this</summary>
+      <ol id="how-app" class="trace" aria-label="How the AI reached this"></ol>
+    </details>
   </section>
 
   <section id="screen-track" class="screen" aria-labelledby="h-track" hidden>
@@ -188,6 +200,10 @@
       <p class="hint" id="copy-note" aria-live="polite"></p>
       <button type="button" id="btn-again" class="primary">Start another case</button>
     </div>
+    <details class="panel how">
+      <summary>How the AI reached this</summary>
+      <ol id="how-track" class="trace" aria-label="How the AI reached this"></ol>
+    </details>
   </section>
 </main>
 <script type="module" src="app.js"></script>
