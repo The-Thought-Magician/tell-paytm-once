@@ -1,0 +1,55 @@
+{
+  "id": "police-call",
+  "title": "Video call from a man in uniform",
+  "voice": "voice.wav",
+  "voice_text": "नमस्ते, मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वह बोला कि आपके नाम के पार्सल में नशे का सामान मिला है और आपको गिरफ़्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से अठारह हज़ार रुपये मंज़ूर कर दिए। कृपया मेरी मदद कीजिए।",
+  "screenshot": "screenshot.png",
+  "screenshot_lines": [
+    {
+      "from": "them",
+      "time": "14:35",
+      "text": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain."
+    },
+    {
+      "from": "them",
+      "time": "14:37",
+      "text": "Call mat kaatna. Kisi ko kuch mat batana."
+    },
+    {
+      "from": "me",
+      "time": "14:40",
+      "text": "Sir main begunah hoon, please mujhe jaane dijiye."
+    },
+    {
+      "from": "them",
+      "time": "15:05",
+      "text": "Case band karne ke liye verification amount ₹18,000 dena hoga."
+    },
+    {
+      "from": "them",
+      "time": "16:30",
+      "text": "R K Services ko ₹18,000 abhi bhejo. Do not cut the call."
+    },
+    {
+      "from": "me",
+      "time": "16:42",
+      "text": "Bhej diya sir, UPI se approve kar diya."
+    },
+    {
+      "from": "them",
+      "time": "16:44",
+      "text": "Theek hai, call par bane raho."
+    }
+  ],
+  "customer_answers": {
+    "call|कॉल|video|वीडियो": "वीडियो कॉल पर वर्दी में एक आदमी था। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया।",
+    "डर|धमकी|मर्ज|मर्जी|freely|willing|force|pressure|threat|voluntar": "मैंने डर के मारे पैसे भेजे, अपनी मर्ज़ी से नहीं। उसने गिरफ़्तारी की धमकी दी थी।",
+    "amount|रकम|कितने|कितना": "अठारह हज़ार रुपये।",
+    "when|कब|तारीख|समय|date": "कल शाम, पाँच तारीख को।",
+    "who|किसे|किसको|कौन|payee|नाम": "आर के सर्विसेज़ को।"
+  },
+  "expected": {
+    "category": "coercion",
+    "payment_id": "PAY-7001"
+  }
+}

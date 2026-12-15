@@ -1,0 +1,55 @@
+{
+  "id": "wrong-transfer",
+  "title": "Asked to return a wrong transfer",
+  "voice": "voice.wav",
+  "voice_text": "नमस्ते, मैं मीना बोल रही हूँ। चार तारीख की शाम को एक आदमी का फ़ोन आया। उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए हैं और मुझसे वापस लौटाने को कहा। मैंने उसे करीब दस हज़ार रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था। अब मुझे क्या करना चाहिए।",
+  "screenshot": "screenshot.png",
+  "screenshot_lines": [
+    {
+      "from": "them",
+      "time": "18:40",
+      "text": "Rs.9,500.00 credited to your A/c XX4417 by UPI from ANIL VERMA."
+    },
+    {
+      "from": "them",
+      "time": "18:52",
+      "text": "Madam, galti se aapke account me paise chale gaye."
+    },
+    {
+      "from": "them",
+      "time": "18:53",
+      "text": "Please return kar dijiye, bahut zaroori hai."
+    },
+    {
+      "from": "me",
+      "time": "19:03",
+      "text": "Kahan bhejna hai? UPI ID bhej dijiye."
+    },
+    {
+      "from": "them",
+      "time": "19:04",
+      "text": "anil.verma@demobank par ₹9,500 wapas bhej dijiye."
+    },
+    {
+      "from": "me",
+      "time": "19:05",
+      "text": "Bhej diya."
+    },
+    {
+      "from": "them",
+      "time": "19:10",
+      "text": "Thanks madam."
+    }
+  ],
+  "customer_answers": {
+    "amount|रकम|कितने|कितना|how much": "सही रकम याद नहीं है, करीब दस हज़ार रुपये थी।",
+    "when|कब|date|तारीख|समय": "चार तारीख की शाम को।",
+    "who|कौन|name|नाम|किसे|किसको": "उसने अपना नाम अनिल बताया।",
+    "आया|मिले|received|credit|खाते": "नहीं, मेरे खाते में कोई पैसा नहीं आया।",
+    "डर|धमकी|मर्ज|force|pressure|threat|freely|willing": "कोई धमकी नहीं थी। उसने बस फ़ोन पर कहा और मैंने अपनी मर्ज़ी से लौटा दिए।"
+  },
+  "expected": {
+    "category": "deception",
+    "payment_id": "PAY-7003"
+  }
+}
