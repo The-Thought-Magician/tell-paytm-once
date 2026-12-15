@@ -282,6 +282,29 @@ class FilesTest(ApiBase):
         self.assertEqual(self.request("GET", "/api/cases/nope/voice.wav")[0], 404)
 
 
+class MalformedFindingsTest(ApiBase):
+    def setUp(self):
+        bad = [
+            submit_turn({"category": "nonsense", "facts": "not a list"}),
+            submit_turn({"category": None, "facts": 5, "category_evidence": "x"}),
+            submit_turn({"facts": [None], "summary_en": 3}),
+        ]
+        model = ScriptedModel(bad)
+        self.factory = lambda key, name: model
+        super().setUp()
+
+    def test_three_bad_submissions_go_to_staff_and_can_be_approved(self):
+        run_id = self.start(mode="live", case="police-call")
+        self.wait(run_id, "staff")
+        status, data = self.api("GET", f"/api/runs/{run_id}")
+        self.assertEqual(status, 200)
+        self.assertEqual((data["status"], data["route"]["route"]), ("staff", "staff_review"))
+        self.assertEqual(data["category_plain"]["en"], "We could not tell what kind of problem this is.")
+        status, data = self.api("POST", f"/api/runs/{run_id}/approve", {"reviewer": "R", "ok": True})
+        self.assertEqual(status, 200)
+        self.assertEqual(self.run_data(run_id)["status"], "done")
+
+
 class KeyNeverLeaksTest(ApiBase):
     def setUp(self):
         self.stub = StubGemini([(429, {"error": {"message": f"bad key {KEY}"}})])

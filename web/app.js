@@ -322,14 +322,15 @@ $("ask-box").addEventListener("submit", async (e) => {
 
 // ---------- confirm ----------
 function buildCategory(plain, evidence) {
-  $("category-box").hidden = !plain;
-  if (!plain) return;
+  $("category-box").hidden = !plain || typeof plain !== "object";
+  if ($("category-box").hidden) return;
+  const ev = evidence && typeof evidence === "object" ? evidence : null;
   $("cat-hi").textContent = str(plain.hi);
   $("cat-en").textContent = str(plain.en);
-  $("why-hi").textContent = str(evidence && evidence.why_hi);
-  $("why-en").textContent = str(evidence && evidence.why_en);
-  $("why-quote").textContent = evidence ? str(evidence.quote) : "";
-  $("why-basis").textContent = evidence ? "(" + (SOURCES[evidence.source] || str(evidence.source)).toLowerCase() + ")" : "";
+  $("why-hi").textContent = str(ev && ev.why_hi);
+  $("why-en").textContent = str(ev && ev.why_en);
+  $("why-quote").textContent = ev ? str(ev.quote) : "";
+  $("why-basis").textContent = ev ? "(" + (SOURCES[ev.source] || str(ev.source)).toLowerCase() + ")" : "";
 }
 
 function buildConfirm(run) {
@@ -342,7 +343,8 @@ function buildConfirm(run) {
   $("sum-en").textContent = str(f.summary_en);
   buildCategory(run.category_plain, f.category_evidence);
   const facts = $("facts"); facts.replaceChildren();
-  for (const x of f.facts || []) {
+  for (const x of Array.isArray(f.facts) ? f.facts : []) {
+    if (!x || typeof x !== "object") continue;
     const li = h("li");
     li.append(h("span", {}, str(x.text_en || x.text)));
     if (x.text_hi) li.append(h("span", { class: "hi", lang: "hi" }, str(x.text_hi)));

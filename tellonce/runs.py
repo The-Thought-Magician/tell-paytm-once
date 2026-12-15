@@ -40,6 +40,7 @@ class Run:
         self.trace = []
         self.question = None
         self.findings = None
+        self.accepted = False
         self.checks = []
         self.fetched = set()
         self.route = None
@@ -92,7 +93,8 @@ class Run:
         with self.cond:
             self.findings, self.checks = result["findings"], result["checks"]
             self.fetched = set(result["fetched"])
-            self.route = rules.route_for(self.findings["category"]) if result["passed"] else "staff_review"
+            self.accepted = bool(result["passed"])
+            self.route = rules.route_for(self.findings["category"]) if self.accepted else "staff_review"
             self._set_status("confirm" if self.route in REPORT_ROUTES else "staff")
 
     def fail(self, message):
@@ -124,7 +126,7 @@ class Run:
 
     def test_checks(self):
         with self.cond:
-            if self.status not in ("confirm", "staff", "done") or not self.findings or not all(c["ok"] for c in self.checks):
+            if self.status not in ("confirm", "staff", "done") or not self.accepted or not all(c["ok"] for c in self.checks):
                 raise Conflict("There are no accepted findings to test")
             findings, fetched = copy.deepcopy(self.findings), set(self.fetched)
         return {"tests": checks.false_claims(findings, self.records, fetched)}
@@ -142,7 +144,7 @@ class Run:
                 "route": self._route_body(), "compensation": self._compensation(),
                 "reports": dict(self.reports), "approvals": copy.deepcopy(self.approvals),
                 "tracker": self._tracker(), "usage": dict(self.usage), "error": self.error,
-                "category_plain": rules.category_plain(self.findings["category"]) if self.findings else None,
+                "category_plain": rules.category_plain(self.findings["category"] if self.accepted else "unclear"),
             }
         body["case_hash"] = _case_hash(body)
         return body
