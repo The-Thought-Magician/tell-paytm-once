@@ -24,13 +24,13 @@ export function About({ date, mode }: AboutProps) {
         <button
           type="button"
           aria-label="About this demo"
-          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg border-2 border-navy text-navy hover:bg-navy/10 desk:hidden"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg border border-navy/50 text-navy hover:bg-navy/10 desk:hidden"
         >
           <Info aria-hidden className="size-5" />
         </button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle className="pr-12 text-lg font-extrabold">About this demo</DialogTitle>
+        <DialogTitle className="pr-12 text-lg font-semibold">About this demo</DialogTitle>
         <DialogDescription className="sr-only">What is real and what is made up in this prototype.</DialogDescription>
         <AboutFacts date={date} mode={mode} />
       </DialogContent>

@@ -11,29 +11,20 @@ interface RecordsProps {
 export function Records({ slips, looking }: RecordsProps) {
   return (
     <section aria-labelledby="records-h" className="max-wide:order-2">
-      <h2 id="records-h" className="mb-2 text-xl font-extrabold">
+      <h2 id="records-h" className="mb-3 text-xl font-semibold">
         Records the AI opened
       </h2>
-      <ol className="grid grid-cols-1 gap-2 min-[560px]:grid-cols-2 wide:grid-cols-1">
+      <ol className="grid grid-cols-1 gap-x-8 gap-y-5 min-[560px]:grid-cols-2 wide:grid-cols-1">
         {slips.map((s, i) => (
           <li key={`${s.key}-${i}`}>
-            <motion.div
-              initial={{ opacity: 0, y: -16, rotate: -2 }}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="rounded-lg border-t-4 border-navy bg-tint px-3 pb-2 pt-1.5"
-            >
-              <p className="text-sm font-bold">{s.title}</p>
-              <p className="my-0.5 text-lg font-extrabold leading-tight">{s.fact}</p>
-              {s.more ? <p className="text-sm leading-snug text-navy/80">{s.more}</p> : null}
+            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+              <p className="text-sm text-navy/70">{s.title}</p>
+              <p className="text-lg font-medium leading-snug">{s.fact}</p>
+              {s.more ? <p className="text-base leading-snug text-navy/70">{s.more}</p> : null}
             </motion.div>
           </li>
         ))}
-        {slips.length === 0 || looking ? (
-          <li className="grid min-h-[64px] place-items-center rounded-lg border-2 border-dashed border-navy/25 text-sm text-navy/70">
-            {slips.length === 0 ? "Nothing opened yet" : "Opening the next record"}
-          </li>
-        ) : null}
+        {slips.length === 0 || looking ? <li className="text-base text-navy/60">{slips.length === 0 ? "Nothing opened yet" : "Opening the next record"}</li> : null}
       </ol>
     </section>
   );

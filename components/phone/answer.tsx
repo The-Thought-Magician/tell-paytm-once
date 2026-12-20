@@ -1,4 +1,4 @@
-import { Bi } from "@/components/bi";
+import { Bi, Dual } from "@/components/bi";
 import { Button } from "@/components/ui/button";
 import type { Findings } from "@/lib/engine/types";
 import { inr } from "@/lib/format";
@@ -6,12 +6,10 @@ import { inr } from "@/lib/format";
 export function Understood({ f }: { f: Findings | null }) {
   return (
     <>
-      <p lang="hi-Latn" className="text-base font-semibold leading-[1.7]">
-        Maine yeh samjha:
-      </p>
-      {f && typeof f.amount_inr === "number" ? <p className="fig my-1 text-5xl">{inr(f.amount_inr)}</p> : null}
-      {f ? <Bi hi={f.summary_hi} en={f.summary_en} hiClass="font-medium" /> : null}
-      <Bi className="mt-3 border-t-2 border-navy/15 pt-2" hi="Kya yeh sahi hai?" en="Is this right?" hiClass="font-bold" />
+      <Bi hi="Maine yeh samjha:" en="This is what I understood:" hiClass="text-navy/70" />
+      {f && typeof f.amount_inr === "number" ? <p className="fig my-2 text-5xl leading-none">{inr(f.amount_inr)}</p> : null}
+      {f ? <Bi hi={f.summary_hi} en={f.summary_en} hiClass="leading-[1.7]" enClass="leading-relaxed" /> : null}
+      <Bi className="mt-3" hi="Kya yeh sahi hai?" en="Is this right?" hiClass="font-medium" />
     </>
   );
 }
@@ -25,12 +23,10 @@ export function Choices({ busy, onAnswer }: ChoicesProps) {
   return (
     <div className="flex flex-col gap-2 self-stretch">
       <Button size="lg" disabled={busy} className="h-auto flex-col gap-0 py-2" onClick={() => onAnswer(true)}>
-        <span lang="hi-Latn" className="text-lg leading-[1.6]">Haan, yahi hua</span>
-        <span lang="en" className="text-sm font-medium leading-snug">Yes, this is right</span>
+        <Dual hi="Haan, yahi hua" en="Yes, this is right" />
       </Button>
       <Button variant="outline" size="lg" disabled={busy} className="h-auto flex-col gap-0 bg-white py-2" onClick={() => onAnswer(false)}>
-        <span lang="hi-Latn" className="text-lg leading-[1.6]">Kuch galat hai</span>
-        <span lang="en" className="text-sm font-medium leading-snug">Something is wrong</span>
+        <Dual hi="Kuch galat hai" en="Something is wrong" />
       </Button>
     </div>
   );

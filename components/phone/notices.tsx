@@ -32,8 +32,8 @@ export function Trouble({ problem, onRetry, onRecorded }: TroubleProps) {
   const noLive = problem.code === "live_limit" || problem.code === "live_off";
   return (
     <div role="alert" className="space-y-2">
-      <Bi hi="Kuch gadbad ho gayi." en="Something went wrong." hiClass="font-bold" />
-      <p className="text-base font-bold leading-snug">{problem.message}</p>
+      <Bi hi="Kuch gadbad ho gayi." en="Something went wrong." hiClass="font-medium" />
+      <p className="text-base font-semibold leading-snug">{problem.message}</p>
       <div className="flex flex-col gap-1.5">
         {noLive ? (
           <Button onClick={onRecorded} className="w-full">

@@ -1,4 +1,4 @@
-import { Bi } from "@/components/bi";
+import { Bi, EnglishLine } from "@/components/bi";
 import type { Run, TrackerRow } from "@/lib/engine/types";
 import { dayEn, dayHi, has } from "@/lib/format";
 
@@ -15,16 +15,16 @@ function Row({ t }: { t: TrackerRow }) {
   return (
     <li>
       {hi ? (
-        <p className="flex flex-wrap justify-between gap-x-3 text-base font-bold leading-[1.7]" lang="hi-Latn">
+        <p className="flex flex-wrap justify-between gap-x-3 text-base leading-relaxed" lang="hi-Latn">
           <span>{hi}</span>
           {has(t.due) ? <span className="text-right">{dayHi(t.due)} tak</span> : null}
         </p>
       ) : null}
-      <p className="text-sm leading-snug opacity-85">
+      {has(t.ref) ? <p className="text-sm leading-snug opacity-70">{t.ref}</p> : null}
+      <EnglishLine>
         {t.label}
-        {has(t.ref) ? `, ${t.ref}` : ""}
         {has(t.due) ? `, due ${dayEn(t.due)}` : ""}
-      </p>
+      </EnglishLine>
     </li>
   );
 }
@@ -41,7 +41,7 @@ export function FinalMessage({ run }: { run: Run }) {
     <>
       <Bi hi={`${w.hi} Yeh simulation hai, kuch bheja nahi gaya.`} en={`${w.en} Simulated, nothing was sent.`} />
       {run.tracker.length > 0 ? (
-        <ul className="mt-3 space-y-3 border-t-2 border-navy/15 pt-3">
+        <ul className="mt-3 space-y-3">
           {run.tracker.map((t) => (
             <Row key={t.label} t={t} />
           ))}

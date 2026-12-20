@@ -23,7 +23,7 @@ export function ViewSwitch({ view, dot, onPick }: ViewSwitchProps) {
           aria-pressed={view === side}
           onClick={() => onPick(side)}
           className={cn(
-            "relative min-h-12 cursor-pointer rounded-lg text-base font-bold",
+            "relative min-h-12 cursor-pointer rounded-lg text-base font-medium",
             view === side ? "bg-sky text-navy" : "text-white",
           )}
         >

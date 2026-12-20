@@ -54,8 +54,8 @@ export function Desk({ s, act, visible }: DeskProps) {
   return (
     <div className="flex h-full flex-col">
       <CaseHeading run={s.settled ? run : null} cleared={ok} started={s.started} />
-      <div ref={scroller} className="smooth min-h-0 flex-1 overflow-y-auto px-4 pb-3 desk:px-8">
-        <div className="mx-auto flex max-w-[1000px] flex-col gap-4 pt-3">
+      <div ref={scroller} className="smooth min-h-0 flex-1 overflow-y-auto px-4 pb-6 desk:px-10">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-8 pt-5">
           {fooling ? (
             <>
               {checks}
@@ -63,7 +63,7 @@ export function Desk({ s, act, visible }: DeskProps) {
               {records}
             </>
           ) : (
-            <div className="grid gap-4 wide:grid-cols-[250px_minmax(0,1fr)] wide:items-start wide:gap-8">
+            <div className="grid gap-8 wide:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] wide:items-start wide:gap-16">
               {records}
               {checks}
             </div>

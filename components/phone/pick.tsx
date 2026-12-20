@@ -21,11 +21,11 @@ function Option({ on, hi, en, onPick }: { on: boolean; hi: string; en: string; o
       aria-checked={on}
       onClick={onPick}
       className={cn(
-        "flex min-h-14 w-full cursor-pointer flex-col justify-center rounded-lg border-2 border-navy px-3 py-1 text-left",
-        on ? "bg-navy text-white" : "bg-white text-navy hover:bg-tint",
+        "flex min-h-14 w-full cursor-pointer flex-col justify-center rounded-lg border border-navy/40 px-3 py-1 text-left",
+        on ? "border-navy bg-navy text-white" : "bg-white text-navy hover:bg-tint",
       )}
     >
-      <span lang="hi-Latn" className="text-base font-bold leading-[1.6]">{hi}</span>
+      <span lang="hi-Latn" className="text-base font-medium leading-[1.6]">{hi}</span>
       <span lang="en" className="text-sm leading-snug opacity-90">{en}</span>
     </button>
   );
@@ -42,10 +42,10 @@ export function Pick({ config, choice, mode, onChoose, onMode, onRecorded }: Pic
   const live = choice === "own" || mode === "live";
   const note = liveNote(config);
   const seg = (on: boolean): string =>
-    cn("min-h-11 flex-1 cursor-pointer rounded-md px-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50", on ? "bg-navy text-white" : "text-navy hover:bg-tint");
+    cn("min-h-11 flex-1 cursor-pointer rounded-md px-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50", on ? "bg-navy text-white" : "text-navy hover:bg-tint");
   return (
     <div className="space-y-3">
-      <Bi hi="Kaun sa case bhejna hai?" en="Which case should Meena send?" hiClass="font-bold" />
+      <Bi always hi="Kaun sa case bhejna hai?" en="Which case should Meena send?" hiClass="font-medium" />
       <div role="radiogroup" aria-label="Which case should Meena send?" className="space-y-1.5">
         {ORDER.map((id) => {
           const label = SAMPLES[id];
@@ -55,7 +55,7 @@ export function Pick({ config, choice, mode, onChoose, onMode, onRecorded }: Pic
         <Option on={choice === "own"} hi={`${OWN.hi}`} en={OWN.en} onPick={() => onChoose("own")} />
       </div>
 
-      <div role="radiogroup" aria-label="How to run" className="flex gap-1 rounded-lg border-2 border-navy p-0.5">
+      <div role="radiogroup" aria-label="How to run" className="flex gap-1 rounded-lg border border-navy/40 p-0.5">
         <button type="button" role="radio" aria-checked={!live} disabled={choice === "own"} onClick={() => onMode("replay")} className={seg(!live)}>
           Recorded run
         </button>
@@ -66,7 +66,7 @@ export function Pick({ config, choice, mode, onChoose, onMode, onRecorded }: Pic
       {choice === "own" ? <p className="text-sm leading-snug">Your own voice always uses Live Gemini.</p> : null}
       {note && live ? (
         <div role="status" className="space-y-1.5 rounded-lg bg-tint p-2.5 text-sm leading-snug">
-          <p className="font-bold">{note} A recorded run works without it.</p>
+          <p className="font-semibold">{note} A recorded run works without it.</p>
           <Button variant="outline" onClick={onRecorded} className="w-full">Use a recorded sample instead</Button>
         </div>
       ) : null}

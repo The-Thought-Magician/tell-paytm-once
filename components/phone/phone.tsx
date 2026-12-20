@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bi } from "@/components/bi";
+import { Bi, Dual, EnglishContext } from "@/components/bi";
 import { Button } from "@/components/ui/button";
 import { Choices, Understood } from "@/components/phone/answer";
 import { Bubble } from "@/components/phone/bubble";
@@ -28,6 +28,8 @@ function sources(s: Session): { voice: string; shot: string } | null {
 export function Phone({ s, act, visible }: PhoneProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const [wrong, setWrong] = useState(false);
+  const [english, setEnglish] = useState(false);
+  const anchor = useRef<HTMLDivElement>(null);
   const phase = phaseOf(s);
   const media = sources(s);
   const run = s.run;
@@ -39,29 +41,48 @@ export function Phone({ s, act, visible }: PhoneProps) {
   const spoke = s.replies.length;
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: phase === "pick" ? 0 : scroller.current.scrollHeight });
-  }, [phase, s.shown.length, s.wait, s.problem, wrong, spoke, wrongNote, visible]);
+    const box = scroller.current;
+    if (!box) return;
+    let top = phase === "pick" ? 0 : box.scrollHeight;
+    if (phase === "confirm" && !wrong && anchor.current) {
+      const start = anchor.current.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
+      top = Math.min(top, Math.max(0, start));
+    }
+    box.scrollTo({ top });
+  }, [phase, s.shown.length, s.wait, s.problem, wrong, spoke, wrongNote, visible, english]);
 
   useEffect(() => {
     if (phase !== "confirm") setWrong(false);
   }, [phase]);
 
   return (
-    <div className="flex h-full items-center justify-center bg-tint desk:bg-sky desk:p-3">
-      <div className="flex h-full w-full flex-col overflow-hidden bg-tint desk:bg-navy desk:h-[min(640px,100%)] desk:w-auto desk:aspect-[31/64] desk:rounded-[44px] desk:border-[9px] desk:border-navy">
-        <div className="hidden items-baseline gap-2 bg-navy px-4 py-2 text-white desk:flex">
-          <p lang="hi-Latn" className="text-lg font-bold leading-[1.6]">Payment madad</p>
-          <p lang="en" className="text-sm">Payment help</p>
+    <EnglishContext.Provider value={english}>
+    <div className="flex h-full items-center justify-center bg-tint desk:bg-sky desk:p-6">
+      <div className="flex h-full w-full flex-col overflow-hidden bg-tint desk:h-[min(820px,100%)] desk:w-auto desk:aspect-[31/64] desk:rounded-[40px] desk:border-8 desk:border-navy desk:bg-navy">
+        <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 bg-navy px-4 text-white">
+          <p lang="hi-Latn" className="text-lg font-semibold">Payment madad</p>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={english}
+            onClick={() => setEnglish((e) => !e)}
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"
+          >
+            Show English
+            <span aria-hidden className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${english ? "bg-sky" : "bg-white/30"}`}>
+              <span className={`size-4 rounded-full bg-white transition-transform motion-reduce:transition-none ${english ? "translate-x-4" : ""}`} />
+            </span>
+          </button>
         </div>
 
-        <div ref={scroller} className="smooth flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-tint p-3">
+        <div ref={scroller} className="smooth flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto bg-tint p-3">
           <Bubble from="bot">
             <Bi hi="Namaste Meena ji. Awaaz mein bataiye kya hua, aur screenshot bhejiye." en="Hello Meena. Tell us what happened by voice and send a screenshot." />
           </Bubble>
 
           {s.config === null ? (
             <Bubble from="bot">
-              <p role={s.configError ? "alert" : "status"} className="text-sm font-bold">
+              <p role={s.configError ? "alert" : "status"} className="text-base">
                 {s.configError || "Loading the demo."}
               </p>
               {s.configError ? (
@@ -86,9 +107,7 @@ export function Phone({ s, act, visible }: PhoneProps) {
             ) : media ? (
               <>
                 <Bubble from="meena" className="w-[92%]">
-                  <p className="mb-1 text-sm font-semibold text-sky">
-                    <span lang="hi-Latn">Bhejne ke liye ready</span> / <span lang="en">Ready to send</span>
-                  </p>
+                  <Bi hi="Bhejne ke liye ready" en="Ready to send" className="mb-1" hiClass="text-sm text-white/80" />
                   <VoiceNote src={media.voice} />
                 </Bubble>
                 <Bubble from="meena">
@@ -110,7 +129,7 @@ export function Phone({ s, act, visible }: PhoneProps) {
           ) : null}
 
           {s.replies.map((r, i) => (
-            <div key={`${r.text}-${i}`} className="flex flex-col gap-3">
+            <div key={`${r.text}-${i}`} className="flex flex-col gap-2">
               {r.question ? (
                 <Bubble from="bot">
                   <Bi hi={r.question.question_hi} en={r.question.question_en} />
@@ -149,16 +168,18 @@ export function Phone({ s, act, visible }: PhoneProps) {
           {phase === "ask" && run?.question ? (
             <Bubble from="bot" className="w-[96%]">
               <Bi hi={run.question.question_hi} en={run.question.question_en} />
-              <div className="mt-2 border-t-2 border-navy/15 pt-2">
+              <div className="mt-3">
                 <AskForm key={`${run.id}-${spoke}`} suggested={run.mode === "replay" ? (run.question.suggested_answer ?? "") : ""} busy={s.busy} onSend={act.answer} />
               </div>
             </Bubble>
           ) : null}
 
           {phase === "confirm" || phase === "staff" || phase === "done" ? (
-            <Bubble from="bot">
-              <Understood f={run?.findings ?? null} />
-            </Bubble>
+            <div ref={anchor} className="flex flex-col">
+              <Bubble from="bot">
+                <Understood f={run?.findings ?? null} />
+              </Bubble>
+            </div>
           ) : null}
           {phase === "confirm" && !wrong ? <Choices busy={s.busy} onAnswer={(right) => (right ? act.confirm(true) : setWrong(true))} /> : null}
           {phase === "confirm" && wrong ? (
@@ -215,14 +236,14 @@ export function Phone({ s, act, visible }: PhoneProps) {
         </div>
 
         {phase === "pick" ? (
-          <div className="border-t-2 border-navy/10 bg-white p-3">
+          <div className="bg-white p-3">
             <Button size="lg" disabled={!canSend} className="h-auto w-full flex-col gap-0 py-2" onClick={act.start}>
-              <span lang="hi-Latn" className="text-lg leading-[1.6]">Report bhejein</span>
-              <span lang="en" className="text-sm font-medium leading-snug">Send report</span>
+              <Dual hi="Report bhejein" en="Send report" />
             </Button>
           </div>
         ) : null}
       </div>
     </div>
+    </EnglishContext.Provider>
   );
 }

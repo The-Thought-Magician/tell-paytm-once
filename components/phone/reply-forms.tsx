@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Bi } from "@/components/bi";
+import { Bi, Pair } from "@/components/bi";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
-const FIELD = "w-full rounded-lg border-2 border-navy bg-white p-2.5 text-base leading-snug text-navy";
+const FIELD = "w-full rounded-lg border border-navy/40 bg-white p-2.5 text-base leading-snug text-navy";
 
 interface AskProps {
   suggested: string;
@@ -23,12 +23,12 @@ export function AskForm({ suggested, busy, onSend }: AskProps) {
         if (text.trim()) onSend(text.trim());
       }}
     >
-      <label htmlFor="reply" className="block text-sm font-bold">
-        <span lang="hi-Latn">Aapka jawab</span> / Your reply
+      <label htmlFor="reply" className="block text-sm">
+        <Pair hi="Aapka jawab" en="Your reply" />
       </label>
       <textarea id="reply" rows={3} value={text} onChange={(e) => setText(e.target.value)} className={FIELD} />
       <Button type="submit" disabled={busy || !text.trim()} className="w-full">
-        <span lang="hi-Latn">Jawab bhejein</span> / Send reply
+        <Pair hi="Jawab bhejein" en="Send reply" />
       </Button>
     </form>
   );
@@ -67,14 +67,14 @@ export function WrongForm({ busy, onSend, onBack }: WrongProps) {
             type="button"
             aria-pressed={picked.includes(c.en)}
             onClick={() => toggle(c.en)}
-            className={cn("min-h-11 cursor-pointer rounded-lg border-2 border-navy px-2.5 text-left text-sm font-bold leading-tight", picked.includes(c.en) ? "bg-navy text-white" : "bg-white text-navy")}
+            className={cn("min-h-11 cursor-pointer rounded-lg border border-navy/40 px-3 text-left text-sm font-medium leading-tight", picked.includes(c.en) ? "border-navy bg-navy text-white" : "bg-white text-navy")}
           >
-            <span lang="hi-Latn">{c.hi}</span> / {c.en}
+            <Pair hi={c.hi} en={c.en} />
           </button>
         ))}
       </div>
-      <label htmlFor="wrong-note" className="block text-sm font-bold">
-        <span lang="hi-Latn">Apne shabdon mein likhiye</span> / Write it in your words
+      <label htmlFor="wrong-note" className="block text-sm">
+        <Pair hi="Apne shabdon mein likhiye" en="Write it in your words" />
       </label>
       <textarea id="wrong-note" rows={3} value={text} onChange={(e) => setText(e.target.value)} className={FIELD} />
       <div className="flex gap-2">
@@ -82,7 +82,7 @@ export function WrongForm({ busy, onSend, onBack }: WrongProps) {
           Back
         </Button>
         <Button type="submit" disabled={busy || !note} className="flex-1">
-          <span lang="hi-Latn">Bhejein</span> / Send
+          <Pair hi="Bhejein" en="Send" />
         </Button>
       </div>
     </form>

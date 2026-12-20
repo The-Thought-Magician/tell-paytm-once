@@ -62,11 +62,11 @@ export function OwnVoice({ own, onChange }: OwnVoiceProps) {
         <div>
           <p className="fig text-3xl tabular-nums" aria-live="off">
             {mmss(rec.seconds)}
-            <span className="ml-1 text-base font-bold"> of {mmss(MAX_SECONDS)}</span>
+            <span className="ml-1 text-base font-semibold"> of {mmss(MAX_SECONDS)}</span>
           </p>
           <p className="text-sm leading-snug" role="status">
             {rec.state === "recording" ? (
-              <span className="flex items-center gap-1 font-bold text-alarm">
+              <span className="flex items-center gap-1 font-semibold text-alarm">
                 <Circle aria-hidden className="size-3" fill="currentColor" /> Recording. Press stop when done.
               </span>
             ) : rec.state === "converting" ? (
@@ -79,7 +79,7 @@ export function OwnVoice({ own, onChange }: OwnVoiceProps) {
           </p>
         </div>
       </div>
-      {rec.error ? <p role="alert" className="rounded-lg bg-alarm p-2.5 text-sm font-bold leading-snug text-white">{rec.error}</p> : null}
+      {rec.error ? <p role="alert" className="rounded-lg bg-alarm p-2.5 text-sm font-semibold leading-snug text-white">{rec.error}</p> : null}
 
       <input ref={audioFile} type="file" accept="audio/*" hidden aria-label="Choose an audio file" onChange={(e) => void pickAudio(e.target.files?.[0])} />
       <Button variant="outline" disabled={busy} onClick={() => audioFile.current?.click()} className="w-full bg-white">

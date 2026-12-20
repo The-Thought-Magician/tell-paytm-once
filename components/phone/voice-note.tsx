@@ -62,8 +62,8 @@ export function VoiceNote({ src, transcript }: VoiceNoteProps) {
             {open || words.length <= 11 ? transcript : `${words.slice(0, 11).join(" ")}…`}
           </p>
           {words.length > 11 ? (
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-11 cursor-pointer text-sm font-bold text-sky underline underline-offset-4">
-              {open ? "Kam dikhayein / Show less" : "Poora padhein / Read all"}
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-11 cursor-pointer text-sm text-sky underline underline-offset-4">
+              {open ? "Kam dikhayein" : "Poora padhein"}
             </button>
           ) : null}
         </>

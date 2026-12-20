@@ -30,15 +30,15 @@ export default function LoginPage() {
   return (
     <main className="flex h-dvh flex-col overflow-y-auto bg-sky">
       <header className="flex h-12 shrink-0 items-center px-4 desk:h-14 desk:px-5">
-        <p className="whitespace-nowrap text-lg font-extrabold">Tell Paytm once</p>
+        <p className="whitespace-nowrap text-lg font-semibold">Tell Paytm once</p>
       </header>
       <div className="flex flex-1 items-start justify-center px-4 pb-6 pt-4 desk:items-center">
         <form onSubmit={submit} className="w-full max-w-[420px] space-y-4 rounded-2xl bg-white p-5 desk:p-7">
-          <h1 className="text-3xl font-extrabold leading-tight">Sign in</h1>
+          <h1 className="text-3xl font-semibold leading-tight">Sign in</h1>
           <p className="text-base leading-snug">One voice note and one screenshot become a report that code checks and a person approves.</p>
 
           <div>
-            <label htmlFor="password" className="mb-1 block text-base font-bold">
+            <label htmlFor="password" className="mb-1 block text-base font-semibold">
               Password
             </label>
             <div className="flex gap-2">
@@ -61,14 +61,14 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p id="login-error" role="alert" className={error ? "rounded-lg bg-alarm px-3 py-2 text-base font-bold leading-snug text-white" : "sr-only"}>
+          <p id="login-error" role="alert" className={error ? "rounded-lg bg-alarm px-3 py-2 text-base font-semibold leading-snug text-white" : "sr-only"}>
             {error}
           </p>
 
           <Button type="submit" size="lg" disabled={busy || password === ""} className="w-full">
             {busy ? "Signing in" : "Sign in"}
           </Button>
-          <p className="border-t-2 border-navy/15 pt-3 text-sm font-bold leading-snug">Hackathon prototype, not a Paytm product.</p>
+          <p className="border-t-2 border-navy/15 pt-3 text-sm font-semibold leading-snug">Hackathon prototype, not a Paytm product.</p>
         </form>
       </div>
     </main>

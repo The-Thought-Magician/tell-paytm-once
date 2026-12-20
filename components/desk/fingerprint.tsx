@@ -13,10 +13,10 @@ export function Fingerprint({ hash }: { hash: string }) {
     });
   };
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t-2 border-navy/15 pt-2 text-sm">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-navy/70">
       <p className="min-w-0 flex-1 basis-60 leading-snug">
-        <span className="font-bold">Case fingerprint:</span> changes if anything is edited.
-        <code className="mt-0.5 block break-all font-mono text-xs text-navy/80">{hash}</code>
+        <span className="font-medium text-navy">Case fingerprint:</span> changes if anything is edited.
+        <code className="mt-0.5 block break-all font-mono text-sm text-navy/70">{hash}</code>
       </p>
       <Button variant="outline" onClick={copy} aria-label="Copy the case fingerprint" className="px-3 text-sm">
         {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}

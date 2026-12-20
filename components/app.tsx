@@ -70,7 +70,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="shell">
         <header className="area-brand flex h-12 items-center justify-between gap-2 bg-sky px-4 desk:h-14 desk:px-5">
-          <p className="whitespace-nowrap text-lg font-extrabold">Tell Paytm once</p>
+          <p className="whitespace-nowrap text-lg font-semibold">Tell Paytm once</p>
           <div className="flex gap-1.5">
             <About date={date} mode={modeText} />
             <Button variant="outline" onClick={act.restart} disabled={phase === "pick"} aria-label="Restart" className={small}>
@@ -84,8 +84,8 @@ export function App() {
           </div>
         </header>
 
-        <div className="area-notice flex flex-col justify-center bg-tint px-4 py-1.5 text-[13px] leading-snug desk:min-h-14 desk:px-8 desk:py-1.5 desk:text-sm">
-          <p className="whitespace-nowrap font-bold">
+        <div className="area-notice flex flex-col justify-center bg-tint px-4 py-1.5 text-sm leading-snug desk:min-h-14 desk:px-8">
+          <p className="whitespace-nowrap font-medium">
             Hackathon prototype, not a Paytm product<span className="max-desk:hidden">. Made-up data, nothing is sent.</span>
           </p>
           <p className="flex flex-wrap gap-x-6 text-navy/80 max-desk:hidden">

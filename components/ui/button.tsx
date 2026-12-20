@@ -2,12 +2,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 const button = cva(
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
   {
     variants: {
       variant: {
         solid: "bg-navy text-white hover:bg-navy/90",
-        outline: "border-2 border-navy bg-transparent text-navy hover:bg-navy/10",
+        outline: "border border-navy/50 bg-transparent text-navy hover:bg-navy/10",
         inverse: "bg-white text-navy hover:bg-tint",
         ghost: "text-navy hover:bg-navy/10",
       },
