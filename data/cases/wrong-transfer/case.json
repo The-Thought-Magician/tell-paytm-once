@@ -42,11 +42,11 @@
     }
   ],
   "customer_answers": {
-    "amount|रकम|कितने|कितना|how much": "सही रकम याद नहीं है, करीब दस हज़ार रुपये थी।",
-    "when|कब|date|तारीख|समय": "चार तारीख की शाम को।",
-    "who|कौन|name|नाम|किसे|किसको": "उसने अपना नाम अनिल बताया।",
-    "आया|मिले|received|credit|खाते": "नहीं, मेरे खाते में कोई पैसा नहीं आया।",
-    "डर|धमकी|मर्ज|force|pressure|threat|freely|willing": "कोई धमकी नहीं थी। उसने बस फ़ोन पर कहा और मैंने अपनी मर्ज़ी से लौटा दिए।"
+    "amount|रकम|कितने|कितना|rakam|kitne|kitna|how much": "Sahi rakam yaad nahi hai, kareeb das hazaar rupaye thi.",
+    "when|कब|kab|date|तारीख|tareekh|tarikh|समय|samay": "Chaar tareekh ki shaam ko.",
+    "who|कौन|kaun|name|नाम|naam|किसे|किसको|kise|kisko": "Usne apna naam Anil bataya.",
+    "आया|aaya|मिले|mile|received|credit|खाते|khate|khaate": "Nahi, mere khaate mein koi paisa nahi aaya.",
+    "डर|धमकी|मर्ज|darr|dhamki|marzi|force|pressure|threat|freely|willing": "Koi dhamki nahi thi. Usne bas phone par kaha aur maine apni marzi se lauta diye."
   },
   "expected": {
     "category": "deception",

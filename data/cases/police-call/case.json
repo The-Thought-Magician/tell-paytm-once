@@ -42,11 +42,11 @@
     }
   ],
   "customer_answers": {
-    "call|कॉल|video|वीडियो": "वीडियो कॉल पर वर्दी में एक आदमी था। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया।",
-    "डर|धमकी|मर्ज|मर्जी|freely|willing|force|pressure|threat|voluntar": "मैंने डर के मारे पैसे भेजे, अपनी मर्ज़ी से नहीं। उसने गिरफ़्तारी की धमकी दी थी।",
-    "amount|रकम|कितने|कितना": "अठारह हज़ार रुपये।",
-    "when|कब|तारीख|समय|date": "कल शाम, पाँच तारीख को।",
-    "who|किसे|किसको|कौन|payee|नाम": "आर के सर्विसेज़ को।"
+    "call|कॉल|video|वीडियो": "Video call par vardi mein ek aadmi tha. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya.",
+    "डर|धमकी|मर्ज|मर्जी|darr|dar |dhamki|marzi|marji|freely|willing|force|pressure|threat|voluntar": "Maine darr ke maare paise bheje, apni marzi se nahi. Usne arrest ki dhamki di thi.",
+    "amount|रकम|कितने|कितना|rakam|kitne|kitna": "Atharah hazaar rupaye.",
+    "when|कब|तारीख|समय|kab|tareekh|tarikh|samay|date": "Kal shaam, paanch tareekh ko.",
+    "who|किसे|किसको|कौन|kise|kisko|kaun|payee|नाम|naam": "R K Services ko."
   },
   "expected": {
     "category": "coercion",

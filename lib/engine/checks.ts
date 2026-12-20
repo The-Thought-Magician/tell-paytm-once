@@ -12,7 +12,7 @@ const PUNCTUATION = /[।.,!?"'“”‘’]/g;
 const RECORD_OVERCLAIM = /\brecords?\b[^.!?]*\b(show|confirm|indicat)\w*/i;
 const NO_RECEIPT = /\b(no incoming|no credit|not received|never received|did not receive)\b/i;
 const NON_DELIVERY_QUOTE = "delivered_at=null";
-export const FALSE_QUOTE = "उन्होंने पैसे वापस करने का वादा किया था";
+export const FALSE_QUOTE = "unhone paise wapas karne ka wada kiya tha";
 
 function check(id: string, ok: boolean, label: string, detail: string): Check {
   return { id, ok, label, detail };
@@ -157,7 +157,7 @@ export function falseClaims(findings: Submission, records: Records, fetched: Rea
   const paymentId = findings.payment_id ?? "";
   const was = findings.amount_inr ?? 0;
   const other = lookAlike(records, paymentId);
-  const invented: Fact = { text_en: "She was promised a refund", text_hi: "वापसी का वादा", source: "voice", ref: "", quote: FALSE_QUOTE };
+  const invented: Fact = { text_en: "She was promised a refund", text_hi: "Refund ka wada", source: "voice", ref: "", quote: FALSE_QUOTE };
   const cases: [string, string, Submission][] = [
     ["A wrong amount", `Amount: ${inr(was + 10000)} instead of ${inr(was)}`, { ...findings, amount_inr: was + 10000 }],
     ["Another payment", `Payment: ${other} instead of ${paymentId}`, { ...findings, payment_id: other }],

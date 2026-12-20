@@ -25,11 +25,11 @@ const WORDINGS = new Map<string, string>([
 ]);
 export const CATEGORIES: readonly Category[] = ["coercion", "stolen_credentials", "deception", "merchant_dispute", "unclear"];
 const CATEGORY_PLAIN = new Map<string, { en: string; hi: string }>([
-  ["coercion", { en: "You approved this payment because someone threatened or pressured you.", hi: "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।" }],
-  ["stolen_credentials", { en: "Someone else made this payment using your details.", hi: "किसी और ने आपकी जानकारी से यह भुगतान किया।" }],
-  ["deception", { en: "You approved this payment yourself because you were told something false.", hi: "आपको झूठी बात बताई गई, इसलिए आपने खुद यह भुगतान किया।" }],
-  ["merchant_dispute", { en: "You paid for something that did not arrive.", hi: "आपने जिस चीज़ के पैसे दिए, वह नहीं मिली।" }],
-  ["unclear", { en: "We could not tell what kind of problem this is.", hi: "हम नहीं बता सकते कि यह किस तरह की समस्या है।" }],
+  ["coercion", { en: "You approved this payment because someone threatened or pressured you.", hi: "Kisi ne dhamkaya ya dabav dala, isliye aapne yeh payment kiya." }],
+  ["stolen_credentials", { en: "Someone else made this payment using your details.", hi: "Kisi aur ne aapki details se yeh payment kiya." }],
+  ["deception", { en: "You approved this payment yourself because you were told something false.", hi: "Aapko jhoothi baat batayi gayi, isliye aapne khud yeh payment kiya." }],
+  ["merchant_dispute", { en: "You paid for something that did not arrive.", hi: "Aapne jis cheez ke paise diye, woh nahi mili." }],
+  ["unclear", { en: "We could not tell what kind of problem this is.", hi: "Hum nahi bata sakte ki yeh kis tarah ki problem hai." }],
 ]);
 export const ROUTE_LABELS: Record<RouteName, string> = {
   fraud_report: "Fraud report to the bank and 1930",

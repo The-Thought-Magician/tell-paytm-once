@@ -37,11 +37,11 @@
     }
   ],
   "customer_answers": {
-    "order|ऑर्डर|सामान|deliver|मिला|received|आया": "नहीं, सामान अभी तक नहीं मिला।",
-    "shop|दुकान|contact|संपर्क|जवाब|reply|बात": "दुकान फ़ोन नहीं उठाती और मैसेज का जवाब नहीं देती।",
-    "when|कब|date|तारीख": "तीन तारीख को पैसे दिए थे, पाँच तारीख तक डिलीवरी का वादा था।",
-    "amount|कितने|रकम|कितना": "अठारह हज़ार रुपये।",
-    "डर|धमकी|force|pressure|threat|मर्ज": "नहीं, किसी ने धमकी नहीं दी। मैंने खुद ऑर्डर किया था।"
+    "order|ऑर्डर|सामान|saman|samaan|deliver|मिला|mila|received|आया|aaya": "Nahi, saamaan abhi tak nahi mila.",
+    "shop|दुकान|dukan|dukaan|contact|संपर्क|sampark|जवाब|jawab|reply|बात|baat": "Dukaan phone nahi uthati aur message ka jawab nahi deti.",
+    "when|कब|kab|date|तारीख|tareekh|tarikh": "Teen tareekh ko paise diye the, paanch tareekh tak delivery ka wada tha.",
+    "amount|कितने|रकम|कितना|kitne|rakam|kitna": "Atharah hazaar rupaye.",
+    "डर|धमकी|darr|dhamki|force|pressure|threat|मर्ज|marzi": "Nahi, kisi ne dhamki nahi di. Maine khud order kiya tha."
   },
   "expected": {
     "category": "merchant_dispute",

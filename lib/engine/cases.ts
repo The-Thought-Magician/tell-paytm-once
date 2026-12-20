@@ -77,7 +77,7 @@ function fold(text: string): string {
   return text.normalize("NFD").toLowerCase();
 }
 
-export const DEFAULT_ANSWER = "मुझे इतना ही याद है";
+export const DEFAULT_ANSWER = "Mujhe itna hi yaad hai.";
 
 export function pickAnswer(answers: Record<string, string>, questionHi: string, questionEn: string): string {
   const question = fold(`${questionHi} ${questionEn}`);

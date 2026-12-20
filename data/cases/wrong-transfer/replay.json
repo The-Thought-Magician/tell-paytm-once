@@ -5,8 +5,8 @@
   {
    "parts": [
     {
-     "text": "TRANSCRIPT: नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?\n\nSCREENSHOT: A chat screenshot shows messages about Rs.9,500 credited by UPI from ANIL VERMA, followed by a request to return it, and confirmation that it was sent back.",
-     "thoughtSignature": "EqMBCqABAVjVB3sp/louVeqLhdnRNhTP90j/o9W1MAR9m9IRZQ6MLm/9WexiOr6HVJFuV0aGgxhRuT3fYCCh8xgvpkEEuEi1mk/kugN1P7Yl9Zp6cXhiyA7UOqS6Ku3k6XEla2FvDKqquII8LrJV8vkRjbSdPp3iXKV2SRHTT+6Yxo1w7hEvYCfy9Hjo8wGAY8HpPQfu6sXWRBM+myNjPkzDCagz9A=="
+     "text": "TRANSCRIPT: Namaste, main Meena bol rahi hoon. Char tarikh ke shaam ko ek aadmi ka phone aaya, usne kaha ki usne galti se mere khaate mein paise bhej diye aur mujhse wapas lautane ko kaha. Maine usse kareeb das hazar rupaye bhej diye. Baad mein maine dekha toh mere khaate mein uska koi paisa aaya hi nahi tha. Ab mujhe kya karna chahiye?\nSCREENSHOT: A chat showing a stranger named ANIL VERMA asking to return Rs. 9,500 sent by mistake, and the customer replying that she sent it back.",
+     "thoughtSignature": "EqQBCqEBAVjVB3v+57eWENedyB19x2g+UUgUeRtj48VlCoMobEjucQ/WaA2jC2fX31DObcmorkJsqaF+EdhsArf1qdrZygkZiKWB15zT12tdj18G9wDiNHPh48+bSE4kj9J05LWNbg5ed7nxgQIWZDG2o7ibnmp3NVfY3ZEpOz3EY5UJcC0WFs1HoxkQqR0BAmMbYZoUAF033Rc2sM0+j+knklt/CKs="
     }
    ],
    "role": "model"
@@ -17,12 +17,12 @@
      "functionCall": {
       "name": "list_payments",
       "args": {
-       "from_date": "2027-01-04",
-       "to_date": "2027-01-04"
+       "to_date": "2027-01-04",
+       "from_date": "2027-01-04"
       },
-      "id": "call_11550478714315819858"
+      "id": "call_18267928417793399138"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3vXBTIth7chjGMFLfL86feX0abS2QcL3ggrTFO/I8+qb/XGAqNEH9V0YdzNCFEynY7C8RLW28iF0waCKGN67zeQsoWJWANBEZ+aOlTDS9/REfGCluIk3SyXEVz1YZMK8oGtlU+U8/j1JsNC4vkhb6sa9/D/faOBwZ2VsKtgTvtGVlbmkvassv7RDnFS8018COKUxxg5VyHujUh4KT4="
+     "thoughtSignature": "EqQBCqEBAVjVB3tBoaicnDIRdtBKCr+RrMMbtlyXPt2D9XEBcHGE8kQ5P9t9hWrmfNKcUQ/IRWCVPTvNJlzEI3wZhB/2+VQp0+xP9ya3iRtCV7mige1xjyESbaGC6YHmNSFp1ASBtQIKh4uuFQ6C5H2vpqR2pWJQvlQjli9ww90MF0J6pu2A1CXAHuXONdC4vigyuBl62Ngje7dJPoxRZn7yuSddv/A="
     }
    ],
    "role": "model"
@@ -35,91 +35,24 @@
       "args": {
        "payment_id": "PAY-7003"
       },
-      "id": "call_14460271402468664286"
+      "id": "call_14541135139273409354"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3t6Oh6TmRnpkvo2y69+UExNXbzPFdlIM5GsavzleVuOnMEjw0IIH5XPqm8IkEDgDae/sY/hHnm+cTmNOV3iUbSXvSrx1kirp4M8u2b7vtGeXoX5L3R+jms7CfuUXqU2d8mqnNtE62Uh93/xVgz36b++I6wI4NDflfB3Jkd+6CJ/jwSDUNxXzCw+TgbKpd86FN6jupNOl9mftPeHZE4="
-    },
+     "thoughtSignature": "EqQBCqEBAVjVB3u20Jn4zWB+a8BeMmN7zFWRlbHSXvitJ91fKqZVFhaIgwx7He3EAUkfRZ1+I8rnKScnCFB9gkvtRMv1Ies82U1JmgjY860YKgI4A+93XKN2bLomHGezWWJywyuELjeCszorGCF+sD8n6upsWQi8ewOs34XCubPkqJiFB8o9SHetKgdGjIHgeZuAPH0E4BwCP3lSNFdrejILGMSLXAQ="
+    }
+   ],
+   "role": "model"
+  },
+  {
+   "parts": [
     {
      "functionCall": {
       "name": "get_payee",
       "args": {
        "payee_id": "PYE-331"
       },
-      "id": "call_14460271402468666771"
-     }
-    },
-    {
-     "functionCall": {
-      "name": "get_app_session",
-      "args": {
-       "payment_id": "PAY-7003"
-      },
-      "id": "call_14460271402468665160"
-     }
-    }
-   ],
-   "role": "model"
-  },
-  {
-   "parts": [
-    {
-     "functionCall": {
-      "name": "submit_findings",
-      "args": {
-       "amount_inr": 9500,
-       "payment_id": "PAY-7003",
-       "category_evidence": {
-        "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
-        "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
-        "quote": "Madam, galti se aapke account me paise chale gaye.",
-        "source": "screenshot"
-       },
-       "occurred_at": "2027-01-04T19:05:00+05:30",
-       "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
-       "category": "deception",
-       "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
-       "facts": [
-        {
-         "source": "voice",
-         "ref": "",
-         "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
-         "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
-         "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account."
-        },
-        {
-         "source": "screenshot",
-         "ref": "",
-         "quote": "Madam, galti se aapke account me paise chale gaye.",
-         "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
-         "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।"
-        },
-        {
-         "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
-         "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।",
-         "ref": "PAY-7003",
-         "quote": "amount_inr=9500",
-         "source": "record"
-        },
-        {
-         "source": "record",
-         "quote": "payee_name=Anil Verma",
-         "ref": "PAY-7003",
-         "text_hi": "भुगतान अनिल वर्मा को गया।",
-         "text_en": "The payment went to Anil Verma."
-        },
-        {
-         "quote": "call_active_during_payment=true",
-         "source": "record",
-         "text_en": "A phone call was active during the payment.",
-         "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
-         "ref": "SES-9003"
-        }
-       ],
-       "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।"
-      },
-      "id": "call_14472944928407545950"
+      "id": "call_10291367309819893130"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3uTfFyCOMImbWrhwV0KeapI8XTGKNIfM7KSx2XJMD5M1gny+wIII2eYAhKO27RnCNbwOdSJ8kImNGDK5/ClKMYiu6ogzAZ9y8DvfPYJkJxR5YQ+43KsVSr2WpLXPqA+bcq2Aab4PrQQ27Y7ORFNwBDXdvq7VkaKRAdj+aMFkgDBPpgC6eOhMVTcCSogk2ssmLxIoDPnqp88QAYWJqo="
+     "thoughtSignature": "EqQBCqEBAVjVB3tcPjbJsItYkEC5dpRWGhAvVkCzGGEwGLFOue9Ppesx1ZB1MTSX0UWdIzXF0O90Wk6APUcxcVPSLMLJKPIUhV/OiBXese2KfVAzH2oAWwHd8UlnJFay4pHQs8YObetF4qq6UKtiuSd1LHvOoZPxNPH3Vf+oRqGqCgdzrhTfVI99+ZlSMRO2yqDV1ie6P6RIeGmPskwBl0FgH2HEvBo="
     }
    ],
    "role": "model"
@@ -130,60 +63,67 @@
      "functionCall": {
       "name": "submit_findings",
       "args": {
-       "summary_en": "You transferred ₹9,500 on 4 January 2027 after being misled by a false claim that money had been credited to your account. Records confirm the payment went to Anil Verma while a phone call was active.",
+       "summary_hi": "Aapne ek anjaan vyakti ko ₹9,500 bhej diye jisne jhootha daava kiya tha ki usne galti se paise bhej diye hain. Baad mein aapko pata chala ki koi paisa nahi aaya tha.",
+       "summary_en": "You transferred ₹9,500 to a stranger who falsely claimed they mistakenly sent money to your account. You realized later that no money had been credited.",
+       "transcript": "Namaste, main Meena bol rahi hoon. Char tarikh ke shaam ko ek aadmi ka phone aaya, usne kaha ki usne galti se mere khaate mein paise bhej diye aur mujhse wapas lautane ko kaha. Maine usse kareeb das hazar rupaye bhej diye. Baad mein maine dekha toh mere khaate mein uska koi paisa aaya hi nahi tha. Ab mujhe kya karna chahiye?",
        "occurred_at": "2027-01-04T19:05:00+05:30",
-       "payment_id": "PAY-7003",
-       "amount_inr": 9500,
-       "transcript": "नमस्ते, मैं मीना बोल रही हूँ। 4 तारीख की शाम को एक आदमी का फोन आया, उसने कहा कि उसने गलती से मेरे खाते में पैसे भेज दिए और मुझसे वापस लौटाने को कहा। मैंने उसे करीब 10,000 रुपये भेज दिए। बाद में मैंने देखा तो मेरे खाते में उसका कोई पैसा आया ही नहीं था, अब मुझे क्या करना चाहिए?",
        "category": "deception",
+       "amount_inr": 9500,
+       "payment_id": "PAY-7003",
        "facts": [
         {
-         "quote": "नमस्ते, मैं मीना बोल रही हूँ।",
          "ref": "",
-         "text_en": "You told us that you received a call on the evening of 4 January from someone claiming he mistakenly sent money to your account.",
-         "text_hi": "आपने हमें बताया कि 4 जनवरी की शाम को आपको एक फोन आया जिसमें एक आदमी ने कहा कि उसने गलती से आपके खाते में पैसे भेज दिए हैं।",
-         "source": "voice"
+         "source": "screenshot",
+         "text_en": "You received a message claiming money was mistakenly credited to your account.",
+         "quote": "Madam, galti se aapke account me paise chale gaye.",
+         "text_hi": "Aapko ek message mila jisme kaha gaya ki galti se aapke account mein paise aa gaye hain."
         },
         {
-         "ref": "",
-         "text_hi": "चैट में एक संदेश दिखाई देता है जिसमें दावा किया गया है कि आपके खाते में पैसे जमा हो गए हैं और उन्हें वापस करने के लिए कहा गया है।",
-         "text_en": "The chat shows a message claiming money was credited to your account and asking you to return it.",
+         "quote": "anil.verma@demobank par ₹9,500 wapas bhej dijiye.",
+         "text_hi": "Aapko ₹9,500 anil.verma@demobank par wapas bhejne ke liye kaha gaya.",
          "source": "screenshot",
-         "quote": "Madam, galti se aapke account me paise chale gaye."
+         "ref": "",
+         "text_en": "You were asked to send ₹9,500 back to anil.verma@demobank."
+        },
+        {
+         "source": "record",
+         "text_en": "You paid ₹9,500 to Anil Verma on 4 January at 7:05 pm.",
+         "quote": "amount_inr=9500",
+         "text_hi": "Aapne 4 January ko shaam 7:05 baje Anil Verma ko ₹9,500 bhej diye.",
+         "ref": "PAY-7003"
         },
         {
          "ref": "PAY-7003",
-         "quote": "amount_inr=9500",
          "source": "record",
-         "text_en": "You paid ₹9,500 on 4 January 2027 at 7:05 pm.",
-         "text_hi": "आपने 4 जनवरी 2027 को शाम 7:05 बजे ₹9,500 का भुगतान किया।"
+         "text_en": "The payment transaction occurred on 4 January 2027 at 7:05 pm.",
+         "quote": "occurred_at=2027-01-04T19:05:00+05:30",
+         "text_hi": "Ye payment 4 January 2027 ko shaam 7:05 baje hua tha."
         },
         {
+         "text_en": "You had never sent any previous payments to Anil Verma.",
+         "text_hi": "Aapne pehle kabhi Anil Verma ko koi payment nahi bheja tha.",
          "ref": "PYE-331",
          "source": "record",
-         "text_hi": "भुगतान अनिल वर्मा को गया।",
-         "text_en": "The payment went to Anil Verma.",
-         "quote": "name=Anil Verma"
+         "quote": "previous_payments_by_customer=0"
         },
         {
-         "ref": "SES-9003",
-         "text_en": "A phone call was active during the payment.",
-         "text_hi": "भुगतान के दौरान फोन कॉल सक्रिय थी।",
-         "quote": "call_active_during_payment=true",
-         "source": "record"
+         "text_en": "You told us that you later checked and found no money had actually arrived in your account.",
+         "text_hi": "Aapne humein bataya ki baad mein check karne par pata chala ki aapke account mein koi paisa nahi aaya tha.",
+         "quote": "Baad mein maine dekha toh mere khaate mein uska koi paisa aaya hi nahi tha.",
+         "source": "voice",
+         "ref": ""
         }
        ],
-       "summary_hi": "आपने 4 जनवरी 2027 को यह विश्वास करके ₹9,500 ट्रांसफर कर दिए कि आपके खाते में गलती से पैसे आ गए हैं। रिकॉर्ड पुष्टि करते हैं कि कॉल चालू रहने के दौरान भुगतान अनिल वर्मा को गया।",
        "category_evidence": {
-        "why_en": "You sent the money after believing a false claim that money had been credited to your account by mistake.",
-        "why_hi": "आपने इस झूठे दावे पर विश्वास करके पैसे भेजे कि गलती से आपके खाते में पैसे जमा हो गए थे।",
-        "source": "screenshot",
-        "quote": "Madam, galti se aapke account me paise chale gaye."
+        "why_hi": "Aapko jhooth bolkar yakeen dilaya gaya ki galti se paise aaye hain, jabki koi paisa nahi aaya tha.",
+        "why_en": "You were deceived into believing someone accidentally sent you money when no such transfer occurred.",
+        "quote": "Madam, galti se aapke account me paise chale gaye. Please return kar dijiye, bahut zaroori hai.",
+        "source": "screenshot"
        }
       },
-      "id": "call_7732568073276584012"
+      "id": "call_4386778019963297747"
      },
-     "thoughtSignature": "EqQBCqEBAVjVB3tBmLjOoZeNvVKhP2MXuhiRr9GzNVcdpgF9EhAD0WgzKNREo5Fnd6bsYs0PhqeicjnxtXrVhG3PlsCPvUJTfZnj8fqpsW6+fNaEer8+XpKZPWyDdQ7pK5vE45/PUibdrB9o8R04tHLZtuGJpnUh9wpPVRH7mg1nRBM4kaUbxHhvCCdsH4ZSyk+VWrPo8V0/6Pzo/Ag8hIyHSVSYc4k="
+     "thoughtSignature": "EqQBCqEBAVjVB3vxYF6SlsWhzTle7iQeW6eyn5c3KAKW7aWoomAxxR7ZDWACy23Lee2VnUIP+OgTw6gyR0qi10xFSdC8I78d1CCf2o0aesZvjVMrkY514MI9GL6PW06PqLuyv3dbdqC75vuJpZf7xQl2lpyrj9tE2vdsA8a3AoGKY71Na+Qwkk0wI9CdIIAVFCnjE8oxGg4XS85lWAkVMmznFG3ZqAo="
     }
    ],
    "role": "model"
