@@ -59,14 +59,14 @@ export function Phone({ s, act, visible }: PhoneProps) {
     <EnglishContext.Provider value={english}>
     <div className="flex h-full items-center justify-center bg-tint desk:bg-sky desk:p-6">
       <div className="flex h-full w-full flex-col overflow-hidden bg-tint desk:h-[min(820px,100%)] desk:w-auto desk:aspect-[31/64] desk:rounded-[40px] desk:border-8 desk:border-navy desk:bg-navy">
-        <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 bg-navy px-4 text-white">
-          <p lang="hi-Latn" className="text-lg font-semibold">Payment madad</p>
+        <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 bg-navy px-3 text-white desk:px-4">
+          <p lang="hi-Latn" className="whitespace-nowrap text-lg font-semibold">Payment madad</p>
           <button
             type="button"
             role="switch"
             aria-checked={english}
             onClick={() => setEnglish((e) => !e)}
-            className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"
+            className="flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap text-sm"
           >
             Show English
             <span aria-hidden className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${english ? "bg-sky" : "bg-white/30"}`}>
