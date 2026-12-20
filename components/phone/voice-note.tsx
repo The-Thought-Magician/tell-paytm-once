@@ -58,7 +58,7 @@ export function VoiceNote({ src, transcript }: VoiceNoteProps) {
       </div>
       {transcript ? (
         <>
-          <p lang="hi" className="mt-2 text-sm leading-[1.7] text-white/90">
+          <p lang="hi-Latn" className="mt-2 text-sm leading-[1.7] text-white/90">
             {open || words.length <= 11 ? transcript : `${words.slice(0, 11).join(" ")}…`}
           </p>
           {words.length > 11 ? (

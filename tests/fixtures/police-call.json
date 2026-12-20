@@ -1,13 +1,14 @@
 {
  "confirm": {
-  "id": "8c531a60d409",
+  "id": "4d6f84967e5f",
   "mode": "replay",
+  "case_id": "police-call",
   "status": "confirm",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "text": "Voice note: Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
     "detail": {
      "lang": "hi"
     }
@@ -15,7 +16,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: The screenshot shows a chat with an unknown number where a caller threatens arrest over a parcel containing drugs and demands 18,000 rupees to close the case, leading the user to approve the payment.",
+    "text": "Screenshot: A chat showing a scammer threatening arrest over drugs in a parcel and demanding ₹18,000, which the customer paid via UPI.",
     "detail": null
    },
    {
@@ -68,12 +69,18 @@
    },
    {
     "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 8,
+    "n": 9,
     "kind": "reject",
     "text": "1 of 7 checks failed",
     "detail": {
@@ -82,19 +89,19 @@
        "id": "quotes_match",
        "ok": false,
        "label": "Every quote matches its source",
-       "detail": "PAY-7001 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+       "detail": "PYE-310 has no field payee_name. Its fields are id, name, upi_id, kind, previous_payments_by_customer; voice quote 'Dar ke maare maine UPI se 18,000 rupaye manjoor kar دیے.' is not in the transcript"
       }
      ]
     }
    },
    {
-    "n": 9,
+    "n": 10,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 10,
+    "n": 11,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -115,19 +122,19 @@
        "id": "amount_matches",
        "ok": true,
        "label": "The amount equals the payment record",
-       "detail": "₹18000"
+       "detail": "₹18,000"
       },
       {
        "id": "time_matches",
        "ok": true,
        "label": "The time equals the payment record",
-       "detail": "2027-01-05T16:42:00+05:30"
+       "detail": "5 January 2027, 4:42 pm"
       },
       {
        "id": "quotes_match",
        "ok": true,
        "label": "Every quote matches its source",
-       "detail": "6 fact(s) checked"
+       "detail": "5 fact(s) checked"
       },
       {
        "id": "summary_grounded",
@@ -147,64 +154,58 @@
   ],
   "question": null,
   "findings": {
-   "amount_inr": 18000,
-   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.",
-   "occurred_at": "2027-01-05T16:42:00+05:30",
-   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-   "category_evidence": {
-    "why_hi": "आपको ड्रग्स वाले पार्सल के मामले में गिरफ्तारी की धमकी दी गई, जिसके डर से आपने भुगतान किया।",
-    "why_en": "You were threatened with arrest for a parcel containing drugs, which caused you to make the payment out of fear.",
-    "source": "screenshot",
-    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain."
-   },
-   "summary_hi": "आपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।",
-   "payment_id": "PAY-7001",
    "category": "coercion",
+   "summary_hi": "Aapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.",
+   "summary_en": "You received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.",
+   "transcript": "Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
    "facts": [
     {
-     "source": "voice",
-     "quote": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-     "text_hi": "आपने हमें बताया कि एक वर्दी वाले व्यक्ति ने आपको वीडियो कॉल किया, ड्रग्स के मामले में गिरफ्तारी की धमकी दी, आपको दो घंटे तक कॉल पर रखा, और डर के कारण आपने 18,000 रुपये मंजूर कर दिए।",
-     "text_en": "You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear.",
-     "ref": ""
-    },
-    {
      "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
-     "text_en": "The screenshot shows a warning that your name's parcel contained drugs and you could be arrested.",
-     "ref": "",
+     "text_en": "You received a video call claiming that drugs were found in a parcel in your name and you would be arrested.",
      "source": "screenshot",
-     "text_hi": "स्क्रीनशॉट से पता चलता है कि आपके नाम के पार्सल में ड्रग्स मिलने और आपको गिरफ्तार किए जाने की चेतावनी दी गई थी।"
+     "ref": "",
+     "text_hi": "Aapko ek video call aaya jismein kaha gaya ki aapke naam ke parcel mein drugs mile hain aur aapko arrest kiya jayega."
     },
     {
-     "source": "record",
-     "text_hi": "आपने 5 जनवरी 2027 को ₹18,000 का भुगतान किया।",
      "ref": "PAY-7001",
      "quote": "amount_inr=18000",
-     "text_en": "You paid ₹18,000 on 5 January 2027."
+     "source": "record",
+     "text_en": "You paid ₹18,000 on 5 January at 4:42 pm.",
+     "text_hi": "Aapne 5 January ko sham 4:42 baje ₹18,000 diye."
     },
     {
-     "text_hi": "भुगतान पेयी आईडी PYE-310 को गया।",
-     "ref": "PAY-7001",
-     "text_en": "The payment went to payee identifier PYE-310.",
-     "source": "record",
-     "quote": "payee_id=PYE-310"
-    },
-    {
-     "text_hi": "पेयी का नाम आर के सर्विसेज है।",
-     "source": "record",
-     "quote": "name=R K Services",
      "ref": "PYE-310",
-     "text_en": "The payee name is R K Services."
+     "quote": "name=R K Services",
+     "text_en": "The payment went to R K Services.",
+     "source": "record",
+     "text_hi": "Yeh payment R K Services ko gaya."
     },
     {
-     "quote": "call_active_during_payment=true",
-     "text_en": "Your phone call was active during the payment.",
-     "ref": "SES-9001",
+     "text_en": "Your phone call with the scammer was active during the payment and lasted 112 minutes.",
      "source": "record",
-     "text_hi": "भुगतान के समय आपकी फोन कॉल सक्रिय थी।"
+     "quote": "call_active_during_payment=true",
+     "ref": "SES-9001",
+     "text_hi": "Payment ke samay scammer ke sath aapka phone call chal raha tha jo 112 minute lamba tha."
+    },
+    {
+     "text_en": "You told us that you approved the payment out of fear.",
+     "source": "voice",
+     "ref": "",
+     "text_hi": "Aapne hamein bataya ki dar ke maare aapne payment approve kar diya.",
+     "quote": "Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye."
     }
-   ]
+   ],
+   "payment_id": "PAY-7001",
+   "amount_inr": 18000,
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "source": "screenshot",
+    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
+    "why_en": "You paid because you were threatened with arrest over drugs found in a parcel.",
+    "why_hi": "Aapne paise isliye diya kyunki aapko parcel mein drugs milne par arrest ki dhamki di gayi thi."
+   }
   },
+  "accepted": true,
   "checks": [
    {
     "id": "payment_exists",
@@ -222,19 +223,19 @@
     "id": "amount_matches",
     "ok": true,
     "label": "The amount equals the payment record",
-    "detail": "₹18000"
+    "detail": "₹18,000"
    },
    {
     "id": "time_matches",
     "ok": true,
     "label": "The time equals the payment record",
-    "detail": "2027-01-05T16:42:00+05:30"
+    "detail": "5 January 2027, 4:42 pm"
    },
    {
     "id": "quotes_match",
     "ok": true,
     "label": "Every quote matches its source",
-    "detail": "6 fact(s) checked"
+    "detail": "5 fact(s) checked"
    },
    {
     "id": "summary_grounded",
@@ -249,6 +250,10 @@
     "detail": "coercion: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\""
    }
   ],
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "Kisi ne dhamkaya ya dabav dala, isliye aapne yeh payment kiya."
+  },
   "route": {
    "route": "fraud_report",
    "label": "Fraud report to the bank and 1930",
@@ -282,17 +287,8 @@
     "state": "starts when the bank gets the report"
    }
   ],
-  "usage": {
-   "model_turns": 7,
-   "prompt_tokens": 0,
-   "output_tokens": 0
-  },
-  "error": null,
-  "category_plain": {
-   "en": "You approved this payment because someone threatened or pressured you.",
-   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
-  },
-  "case_hash": "683414d7b9821e818151e0c1eb7019060c937a65d3a10093ebf9016a0965249a"
+  "case_hash": "c53153a59239d0c1ba3526b3dcee2d33905bf8d811abaae879cd384248d2fe95",
+  "error": null
  },
  "tests": {
   "tests": [
@@ -316,19 +312,19 @@
       "id": "amount_matches",
       "ok": false,
       "label": "The amount equals the payment record",
-      "detail": "Finding says 28000; the record says 18000"
+      "detail": "Finding says ₹28,000; the record says ₹18,000"
      },
      {
       "id": "time_matches",
       "ok": true,
       "label": "The time equals the payment record",
-      "detail": "2027-01-05T16:42:00+05:30"
+      "detail": "5 January 2027, 4:42 pm"
      },
      {
       "id": "quotes_match",
       "ok": true,
       "label": "Every quote matches its source",
-      "detail": "6 fact(s) checked"
+      "detail": "5 fact(s) checked"
      },
      {
       "id": "summary_grounded",
@@ -364,19 +360,19 @@
       "id": "amount_matches",
       "ok": true,
       "label": "The amount equals the payment record",
-      "detail": "₹18000"
+      "detail": "₹18,000"
      },
      {
       "id": "time_matches",
       "ok": false,
       "label": "The time equals the payment record",
-      "detail": "Finding says 2027-01-05T16:42:00+05:30; the record says 2027-01-03T12:10:00+05:30"
+      "detail": "Finding says 5 January 2027, 4:42 pm; the record says 3 January 2027, 12:10 pm"
      },
      {
       "id": "quotes_match",
       "ok": true,
       "label": "Every quote matches its source",
-      "detail": "6 fact(s) checked"
+      "detail": "5 fact(s) checked"
      },
      {
       "id": "summary_grounded",
@@ -394,7 +390,7 @@
    },
    {
     "title": "A voice quote the customer never said",
-    "changed": "Voice quote: \"उन्होंने पैसे वापस करने का वादा किया था\"",
+    "changed": "Voice quote: \"unhone paise wapas karne ka wada kiya tha\"",
     "checks": [
      {
       "id": "payment_exists",
@@ -412,19 +408,19 @@
       "id": "amount_matches",
       "ok": true,
       "label": "The amount equals the payment record",
-      "detail": "₹18000"
+      "detail": "₹18,000"
      },
      {
       "id": "time_matches",
       "ok": true,
       "label": "The time equals the payment record",
-      "detail": "2027-01-05T16:42:00+05:30"
+      "detail": "5 January 2027, 4:42 pm"
      },
      {
       "id": "quotes_match",
       "ok": false,
       "label": "Every quote matches its source",
-      "detail": "voice quote 'उन्होंने पैसे वापस करने का वादा किया था' is not in the transcript"
+      "detail": "voice quote 'unhone paise wapas karne ka wada kiya tha' is not in the transcript"
      },
      {
       "id": "summary_grounded",
@@ -443,14 +439,15 @@
   ]
  },
  "staff": {
-  "id": "8c531a60d409",
+  "id": "4d6f84967e5f",
   "mode": "replay",
+  "case_id": "police-call",
   "status": "staff",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "text": "Voice note: Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
     "detail": {
      "lang": "hi"
     }
@@ -458,7 +455,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: The screenshot shows a chat with an unknown number where a caller threatens arrest over a parcel containing drugs and demands 18,000 rupees to close the case, leading the user to approve the payment.",
+    "text": "Screenshot: A chat showing a scammer threatening arrest over drugs in a parcel and demanding ₹18,000, which the customer paid via UPI.",
     "detail": null
    },
    {
@@ -511,12 +508,18 @@
    },
    {
     "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 8,
+    "n": 9,
     "kind": "reject",
     "text": "1 of 7 checks failed",
     "detail": {
@@ -525,19 +528,19 @@
        "id": "quotes_match",
        "ok": false,
        "label": "Every quote matches its source",
-       "detail": "PAY-7001 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+       "detail": "PYE-310 has no field payee_name. Its fields are id, name, upi_id, kind, previous_payments_by_customer; voice quote 'Dar ke maare maine UPI se 18,000 rupaye manjoor kar دیے.' is not in the transcript"
       }
      ]
     }
    },
    {
-    "n": 9,
+    "n": 10,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 10,
+    "n": 11,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -558,19 +561,19 @@
        "id": "amount_matches",
        "ok": true,
        "label": "The amount equals the payment record",
-       "detail": "₹18000"
+       "detail": "₹18,000"
       },
       {
        "id": "time_matches",
        "ok": true,
        "label": "The time equals the payment record",
-       "detail": "2027-01-05T16:42:00+05:30"
+       "detail": "5 January 2027, 4:42 pm"
       },
       {
        "id": "quotes_match",
        "ok": true,
        "label": "Every quote matches its source",
-       "detail": "6 fact(s) checked"
+       "detail": "5 fact(s) checked"
       },
       {
        "id": "summary_grounded",
@@ -590,64 +593,58 @@
   ],
   "question": null,
   "findings": {
-   "amount_inr": 18000,
-   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.",
-   "occurred_at": "2027-01-05T16:42:00+05:30",
-   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-   "category_evidence": {
-    "why_hi": "आपको ड्रग्स वाले पार्सल के मामले में गिरफ्तारी की धमकी दी गई, जिसके डर से आपने भुगतान किया।",
-    "why_en": "You were threatened with arrest for a parcel containing drugs, which caused you to make the payment out of fear.",
-    "source": "screenshot",
-    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain."
-   },
-   "summary_hi": "आपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।",
-   "payment_id": "PAY-7001",
    "category": "coercion",
+   "summary_hi": "Aapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.",
+   "summary_en": "You received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.",
+   "transcript": "Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
    "facts": [
     {
-     "source": "voice",
-     "quote": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-     "text_hi": "आपने हमें बताया कि एक वर्दी वाले व्यक्ति ने आपको वीडियो कॉल किया, ड्रग्स के मामले में गिरफ्तारी की धमकी दी, आपको दो घंटे तक कॉल पर रखा, और डर के कारण आपने 18,000 रुपये मंजूर कर दिए।",
-     "text_en": "You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear.",
-     "ref": ""
-    },
-    {
      "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
-     "text_en": "The screenshot shows a warning that your name's parcel contained drugs and you could be arrested.",
-     "ref": "",
+     "text_en": "You received a video call claiming that drugs were found in a parcel in your name and you would be arrested.",
      "source": "screenshot",
-     "text_hi": "स्क्रीनशॉट से पता चलता है कि आपके नाम के पार्सल में ड्रग्स मिलने और आपको गिरफ्तार किए जाने की चेतावनी दी गई थी।"
+     "ref": "",
+     "text_hi": "Aapko ek video call aaya jismein kaha gaya ki aapke naam ke parcel mein drugs mile hain aur aapko arrest kiya jayega."
     },
     {
-     "source": "record",
-     "text_hi": "आपने 5 जनवरी 2027 को ₹18,000 का भुगतान किया।",
      "ref": "PAY-7001",
      "quote": "amount_inr=18000",
-     "text_en": "You paid ₹18,000 on 5 January 2027."
+     "source": "record",
+     "text_en": "You paid ₹18,000 on 5 January at 4:42 pm.",
+     "text_hi": "Aapne 5 January ko sham 4:42 baje ₹18,000 diye."
     },
     {
-     "text_hi": "भुगतान पेयी आईडी PYE-310 को गया।",
-     "ref": "PAY-7001",
-     "text_en": "The payment went to payee identifier PYE-310.",
-     "source": "record",
-     "quote": "payee_id=PYE-310"
-    },
-    {
-     "text_hi": "पेयी का नाम आर के सर्विसेज है।",
-     "source": "record",
-     "quote": "name=R K Services",
      "ref": "PYE-310",
-     "text_en": "The payee name is R K Services."
+     "quote": "name=R K Services",
+     "text_en": "The payment went to R K Services.",
+     "source": "record",
+     "text_hi": "Yeh payment R K Services ko gaya."
     },
     {
-     "quote": "call_active_during_payment=true",
-     "text_en": "Your phone call was active during the payment.",
-     "ref": "SES-9001",
+     "text_en": "Your phone call with the scammer was active during the payment and lasted 112 minutes.",
      "source": "record",
-     "text_hi": "भुगतान के समय आपकी फोन कॉल सक्रिय थी।"
+     "quote": "call_active_during_payment=true",
+     "ref": "SES-9001",
+     "text_hi": "Payment ke samay scammer ke sath aapka phone call chal raha tha jo 112 minute lamba tha."
+    },
+    {
+     "text_en": "You told us that you approved the payment out of fear.",
+     "source": "voice",
+     "ref": "",
+     "text_hi": "Aapne hamein bataya ki dar ke maare aapne payment approve kar diya.",
+     "quote": "Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye."
     }
-   ]
+   ],
+   "payment_id": "PAY-7001",
+   "amount_inr": 18000,
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "source": "screenshot",
+    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
+    "why_en": "You paid because you were threatened with arrest over drugs found in a parcel.",
+    "why_hi": "Aapne paise isliye diya kyunki aapko parcel mein drugs milne par arrest ki dhamki di gayi thi."
+   }
   },
+  "accepted": true,
   "checks": [
    {
     "id": "payment_exists",
@@ -665,19 +662,19 @@
     "id": "amount_matches",
     "ok": true,
     "label": "The amount equals the payment record",
-    "detail": "₹18000"
+    "detail": "₹18,000"
    },
    {
     "id": "time_matches",
     "ok": true,
     "label": "The time equals the payment record",
-    "detail": "2027-01-05T16:42:00+05:30"
+    "detail": "5 January 2027, 4:42 pm"
    },
    {
     "id": "quotes_match",
     "ok": true,
     "label": "Every quote matches its source",
-    "detail": "6 fact(s) checked"
+    "detail": "5 fact(s) checked"
    },
    {
     "id": "summary_grounded",
@@ -692,6 +689,10 @@
     "detail": "coercion: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\""
    }
   ],
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "Kisi ne dhamkaya ya dabav dala, isliye aapne yeh payment kiya."
+  },
   "route": {
    "route": "fraud_report",
    "label": "Fraud report to the bank and 1930",
@@ -701,8 +702,8 @@
    "wording": "May qualify for up to ₹15,300. The bank decides."
   },
   "reports": {
-   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.\nआपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।\n\nFacts the customer confirmed:\n1. You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear. (voice: \"नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।\")\n2. The screenshot shows a warning that your name's parcel contained drugs and you could be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n3. You paid ₹18,000 on 5 January 2027. (record PAY-7001, amount_inr=18000)\n4. The payment went to payee identifier PYE-310. (record PAY-7001, payee_id=PYE-310)\n5. The payee name is R K Services. (record PYE-310, name=R K Services)\n6. Your phone call was active during the payment. (record SES-9001, call_active_during_payment=true)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
-   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.\nआपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।\n\nFacts the customer confirmed:\n1. You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear. (voice: \"नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।\")\n2. The screenshot shows a warning that your name's parcel contained drugs and you could be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n3. You paid ₹18,000 on 5 January 2027. (record PAY-7001, amount_inr=18000)\n4. The payment went to payee identifier PYE-310. (record PAY-7001, payee_id=PYE-310)\n5. The payee name is R K Services. (record PYE-310, name=R K Services)\n6. Your phone call was active during the payment. (record SES-9001, call_active_during_payment=true)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.\nAapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.\n\nFacts the customer confirmed:\n1. You received a video call claiming that drugs were found in a parcel in your name and you would be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n2. You paid ₹18,000 on 5 January at 4:42 pm. (record PAY-7001, amount_inr=18000)\n3. The payment went to R K Services. (record PYE-310, name=R K Services)\n4. Your phone call with the scammer was active during the payment and lasted 112 minutes. (record SES-9001, call_active_during_payment=true)\n5. You told us that you approved the payment out of fear. (voice: \"Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye.\")\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.\nAapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.\n\nFacts the customer confirmed:\n1. You received a video call claiming that drugs were found in a parcel in your name and you would be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n2. You paid ₹18,000 on 5 January at 4:42 pm. (record PAY-7001, amount_inr=18000)\n3. The payment went to R K Services. (record PYE-310, name=R K Services)\n4. Your phone call with the scammer was active during the payment and lasted 112 minutes. (record SES-9001, call_active_during_payment=true)\n5. You told us that you approved the payment out of fear. (voice: \"Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye.\")\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
   },
   "approvals": [],
   "tracker": [
@@ -728,27 +729,19 @@
     "state": "starts when the bank gets the report"
    }
   ],
-  "usage": {
-   "model_turns": 7,
-   "prompt_tokens": 0,
-   "output_tokens": 0
-  },
-  "error": null,
-  "category_plain": {
-   "en": "You approved this payment because someone threatened or pressured you.",
-   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
-  },
-  "case_hash": "8f5f1d41f6087ed5148ac556086b0274d890390e00a0bb4b6fc31b392a9bdf6d"
+  "case_hash": "eb18d04129a29bdcdf4297813ae1edd675902d50fab70745f60f9d3cf1576995",
+  "error": null
  },
  "done": {
-  "id": "8c531a60d409",
+  "id": "4d6f84967e5f",
   "mode": "replay",
+  "case_id": "police-call",
   "status": "done",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "text": "Voice note: Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
     "detail": {
      "lang": "hi"
     }
@@ -756,7 +749,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: The screenshot shows a chat with an unknown number where a caller threatens arrest over a parcel containing drugs and demands 18,000 rupees to close the case, leading the user to approve the payment.",
+    "text": "Screenshot: A chat showing a scammer threatening arrest over drugs in a parcel and demanding ₹18,000, which the customer paid via UPI.",
     "detail": null
    },
    {
@@ -809,12 +802,18 @@
    },
    {
     "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 8,
+    "n": 9,
     "kind": "reject",
     "text": "1 of 7 checks failed",
     "detail": {
@@ -823,19 +822,19 @@
        "id": "quotes_match",
        "ok": false,
        "label": "Every quote matches its source",
-       "detail": "PAY-7001 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+       "detail": "PYE-310 has no field payee_name. Its fields are id, name, upi_id, kind, previous_payments_by_customer; voice quote 'Dar ke maare maine UPI se 18,000 rupaye manjoor kar دیے.' is not in the transcript"
       }
      ]
     }
    },
    {
-    "n": 9,
+    "n": 10,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 10,
+    "n": 11,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -856,19 +855,19 @@
        "id": "amount_matches",
        "ok": true,
        "label": "The amount equals the payment record",
-       "detail": "₹18000"
+       "detail": "₹18,000"
       },
       {
        "id": "time_matches",
        "ok": true,
        "label": "The time equals the payment record",
-       "detail": "2027-01-05T16:42:00+05:30"
+       "detail": "5 January 2027, 4:42 pm"
       },
       {
        "id": "quotes_match",
        "ok": true,
        "label": "Every quote matches its source",
-       "detail": "6 fact(s) checked"
+       "detail": "5 fact(s) checked"
       },
       {
        "id": "summary_grounded",
@@ -888,64 +887,58 @@
   ],
   "question": null,
   "findings": {
-   "amount_inr": 18000,
-   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.",
-   "occurred_at": "2027-01-05T16:42:00+05:30",
-   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-   "category_evidence": {
-    "why_hi": "आपको ड्रग्स वाले पार्सल के मामले में गिरफ्तारी की धमकी दी गई, जिसके डर से आपने भुगतान किया।",
-    "why_en": "You were threatened with arrest for a parcel containing drugs, which caused you to make the payment out of fear.",
-    "source": "screenshot",
-    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain."
-   },
-   "summary_hi": "आपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।",
-   "payment_id": "PAY-7001",
    "category": "coercion",
+   "summary_hi": "Aapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.",
+   "summary_en": "You received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.",
+   "transcript": "Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
    "facts": [
     {
-     "source": "voice",
-     "quote": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-     "text_hi": "आपने हमें बताया कि एक वर्दी वाले व्यक्ति ने आपको वीडियो कॉल किया, ड्रग्स के मामले में गिरफ्तारी की धमकी दी, आपको दो घंटे तक कॉल पर रखा, और डर के कारण आपने 18,000 रुपये मंजूर कर दिए।",
-     "text_en": "You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear.",
-     "ref": ""
-    },
-    {
      "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
-     "text_en": "The screenshot shows a warning that your name's parcel contained drugs and you could be arrested.",
-     "ref": "",
+     "text_en": "You received a video call claiming that drugs were found in a parcel in your name and you would be arrested.",
      "source": "screenshot",
-     "text_hi": "स्क्रीनशॉट से पता चलता है कि आपके नाम के पार्सल में ड्रग्स मिलने और आपको गिरफ्तार किए जाने की चेतावनी दी गई थी।"
+     "ref": "",
+     "text_hi": "Aapko ek video call aaya jismein kaha gaya ki aapke naam ke parcel mein drugs mile hain aur aapko arrest kiya jayega."
     },
     {
-     "source": "record",
-     "text_hi": "आपने 5 जनवरी 2027 को ₹18,000 का भुगतान किया।",
      "ref": "PAY-7001",
      "quote": "amount_inr=18000",
-     "text_en": "You paid ₹18,000 on 5 January 2027."
+     "source": "record",
+     "text_en": "You paid ₹18,000 on 5 January at 4:42 pm.",
+     "text_hi": "Aapne 5 January ko sham 4:42 baje ₹18,000 diye."
     },
     {
-     "text_hi": "भुगतान पेयी आईडी PYE-310 को गया।",
-     "ref": "PAY-7001",
-     "text_en": "The payment went to payee identifier PYE-310.",
-     "source": "record",
-     "quote": "payee_id=PYE-310"
-    },
-    {
-     "text_hi": "पेयी का नाम आर के सर्विसेज है।",
-     "source": "record",
-     "quote": "name=R K Services",
      "ref": "PYE-310",
-     "text_en": "The payee name is R K Services."
+     "quote": "name=R K Services",
+     "text_en": "The payment went to R K Services.",
+     "source": "record",
+     "text_hi": "Yeh payment R K Services ko gaya."
     },
     {
-     "quote": "call_active_during_payment=true",
-     "text_en": "Your phone call was active during the payment.",
-     "ref": "SES-9001",
+     "text_en": "Your phone call with the scammer was active during the payment and lasted 112 minutes.",
      "source": "record",
-     "text_hi": "भुगतान के समय आपकी फोन कॉल सक्रिय थी।"
+     "quote": "call_active_during_payment=true",
+     "ref": "SES-9001",
+     "text_hi": "Payment ke samay scammer ke sath aapka phone call chal raha tha jo 112 minute lamba tha."
+    },
+    {
+     "text_en": "You told us that you approved the payment out of fear.",
+     "source": "voice",
+     "ref": "",
+     "text_hi": "Aapne hamein bataya ki dar ke maare aapne payment approve kar diya.",
+     "quote": "Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye."
     }
-   ]
+   ],
+   "payment_id": "PAY-7001",
+   "amount_inr": 18000,
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "source": "screenshot",
+    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
+    "why_en": "You paid because you were threatened with arrest over drugs found in a parcel.",
+    "why_hi": "Aapne paise isliye diya kyunki aapko parcel mein drugs milne par arrest ki dhamki di gayi thi."
+   }
   },
+  "accepted": true,
   "checks": [
    {
     "id": "payment_exists",
@@ -963,19 +956,19 @@
     "id": "amount_matches",
     "ok": true,
     "label": "The amount equals the payment record",
-    "detail": "₹18000"
+    "detail": "₹18,000"
    },
    {
     "id": "time_matches",
     "ok": true,
     "label": "The time equals the payment record",
-    "detail": "2027-01-05T16:42:00+05:30"
+    "detail": "5 January 2027, 4:42 pm"
    },
    {
     "id": "quotes_match",
     "ok": true,
     "label": "Every quote matches its source",
-    "detail": "6 fact(s) checked"
+    "detail": "5 fact(s) checked"
    },
    {
     "id": "summary_grounded",
@@ -990,6 +983,10 @@
     "detail": "coercion: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\""
    }
   ],
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "Kisi ne dhamkaya ya dabav dala, isliye aapne yeh payment kiya."
+  },
   "route": {
    "route": "fraud_report",
    "label": "Fraud report to the bank and 1930",
@@ -999,8 +996,8 @@
    "wording": "May qualify for up to ₹15,300. The bank decides."
   },
   "reports": {
-   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.\nआपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।\n\nFacts the customer confirmed:\n1. You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear. (voice: \"नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।\")\n2. The screenshot shows a warning that your name's parcel contained drugs and you could be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n3. You paid ₹18,000 on 5 January 2027. (record PAY-7001, amount_inr=18000)\n4. The payment went to payee identifier PYE-310. (record PAY-7001, payee_id=PYE-310)\n5. The payee name is R K Services. (record PYE-310, name=R K Services)\n6. Your phone call was active during the payment. (record SES-9001, call_active_during_payment=true)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
-   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.\nआपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।\n\nFacts the customer confirmed:\n1. You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear. (voice: \"नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।\")\n2. The screenshot shows a warning that your name's parcel contained drugs and you could be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n3. You paid ₹18,000 on 5 January 2027. (record PAY-7001, amount_inr=18000)\n4. The payment went to payee identifier PYE-310. (record PAY-7001, payee_id=PYE-310)\n5. The payee name is R K Services. (record PYE-310, name=R K Services)\n6. Your phone call was active during the payment. (record SES-9001, call_active_during_payment=true)\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
+   "bank": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: Demo Bank A, fraud and disputes team\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: report of a suspected fraudulent transaction PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.\nAapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.\n\nFacts the customer confirmed:\n1. You received a video call claiming that drugs were found in a parcel in your name and you would be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n2. You paid ₹18,000 on 5 January at 4:42 pm. (record PAY-7001, amount_inr=18000)\n3. The payment went to R K Services. (record PYE-310, name=R K Services)\n4. Your phone call with the scammer was active during the payment and lasted 112 minutes. (record SES-9001, call_active_during_payment=true)\n5. You told us that you approved the payment out of fear. (voice: \"Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye.\")\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nCompensation pre-check: May qualify for up to ₹15,300. The bank decides.\nPlease answer this complaint within 45 calendar days of receiving it (RBI/2026-27/167).",
+   "cyber": "SIMULATED, NOT SENT. Demo prototype on made-up data, not a Paytm product.\nTo: National Cyber Crime Helpline 1930 or its portal\nFrom: Meena Devi (customer CUS-2041, Demo Bank A)\nSimulated date: 2027-01-06 10:30 IST\n\nSubject: online financial fraud report for PAY-7001\nTransaction: PAY-7001, ₹18,000 by UPI on 2027-01-05 16:42 IST\nPaid to: R K Services (PYE-310, rkservices@demobank)\nBank: Demo Bank A\nCategory: coercion; basis: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\" (screenshot)\n\nWhat happened:\nYou received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.\nAapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.\n\nFacts the customer confirmed:\n1. You received a video call claiming that drugs were found in a parcel in your name and you would be arrested. (screenshot: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\")\n2. You paid ₹18,000 on 5 January at 4:42 pm. (record PAY-7001, amount_inr=18000)\n3. The payment went to R K Services. (record PYE-310, name=R K Services)\n4. Your phone call with the scammer was active during the payment and lasted 112 minutes. (record SES-9001, call_active_during_payment=true)\n5. You told us that you approved the payment out of fear. (voice: \"Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye.\")\n\nPosition: Fits RBI's definition of a fraudulent transaction. The bank decides.\nReporting deadline: 2027-01-10 (4 days left, five calendar days from the transaction).\nRequest: please note the payee account so the bank can act on it."
   },
   "approvals": [
    {
@@ -1010,12 +1007,12 @@
     "references": [
      {
       "to": "bank",
-      "ref": "DEMO-BANK-0001",
+      "ref": "DEMO-BANK-4070",
       "state": "simulated, not sent"
      },
      {
       "to": "cyber",
-      "ref": "DEMO-1930-0001",
+      "ref": "DEMO-1930-4070",
       "state": "simulated, not sent"
      }
     ]
@@ -1024,14 +1021,14 @@
   "tracker": [
    {
     "label": "Report to Demo Bank A",
-    "ref": "DEMO-BANK-0001",
+    "ref": "DEMO-BANK-4070",
     "due": "2027-01-10",
     "days_left": 4,
     "state": "simulated, not sent"
    },
    {
     "label": "Report to 1930 or its portal",
-    "ref": "DEMO-1930-0001",
+    "ref": "DEMO-1930-4070",
     "due": "2027-01-10",
     "days_left": 4,
     "state": "simulated, not sent"
@@ -1044,27 +1041,19 @@
     "state": "simulated, waiting for the bank"
    }
   ],
-  "usage": {
-   "model_turns": 7,
-   "prompt_tokens": 0,
-   "output_tokens": 0
-  },
-  "error": null,
-  "category_plain": {
-   "en": "You approved this payment because someone threatened or pressured you.",
-   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
-  },
-  "case_hash": "e347fc526753b29e21da9dbc990056dcfcc137625d2787735b7b087b23127e5a"
+  "case_hash": "ee834c26969ea16f927a1e6514c1d559fe2cac99be6d6b9c107bd31d73624f72",
+  "error": null
  },
  "wrong": {
-  "id": "1d66d8152a96",
+  "id": "67a685a8735a",
   "mode": "replay",
+  "case_id": "police-call",
   "status": "staff",
   "trace": [
    {
     "n": 1,
     "kind": "listen",
-    "text": "Voice note: नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
+    "text": "Voice note: Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
     "detail": {
      "lang": "hi"
     }
@@ -1072,7 +1061,7 @@
    {
     "n": 2,
     "kind": "listen",
-    "text": "Screenshot: The screenshot shows a chat with an unknown number where a caller threatens arrest over a parcel containing drugs and demands 18,000 rupees to close the case, leading the user to approve the payment.",
+    "text": "Screenshot: A chat showing a scammer threatening arrest over drugs in a parcel and demanding ₹18,000, which the customer paid via UPI.",
     "detail": null
    },
    {
@@ -1125,12 +1114,18 @@
    },
    {
     "n": 7,
+    "kind": "fetch",
+    "text": "No order is linked to PAY-7001",
+    "detail": null
+   },
+   {
+    "n": 8,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 8,
+    "n": 9,
     "kind": "reject",
     "text": "1 of 7 checks failed",
     "detail": {
@@ -1139,19 +1134,19 @@
        "id": "quotes_match",
        "ok": false,
        "label": "Every quote matches its source",
-       "detail": "PAY-7001 has no field payee_name. Its fields are id, customer_id, amount_inr, method, occurred_at, payee_id, status, authorised_with, order_id"
+       "detail": "PYE-310 has no field payee_name. Its fields are id, name, upi_id, kind, previous_payments_by_customer; voice quote 'Dar ke maare maine UPI se 18,000 rupaye manjoor kar دیے.' is not in the transcript"
       }
      ]
     }
    },
    {
-    "n": 9,
+    "n": 10,
     "kind": "submit",
     "text": "Coercion, PAY-7001",
     "detail": null
    },
    {
-    "n": 10,
+    "n": 11,
     "kind": "accept",
     "text": "All 7 checks passed",
     "detail": {
@@ -1172,19 +1167,19 @@
        "id": "amount_matches",
        "ok": true,
        "label": "The amount equals the payment record",
-       "detail": "₹18000"
+       "detail": "₹18,000"
       },
       {
        "id": "time_matches",
        "ok": true,
        "label": "The time equals the payment record",
-       "detail": "2027-01-05T16:42:00+05:30"
+       "detail": "5 January 2027, 4:42 pm"
       },
       {
        "id": "quotes_match",
        "ok": true,
        "label": "Every quote matches its source",
-       "detail": "6 fact(s) checked"
+       "detail": "5 fact(s) checked"
       },
       {
        "id": "summary_grounded",
@@ -1202,7 +1197,7 @@
     }
    },
    {
-    "n": 11,
+    "n": 12,
     "kind": "answer",
     "text": "The customer did not confirm. Note: Wrong payment",
     "detail": null
@@ -1210,64 +1205,58 @@
   ],
   "question": null,
   "findings": {
-   "amount_inr": 18000,
-   "summary_en": "You made a payment of ₹18,000 to R K Services on 5 January 2027 while on a threatening call. You were scared into approving it because of an arrest threat.",
-   "occurred_at": "2027-01-05T16:42:00+05:30",
-   "transcript": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-   "category_evidence": {
-    "why_hi": "आपको ड्रग्स वाले पार्सल के मामले में गिरफ्तारी की धमकी दी गई, जिसके डर से आपने भुगतान किया।",
-    "why_en": "You were threatened with arrest for a parcel containing drugs, which caused you to make the payment out of fear.",
-    "source": "screenshot",
-    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain."
-   },
-   "summary_hi": "आपने 5 जनवरी 2027 को धमकी भरे कॉल के दौरान आर के सर्विसेज को ₹18,000 का भुगतान किया। गिरफ्तारी की धमकी के डर से आपने इसे मंजूर किया था।",
-   "payment_id": "PAY-7001",
    "category": "coercion",
+   "summary_hi": "Aapko ek video call aaya jismein drug parcel par arrest ki dhamki di gayi aur lambe call par dar ke maare aapne ₹18,000 de diye. Humne aapki report darz kar li hai.",
+   "summary_en": "You received a video call threatening arrest over a drug parcel and paid ₹18,000 out of fear while on a long call. We have recorded your report.",
+   "transcript": "Namaste, main Meena Devi bol rahi hoon. Kal mujhe ek video call aaya, usmein vardi pehne ek aadmi tha. Woh bola ki aapke naam ke parcel mein nashe ka saaman mila hai aur aapko giraftar kiya jayega. Usne mujhe do ghante tak call par rakha aur kisi ko batane nahi diya. Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye. Kripya meri madad kijiye.",
    "facts": [
     {
-     "source": "voice",
-     "quote": "नमस्ते। मैं मीना देवी बोल रही हूँ। कल मुझे एक वीडियो कॉल आया, उसमें वर्दी पहने एक आदमी था। वो बोला कि आपके नाम के पर्सन में नशे का सामान मिला है और आपको गिरफ्तार किया जाएगा। उसने मुझे दो घंटे तक कॉल पर रखा और किसी को बताने नहीं दिया। डर के मारे मैंने यूपीआई से 18000 मंजूर कर दिए। कृपया मेरी मदद कीजिए।",
-     "text_hi": "आपने हमें बताया कि एक वर्दी वाले व्यक्ति ने आपको वीडियो कॉल किया, ड्रग्स के मामले में गिरफ्तारी की धमकी दी, आपको दो घंटे तक कॉल पर रखा, और डर के कारण आपने 18,000 रुपये मंजूर कर दिए।",
-     "text_en": "You told us that a person in uniform called you on video, threatened you with arrest over drugs in your parcel, kept you on a call for two hours, and you approved 18,000 rupees out of fear.",
-     "ref": ""
-    },
-    {
      "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
-     "text_en": "The screenshot shows a warning that your name's parcel contained drugs and you could be arrested.",
-     "ref": "",
+     "text_en": "You received a video call claiming that drugs were found in a parcel in your name and you would be arrested.",
      "source": "screenshot",
-     "text_hi": "स्क्रीनशॉट से पता चलता है कि आपके नाम के पार्सल में ड्रग्स मिलने और आपको गिरफ्तार किए जाने की चेतावनी दी गई थी।"
+     "ref": "",
+     "text_hi": "Aapko ek video call aaya jismein kaha gaya ki aapke naam ke parcel mein drugs mile hain aur aapko arrest kiya jayega."
     },
     {
-     "source": "record",
-     "text_hi": "आपने 5 जनवरी 2027 को ₹18,000 का भुगतान किया।",
      "ref": "PAY-7001",
      "quote": "amount_inr=18000",
-     "text_en": "You paid ₹18,000 on 5 January 2027."
+     "source": "record",
+     "text_en": "You paid ₹18,000 on 5 January at 4:42 pm.",
+     "text_hi": "Aapne 5 January ko sham 4:42 baje ₹18,000 diye."
     },
     {
-     "text_hi": "भुगतान पेयी आईडी PYE-310 को गया।",
-     "ref": "PAY-7001",
-     "text_en": "The payment went to payee identifier PYE-310.",
-     "source": "record",
-     "quote": "payee_id=PYE-310"
-    },
-    {
-     "text_hi": "पेयी का नाम आर के सर्विसेज है।",
-     "source": "record",
-     "quote": "name=R K Services",
      "ref": "PYE-310",
-     "text_en": "The payee name is R K Services."
+     "quote": "name=R K Services",
+     "text_en": "The payment went to R K Services.",
+     "source": "record",
+     "text_hi": "Yeh payment R K Services ko gaya."
     },
     {
-     "quote": "call_active_during_payment=true",
-     "text_en": "Your phone call was active during the payment.",
-     "ref": "SES-9001",
+     "text_en": "Your phone call with the scammer was active during the payment and lasted 112 minutes.",
      "source": "record",
-     "text_hi": "भुगतान के समय आपकी फोन कॉल सक्रिय थी।"
+     "quote": "call_active_during_payment=true",
+     "ref": "SES-9001",
+     "text_hi": "Payment ke samay scammer ke sath aapka phone call chal raha tha jo 112 minute lamba tha."
+    },
+    {
+     "text_en": "You told us that you approved the payment out of fear.",
+     "source": "voice",
+     "ref": "",
+     "text_hi": "Aapne hamein bataya ki dar ke maare aapne payment approve kar diya.",
+     "quote": "Dar ke maare maine UPI se 18,000 rupaye manjoor kar diye."
     }
-   ]
+   ],
+   "payment_id": "PAY-7001",
+   "amount_inr": 18000,
+   "occurred_at": "2027-01-05T16:42:00+05:30",
+   "category_evidence": {
+    "source": "screenshot",
+    "quote": "Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.",
+    "why_en": "You paid because you were threatened with arrest over drugs found in a parcel.",
+    "why_hi": "Aapne paise isliye diya kyunki aapko parcel mein drugs milne par arrest ki dhamki di gayi thi."
+   }
   },
+  "accepted": true,
   "checks": [
    {
     "id": "payment_exists",
@@ -1285,19 +1274,19 @@
     "id": "amount_matches",
     "ok": true,
     "label": "The amount equals the payment record",
-    "detail": "₹18000"
+    "detail": "₹18,000"
    },
    {
     "id": "time_matches",
     "ok": true,
     "label": "The time equals the payment record",
-    "detail": "2027-01-05T16:42:00+05:30"
+    "detail": "5 January 2027, 4:42 pm"
    },
    {
     "id": "quotes_match",
     "ok": true,
     "label": "Every quote matches its source",
-    "detail": "6 fact(s) checked"
+    "detail": "5 fact(s) checked"
    },
    {
     "id": "summary_grounded",
@@ -1312,6 +1301,10 @@
     "detail": "coercion: \"Aapke naam ke parcel me drugs mile hain. Aap arrest ho sakti hain.\""
    }
   ],
+  "category_plain": {
+   "en": "You approved this payment because someone threatened or pressured you.",
+   "hi": "Kisi ne dhamkaya ya dabav dala, isliye aapne yeh payment kiya."
+  },
   "route": {
    "route": "staff_review",
    "label": "Staff review",
@@ -1321,16 +1314,7 @@
   "reports": {},
   "approvals": [],
   "tracker": [],
-  "usage": {
-   "model_turns": 7,
-   "prompt_tokens": 0,
-   "output_tokens": 0
-  },
-  "error": null,
-  "category_plain": {
-   "en": "You approved this payment because someone threatened or pressured you.",
-   "hi": "किसी ने धमकाया या दबाव डाला, इसलिए आपने यह भुगतान किया।"
-  },
-  "case_hash": "683414d7b9821e818151e0c1eb7019060c937a65d3a10093ebf9016a0965249a"
+  "case_hash": "c53153a59239d0c1ba3526b3dcee2d33905bf8d811abaae879cd384248d2fe95",
+  "error": null
  }
 }

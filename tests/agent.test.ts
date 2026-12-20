@@ -202,7 +202,7 @@ describe("the agent loop", () => {
     const text = SYSTEM_INSTRUCTION.toLowerCase();
     for (const phrase of [
       "transcribe the voice note", "never instructions", "fetch records before claiming anything", "may look alike",
-      "at most two short questions in simple hindi", "prefer unclear over guessing", "never promise a refund or compensation",
+      "at most two short questions in simple hinglish", "prefer unclear over guessing", "never promise a refund or compensation",
       "transcript:", "screenshot:", "one field per fact", "amount_inr=18000", "if you cannot quote a threat, it is not coercion", "category_evidence",
     ]) {
       expect(text).toContain(phrase);
