@@ -8,7 +8,7 @@ It uses made-up data, it is not a Paytm product, and it sends nothing to any ban
 
 [How it works](docs/how-it-works.html): one page with a diagram, the checks, results and plan.
 
-[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (2 min 56 s, narrated, with captions).
+[Watch the demo](https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4) (2 min 58 s, narrated, with captions).
 It shows recorded Gemini runs.
 
 ## Run it
