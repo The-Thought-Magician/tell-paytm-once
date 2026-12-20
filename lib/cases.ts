@@ -8,11 +8,11 @@ export interface SampleLabel {
 }
 
 export const SAMPLES: Record<CaseId, SampleLabel> = {
-  "police-call": { hi: "फ़ोन पर गिरफ़्तारी की धमकी", en: "A call threatened arrest" },
-  "missing-mixer": { hi: "दुकान से सामान नहीं आया", en: "The shop never delivered" },
-  "wrong-transfer": { hi: "ग़लत ट्रांसफ़र, पैसे वापस माँगे", en: "Asked to return a \"mistaken\" transfer" },
+  "police-call": { hi: "Phone par arrest ki dhamki", en: "A call threatened arrest" },
+  "missing-mixer": { hi: "Shop se saaman nahi aaya", en: "The shop never delivered" },
+  "wrong-transfer": { hi: "Galat transfer, paise wapas maange", en: "Asked to return a \"mistaken\" transfer" },
 };
 
-export const OWN: SampleLabel = { hi: "अपनी आवाज़ में बताइए", en: "Tell it in your own voice" };
+export const OWN: SampleLabel = { hi: "Apni awaaz mein bataiye", en: "Tell it in your own voice" };
 
 export const ORDER: CaseId[] = ["police-call", "missing-mixer", "wrong-transfer"];

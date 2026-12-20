@@ -25,7 +25,7 @@ function Option({ on, hi, en, onPick }: { on: boolean; hi: string; en: string; o
         on ? "bg-navy text-white" : "bg-white text-navy hover:bg-tint",
       )}
     >
-      <span lang="hi" className="text-base font-bold leading-[1.6]">{hi}</span>
+      <span lang="hi-Latn" className="text-base font-bold leading-[1.6]">{hi}</span>
       <span lang="en" className="text-sm leading-snug opacity-90">{en}</span>
     </button>
   );
@@ -45,7 +45,7 @@ export function Pick({ config, choice, mode, onChoose, onMode, onRecorded }: Pic
     cn("min-h-11 flex-1 cursor-pointer rounded-md px-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50", on ? "bg-navy text-white" : "text-navy hover:bg-tint");
   return (
     <div className="space-y-3">
-      <Bi hi="कौन-सा मामला भेजना है?" en="Which case should Meena send?" hiClass="font-bold" />
+      <Bi hi="Kaun sa case bhejna hai?" en="Which case should Meena send?" hiClass="font-bold" />
       <div role="radiogroup" aria-label="Which case should Meena send?" className="space-y-1.5">
         {ORDER.map((id) => {
           const label = SAMPLES[id];

@@ -50,13 +50,13 @@ export function Phone({ s, act, visible }: PhoneProps) {
     <div className="flex h-full items-center justify-center bg-tint desk:bg-sky desk:p-3">
       <div className="flex h-full w-full flex-col overflow-hidden bg-tint desk:bg-navy desk:h-[min(640px,100%)] desk:w-auto desk:aspect-[31/64] desk:rounded-[44px] desk:border-[9px] desk:border-navy">
         <div className="hidden items-baseline gap-2 bg-navy px-4 py-2 text-white desk:flex">
-          <p lang="hi" className="text-lg font-bold leading-[1.6]">भुगतान सहायता</p>
+          <p lang="hi-Latn" className="text-lg font-bold leading-[1.6]">Payment madad</p>
           <p lang="en" className="text-sm">Payment help</p>
         </div>
 
         <div ref={scroller} className="smooth flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-tint p-3">
           <Bubble from="bot">
-            <Bi hi="नमस्ते मीना जी। आवाज़ में बताइए क्या हुआ, और स्क्रीनशॉट भेजिए।" en="Hello Meena. Tell us what happened by voice and send a screenshot." />
+            <Bi hi="Namaste Meena ji. Awaaz mein bataiye kya hua, aur screenshot bhejiye." en="Hello Meena. Tell us what happened by voice and send a screenshot." />
           </Bubble>
 
           {s.config === null ? (
@@ -87,7 +87,7 @@ export function Phone({ s, act, visible }: PhoneProps) {
               <>
                 <Bubble from="meena" className="w-[92%]">
                   <p className="mb-1 text-sm font-semibold text-sky">
-                    <span lang="hi">भेजने के लिए तैयार</span> / <span lang="en">Ready to send</span>
+                    <span lang="hi-Latn">Bhejne ke liye ready</span> / <span lang="en">Ready to send</span>
                   </p>
                   <VoiceNote src={media.voice} />
                 </Bubble>
@@ -127,9 +127,9 @@ export function Phone({ s, act, visible }: PhoneProps) {
               {s.wait ? (
                 <Waiting wait={s.wait} own={s.choice === "own"} onRecorded={act.useRecorded} />
               ) : checking ? (
-                <Bi hi="जो मिला, उसकी जाँच हो रही है।" en="Checking what was found." />
+                <Bi hi="Jo mila, uski jaanch ho rahi hai." en="Checking what was found." />
               ) : (
-                <Bi hi="आपके भुगतान के रिकॉर्ड देख रहे हैं।" en="Opening your payment records." />
+                <Bi hi="Aapke payment records dekh rahe hain." en="Opening your payment records." />
               )}
             </Bubble>
           ) : null}
@@ -164,7 +164,7 @@ export function Phone({ s, act, visible }: PhoneProps) {
           {phase === "confirm" && wrong ? (
             <>
               <Bubble from="meena">
-                <Bi hi="कुछ गलत है" en="Something is wrong" />
+                <Bi hi="Kuch galat hai" en="Something is wrong" />
               </Bubble>
               <Bubble from="bot" className="w-[96%]">
                 <WrongForm busy={s.busy} onSend={(note) => act.confirm(false, note)} onBack={() => setWrong(false)} />
@@ -174,13 +174,13 @@ export function Phone({ s, act, visible }: PhoneProps) {
 
           {(phase === "staff" || phase === "done") && !wrongNote ? (
             <Bubble from="meena">
-              <Bi hi="हाँ, यही हुआ" en="Yes, this is right" />
+              <Bi hi="Haan, yahi hua" en="Yes, this is right" />
             </Bubble>
           ) : null}
           {(phase === "staff" || phase === "done") && wrongNote ? (
             <>
               <Bubble from="meena">
-                <Bi hi="कुछ गलत है" en="Something is wrong" />
+                <Bi hi="Kuch galat hai" en="Something is wrong" />
               </Bubble>
               <Bubble from="meena">
                 <p className="text-base leading-snug">{s.note}</p>
@@ -191,16 +191,16 @@ export function Phone({ s, act, visible }: PhoneProps) {
           {phase === "staff" ? (
             <Bubble from="bot">
               {wrongNote ? (
-                <Bi hi="धन्यवाद। एक स्टाफ सदस्य आपकी बात पढ़ेगा। कुछ नहीं भेजा गया।" en="Thank you. A staff member will read your note. Nothing was sent." />
+                <Bi hi="Dhanyavaad. Staff member aapki baat padhega. Kuch bheja nahi gaya." en="Thank you. A staff member will read your note. Nothing was sent." />
               ) : (
-                <Bi hi="धन्यवाद। एक स्टाफ सदस्य आपकी रिपोर्ट देखेगा।" en="Thank you. A staff member will review your report." />
+                <Bi hi="Dhanyavaad. Staff member aapki report dekhega." en="Thank you. A staff member will review your report." />
               )}
             </Bubble>
           ) : null}
           {phase === "done" && run ? (
             <Bubble from="bot">
               {rejected ? (
-                <Bi hi="रिपोर्ट मंज़ूर नहीं हुईं। कुछ नहीं भेजा गया।" en="The reports were not approved. Nothing was sent." />
+                <Bi hi="Reports approve nahi hui. Kuch bheja nahi gaya." en="The reports were not approved. Nothing was sent." />
               ) : (
                 <FinalMessage run={run} />
               )}
@@ -217,7 +217,7 @@ export function Phone({ s, act, visible }: PhoneProps) {
         {phase === "pick" ? (
           <div className="border-t-2 border-navy/10 bg-white p-3">
             <Button size="lg" disabled={!canSend} className="h-auto w-full flex-col gap-0 py-2" onClick={act.start}>
-              <span lang="hi" className="text-lg leading-[1.6]">रिपोर्ट भेजें</span>
+              <span lang="hi-Latn" className="text-lg leading-[1.6]">Report bhejein</span>
               <span lang="en" className="text-sm font-medium leading-snug">Send report</span>
             </Button>
           </div>

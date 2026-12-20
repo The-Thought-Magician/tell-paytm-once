@@ -24,20 +24,20 @@ export function AskForm({ suggested, busy, onSend }: AskProps) {
       }}
     >
       <label htmlFor="reply" className="block text-sm font-bold">
-        <span lang="hi">आपका जवाब</span> / Your reply
+        <span lang="hi-Latn">Aapka jawab</span> / Your reply
       </label>
       <textarea id="reply" rows={3} value={text} onChange={(e) => setText(e.target.value)} className={FIELD} />
       <Button type="submit" disabled={busy || !text.trim()} className="w-full">
-        <span lang="hi">जवाब भेजें</span> / Send reply
+        <span lang="hi-Latn">Jawab bhejein</span> / Send reply
       </Button>
     </form>
   );
 }
 
 const CHIPS = [
-  { hi: "रकम गलत", en: "The amount is wrong" },
-  { hi: "भुगतान गलत", en: "It is the wrong payment" },
-  { hi: "बात गलत समझी", en: "The story is wrong" },
+  { hi: "Amount galat hai", en: "The amount is wrong" },
+  { hi: "Payment galat hai", en: "It is the wrong payment" },
+  { hi: "Baat galat samjhi", en: "The story is wrong" },
 ];
 
 interface WrongProps {
@@ -59,7 +59,7 @@ export function WrongForm({ busy, onSend, onBack }: WrongProps) {
         if (note) onSend(note);
       }}
     >
-      <Bi hi="ठीक है। बताइए क्या गलत है।" en="Pick what is wrong, or write it." />
+      <Bi hi="Theek hai. Bataiye kya galat hai." en="Pick what is wrong, or write it." />
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="What is wrong">
         {CHIPS.map((c) => (
           <button
@@ -69,12 +69,12 @@ export function WrongForm({ busy, onSend, onBack }: WrongProps) {
             onClick={() => toggle(c.en)}
             className={cn("min-h-11 cursor-pointer rounded-lg border-2 border-navy px-2.5 text-left text-sm font-bold leading-tight", picked.includes(c.en) ? "bg-navy text-white" : "bg-white text-navy")}
           >
-            <span lang="hi">{c.hi}</span> / {c.en}
+            <span lang="hi-Latn">{c.hi}</span> / {c.en}
           </button>
         ))}
       </div>
       <label htmlFor="wrong-note" className="block text-sm font-bold">
-        <span lang="hi">अपने शब्दों में लिखिए</span> / Write it in your words
+        <span lang="hi-Latn">Apne shabdon mein likhiye</span> / Write it in your words
       </label>
       <textarea id="wrong-note" rows={3} value={text} onChange={(e) => setText(e.target.value)} className={FIELD} />
       <div className="flex gap-2">
@@ -82,7 +82,7 @@ export function WrongForm({ busy, onSend, onBack }: WrongProps) {
           Back
         </Button>
         <Button type="submit" disabled={busy || !note} className="flex-1">
-          <span lang="hi">भेजें</span> / Send
+          <span lang="hi-Latn">Bhejein</span> / Send
         </Button>
       </div>
     </form>

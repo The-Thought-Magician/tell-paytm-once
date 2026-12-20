@@ -63,7 +63,7 @@ export function VoiceNote({ src, transcript }: VoiceNoteProps) {
           </p>
           {words.length > 11 ? (
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-11 cursor-pointer text-sm font-bold text-sky underline underline-offset-4">
-              {open ? "कम दिखाएँ / Show less" : "पूरा पढ़ें / Read all"}
+              {open ? "Kam dikhayein / Show less" : "Poora padhein / Read all"}
             </button>
           ) : null}
         </>

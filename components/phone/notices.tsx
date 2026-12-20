@@ -14,7 +14,7 @@ export function Waiting({ wait, own, onRecorded }: { wait: WaitNote; own: boolea
   const left = Math.max(0, Math.ceil(wait.seconds - (now - wait.at) / 1000));
   return (
     <div className="space-y-2">
-      <Bi hi={`Gemini अभी व्यस्त है। ${left} सेकंड में फिर कोशिश होगी।`} en={`Gemini is busy, trying again in ${left} seconds.`} />
+      <Bi hi={`Gemini abhi busy hai. ${left} second mein phir try hoga.`} en={`Gemini is busy, trying again in ${left} seconds.`} />
       <Button variant="outline" onClick={onRecorded} className="h-auto w-full py-2">
         {own ? "Use a recorded sample instead" : "Switch to the recorded run"}
       </Button>
@@ -32,7 +32,7 @@ export function Trouble({ problem, onRetry, onRecorded }: TroubleProps) {
   const noLive = problem.code === "live_limit" || problem.code === "live_off";
   return (
     <div role="alert" className="space-y-2">
-      <Bi hi="कुछ गड़बड़ हुई।" en="Something went wrong." hiClass="font-bold" />
+      <Bi hi="Kuch gadbad ho gayi." en="Something went wrong." hiClass="font-bold" />
       <p className="text-base font-bold leading-snug">{problem.message}</p>
       <div className="flex flex-col gap-1.5">
         {noLive ? (
