@@ -8,8 +8,8 @@ export function Screenshot({ src }: { src: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt="The screenshot Meena sent. Tap to enlarge." className="h-24 w-[68px] shrink-0 rounded-lg border-2 border-white/50 object-cover object-top" />
           <span>
-            <span lang="hi" className="block text-base font-semibold leading-[1.7]">
-              स्क्रीनशॉट, बड़ा देखें
+            <span lang="hi-Latn" className="block text-base font-semibold leading-[1.7]">
+              Screenshot, bada dekhein
             </span>
             <span className="block text-sm leading-snug opacity-85">Screenshot, tap to enlarge</span>
           </span>

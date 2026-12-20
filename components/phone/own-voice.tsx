@@ -47,7 +47,7 @@ export function OwnVoice({ own, onChange }: OwnVoiceProps) {
 
   return (
     <div className="space-y-3">
-      <Bi hi="सिर्फ़ मीना के बनावटी भुगतान ही इस ऐप को पता हैं।" en="This app only knows Meena's made-up payments. Speak about those." />
+      <Bi hi="Yeh app sirf Meena ke made-up payments jaanta hai." en="This app only knows Meena's made-up payments. Speak about those." />
 
       <div className="flex items-center gap-3">
         <button
@@ -94,7 +94,7 @@ export function OwnVoice({ own, onChange }: OwnVoiceProps) {
 
       <input ref={imageFile} type="file" accept="image/*" hidden aria-label="Choose a screenshot" onChange={(e) => void pickImage(e.target.files?.[0])} />
       <Button variant="outline" onClick={() => imageFile.current?.click()} className="w-full bg-white">
-        <ImagePlus aria-hidden className="size-5" /> <span lang="hi">स्क्रीनशॉट चुनिए</span> / Choose a screenshot
+        <ImagePlus aria-hidden className="size-5" /> <span lang="hi-Latn">Screenshot chuniye</span> / Choose a screenshot
       </Button>
       {own.image ? (
         // eslint-disable-next-line @next/next/no-img-element

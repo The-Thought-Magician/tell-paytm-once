@@ -1,5 +1,4 @@
 const EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
 
 function parts(iso: string): { y: string; m: number; d: number } {
   const [y, m, d] = iso.slice(0, 10).split("-");
@@ -17,7 +16,7 @@ export function dayEn(iso: string): string {
 
 export function dayHi(iso: string): string {
   const { y, m, d } = parts(iso);
-  return `${d} ${HI[m]} ${y}`;
+  return `${d} ${EN[m]} ${y}`;
 }
 
 export function clock(iso: string): string {

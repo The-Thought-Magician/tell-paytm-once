@@ -6,7 +6,7 @@ export function ReportView({ text }: { text: string }) {
       {parseReport(text).map((b, i) => {
         if (b.kind === "banner") return <p key={i} className="rounded-lg bg-tint px-3 py-2 text-sm font-bold">{b.text}</p>;
         if (b.kind === "heading") return <h4 key={i} className="pt-1 text-base font-extrabold">{b.text}</h4>;
-        if (b.kind === "para") return <p key={i} lang={/[ऀ-ॿ]/.test(b.text) ? "hi" : "en"}>{b.text}</p>;
+        if (b.kind === "para") return <p key={i}>{b.text}</p>;
         if (b.kind === "list") {
           return (
             <ol key={i} className="list-decimal space-y-1.5 pl-6">
