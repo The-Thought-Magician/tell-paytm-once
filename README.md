@@ -101,6 +101,30 @@ npm run evaluate -- 5 police-call          # one case
 npm run record -- police-call              # needs a key; rewrites that case's replay.json if the checks pass
 ```
 
+## Plan
+
+These are proposals; the pilot, its targets and the budget match the submitted pitch.
+
+**First 30 days.**
+Find a sponsor in risk or customer care and one partner bank's fraud desk.
+Run the AI offline on 200 closed cases with personal details removed, and go ahead only if it picks the right payment and category in at least 9 of 10 and code catches every wrong amount, time or record.
+Agree with the bank whether a report sent through Paytm counts as notice from the customer, and add a consent screen in line with the DPDP Act.
+
+**Six-week pilot.**
+One partner bank, Hindi and English, 500 scam complaints.
+Weeks 1 and 2 run in shadow to measure today's baseline; weeks 3 to 6 run live, with staff approving every report.
+One metric: the share of cases with both bank and 1930 references within 24 hours of first contact.
+The target is 70%; below 50% we stop.
+Budget about ₹12 lakh (estimate).
+
+**Months 4 to 12.**
+More partner banks, then direct filing to 1930 with I4C.
+More languages after Hindi and English, and a call-in option for people who would rather talk.
+Target: 30% of Paytm's estimated scam cases by month 12 (about 40,000), and 60% by month 24.
+
+**Measured all year.**
+Cases reported to both bank and 1930 within five days, how often code rejects the AI and staff overrule it, and customers who stay after a scam.
+
 ## Limits
 
 - Code can prove that an amount, a time or a record field is right. It cannot prove that the AI understood the story, so the customer confirms it.
