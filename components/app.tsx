@@ -31,7 +31,7 @@ function announce(s: Session, phase: Phase): string {
   if (s.claimsShown > 0 && s.claims) return `A false claim was stopped: ${s.claims[s.claimsShown - 1].title}.`;
   const last = s.shown.at(-1);
   if (!last) return "";
-  if (last.kind === "reject") return `Findings stopped: ${checksOf(last).filter((c) => !c.ok).map(plainFailure).join(" ")}`;
+  if (last.kind === "reject") return `${s.shown.filter((x) => x.kind === "reject").length > 1 ? "Another" : "First"} answer rejected: ${checksOf(last).filter((c) => !c.ok).map(plainFailure).join(" ")}`;
   if (last.kind === "accept") return `${s.passed} of ${s.total} checks passed.`;
   return last.kind === "fetch" ? `Record opened: ${last.text}.` : "";
 }

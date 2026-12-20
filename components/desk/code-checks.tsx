@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
-import { Check, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { checksOf } from "@/lib/desk";
@@ -20,14 +21,13 @@ interface CodeChecksProps {
   onFool: () => void;
 }
 
-function Passed({ children }: { children: React.ReactNode }) {
+const ORDINAL = ["First", "Second", "Third", "Fourth", "Fifth"];
+
+function Tick() {
   return (
-    <li className="flex min-h-9 items-center gap-3 rounded-lg bg-white px-3 py-0.5 text-navy">
-      <motion.span initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 18 }} className="grid size-6 shrink-0 place-items-center rounded-full bg-ok text-white">
-        <Check aria-hidden className="size-4" strokeWidth={3.5} />
-      </motion.span>
-      <span className="text-base font-bold leading-snug">{children}</span>
-    </li>
+    <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-ok text-white">
+      <Check className="size-3.5" strokeWidth={3.5} />
+    </span>
   );
 }
 
@@ -35,92 +35,117 @@ function failedOf(item: TraceItem): CheckResult[] {
   return checksOf(item).filter((c) => !c.ok);
 }
 
-function Stopped({ failed }: { failed: CheckResult[] }) {
+function Rejected({ n, reasons, fresh }: { n: number; reasons: string[]; fresh: boolean }) {
   return (
-    <motion.div role="alert" initial={{ opacity: 0, x: 0 }} animate={{ opacity: 1, x: [0, -10, 10, -7, 7, -3, 0] }} transition={{ duration: 0.55 }} className="mt-3 rounded-lg bg-alarm px-4 py-3 text-white">
-      <p className="text-2xl font-extrabold leading-tight">Stopped</p>
-      <ul className="mt-1 space-y-1">
-        {failed.map((c) => (
-          <li key={c.id} className="text-lg font-bold leading-snug">
-            {plainFailure(c)}
-          </li>
-        ))}
-      </ul>
+    <motion.div
+      role={fresh ? "alert" : undefined}
+      initial={fresh ? { opacity: 0 } : false}
+      animate={fresh ? { opacity: 1, x: [0, -10, 10, -7, 7, -3, 0] } : undefined}
+      transition={{ duration: 0.55 }}
+      className="rounded-xl bg-alarm px-5 py-4 text-white"
+    >
+      <p className="text-xl font-semibold leading-snug">
+        {ORDINAL[n] ?? `Answer ${n + 1}`} answer rejected: {reasons[0]}
+      </p>
+      {reasons.slice(1).map((r) => (
+        <p key={r} className="mt-1 text-base leading-snug text-white/90">
+          {r}
+        </p>
+      ))}
     </motion.div>
   );
 }
 
 export function CodeChecks({ shown, run, ids, passed, total, cleared, fooling, busy, onFool }: CodeChecksProps) {
+  const [open, setOpen] = useState(false);
   const rejects = shown.filter((t) => t.kind === "reject");
   const latest = shown.at(-1);
   const accepted = shown.some((t) => t.kind === "accept");
   const stoppedNow = !accepted && latest?.kind === "reject" ? failedOf(latest) : [];
   const failIds = new Set(stoppedNow.map((c) => c.id));
   const done = Math.min(passed, total);
+  const folded = cleared && !fooling;
+
+  const rows = (
+    <ol id="check-rows" className="space-y-2">
+      {ids.map((id, i) => {
+        const ok = i < done;
+        const bad = failIds.has(id);
+        return (
+          <li key={id} className={cn("flex items-center gap-3 text-base leading-snug", !ok && !bad && stoppedNow.length > 0 && "opacity-50")}>
+            {ok ? (
+              <Tick />
+            ) : bad ? (
+              <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-alarm text-white">
+                <X className="size-3.5" strokeWidth={3.5} />
+              </span>
+            ) : (
+              <span aria-hidden className="size-5 shrink-0 rounded-full border-2 border-navy/30" />
+            )}
+            <span className={bad ? "font-medium text-alarm" : ""}>
+              {checkLabel({ id, ok, label: id, detail: "" })}
+              {bad ? <span className="sr-only">, failed</span> : null}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
 
   return (
-    <section aria-labelledby="checks-h" className="on-navy rounded-2xl bg-navy px-4 pb-4 text-white desk:px-5">
-      <div className="sticky top-0 z-10 -mx-4 flex items-end justify-between gap-4 rounded-t-2xl bg-navy px-4 pb-1 pt-4 desk:-mx-5 desk:px-5">
+    <section aria-labelledby="checks-h" className="space-y-4">
+      <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 id="checks-h" className="text-2xl font-extrabold leading-tight desk:text-3xl">
+          <h2 id="checks-h" className="text-xl font-semibold leading-tight">
             Code checks
           </h2>
-          <p className="text-sm text-white/85">Plain code, not AI, checks every finding.</p>
+          <p className="mt-1 text-sm text-navy/70">Plain code, not AI, checks every finding.</p>
         </div>
-        <p className="fig shrink-0 text-5xl desk:text-6xl" aria-label={`${done} of ${total} passed`}>
+        <p className="fig shrink-0 text-5xl" aria-label={`${done} of ${total} passed`}>
           {done}
-          <span className="ml-1 text-2xl font-bold">of {total}</span>
+          <span className="ml-1.5 text-xl font-semibold">of {total}</span>
         </p>
       </div>
 
-      {stoppedNow.length > 0 ? <Stopped failed={stoppedNow} /> : null}
-      {rejects
-        .filter((r) => !(r === latest && !accepted))
-        .map((r, i) => (
-          <p key={r.n} className="mt-3 flex min-h-9 items-center rounded-lg bg-alarm px-3 py-1 text-sm font-bold leading-snug text-white">
-            Findings {i + 1} stopped: {failedOf(r).map(plainFailure)[0] ?? r.text}
-          </p>
-        ))}
+      {rejects.map((r, i) => (
+        <Rejected key={r.n} n={i} reasons={failedOf(r).map(plainFailure).length > 0 ? failedOf(r).map(plainFailure) : [r.text]} fresh={r === latest && !accepted} />
+      ))}
       {run?.status === "failed" ? (
-        <p role="alert" className="mt-3 rounded-lg bg-alarm px-4 py-3 text-lg font-bold leading-snug text-white">
+        <p role="alert" className="rounded-xl bg-alarm px-5 py-4 text-lg font-medium leading-snug text-white">
           The run stopped: {run.error ?? "it did not finish."}
         </p>
       ) : null}
 
       {fooling ? (
-        <ul className="mt-2">
-          <Passed>All {total} checks passed on the findings Meena sees</Passed>
-        </ul>
+        <p className="flex items-center gap-3 text-base font-medium text-ok">
+          <Tick />
+          All {total} checks passed on the findings Meena sees
+        </p>
+      ) : folded ? (
+        <div>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="check-rows"
+            onClick={() => setOpen((o) => !o)}
+            className="flex min-h-11 cursor-pointer items-center gap-3 text-left text-lg font-medium text-ok"
+          >
+            <Tick />
+            All {total} checks passed
+            <ChevronDown aria-hidden className={cn("size-5 transition-transform motion-reduce:transition-none", open && "rotate-180")} />
+          </button>
+          {open ? <div className="mt-2">{rows}</div> : null}
+        </div>
       ) : (
-        <ol className="mt-2 space-y-1">
-          {ids.map((id, i) =>
-            i < done ? (
-              <Passed key={id}>{checkLabel({ id, ok: true, label: id, detail: "" })}</Passed>
-            ) : (
-              <li key={id} className={cn("flex min-h-9 items-center gap-3 rounded-lg px-3 py-0.5", failIds.has(id) ? "bg-alarm" : "bg-white/10", stoppedNow.length > 0 && !failIds.has(id) && "opacity-60")}>
-                {failIds.has(id) ? (
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-alarm">
-                    <X aria-hidden className="size-4" strokeWidth={3.5} />
-                  </span>
-                ) : (
-                  <span aria-hidden className="size-6 shrink-0 rounded-full border-2 border-white/60" />
-                )}
-                <span className="text-base font-semibold leading-snug">
-                  {checkLabel({ id, ok: false, label: id, detail: "" })}
-                  {failIds.has(id) ? <span className="sr-only">, failed</span> : null}
-                </span>
-              </li>
-            ),
-          )}
-        </ol>
+        rows
       )}
 
       {cleared && !fooling ? (
-        <div className="mt-3">
-          <Button variant="inverse" size="lg" disabled={busy} className="w-full" onClick={onFool}>
+        <div className="pt-1">
+          <Button variant="outline" disabled={busy} onClick={onFool}>
             Try to fool the checks
           </Button>
-          <p className="mt-1 text-sm text-white/85">Send three false claims and watch the checks stop them.</p>
+          <p className="mt-2 text-sm text-navy/70">Send three false claims and watch the checks stop them.</p>
         </div>
       ) : null}
     </section>
