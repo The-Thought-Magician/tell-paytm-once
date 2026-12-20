@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Tell Paytm once works</title>
+<meta name="claude:search" content="An explainer of Tell Paytm once, a hackathon prototype that turns a scam victim's voice note and screenshot into bank and 1930 cybercrime reports. A flow diagram shows the AI investigating with read-only tools, plain code checking every claim and rejecting wrong answers, the customer confirming and staff approving. Lists the three demo cases, the seven checks, safety limits, results and the tech stack, like a product architecture overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#00b4f0,#0b3a63);--navy:light-dark(#00246b,#e8f1ff);--bg:light-dark(#ffffff,#071833);--panel:light-dark(#e9f7fd,#0c2347);--soft:light-dark(#3d5487,#a9bde0);--red:light-dark(#d92b20,#ff6b5e);--green:light-dark(#0b7a4b,#4fd39a);--box:light-dark(#ffffff,#0f2b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Anek Devanagari",Hind,sans-serif;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 18px}
+h3{font-size:18px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-underline-offset:4px}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lede{font-size:19px;font-weight:500}
+.small{font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--navy);color:var(--bg);font-weight:600;text-decoration:none}
+.links a+a{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+.nav a{font-weight:600}
+figure{margin:0}
+svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;margin-top:8px}
+.alt{background:var(--panel)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+.big{font-size:clamp(40px,5vw,56px);line-height:1}
+.stats p{color:var(--soft);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
+.case{background:var(--box);border-radius:14px;padding:20px}
+.case .amt{font-family:"Anek Devanagari",sans-serif;font-weight:700;font-size:34px;line-height:1}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;margin:8px 0}
+.fraud{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.shop{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.case p{font-size:15px;color:var(--soft);margin:0}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.checks li::before{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.rej{background:var(--red);color:#fff;border-radius:12px;padding:16px 20px;font-weight:600;margin-top:20px}
+.rej span{display:block;font-weight:400;font-size:14px;opacity:.9}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--navy) 18%,transparent);vertical-align:top}
+th{font-weight:600}
+td:first-child{font-weight:600}
+code{font-size:15px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band hero"><div class="wrap">
+<div>
+<h1>Scammed? Tell Paytm once.</h1>
+<p class="lede">One voice note and a screenshot become a complete fraud report, ready for the bank and the 1930 helpline while the five-day window is still open.</p>
+<p><b>AI investigates. Code checks. People approve.</b></p>
+<div class="links"><a href="https://github.com/The-Thought-Magician/tell-paytm-once">Code on GitHub</a><a href="https://github.com/The-Thought-Magician/tell-paytm-once/raw/main/demo/Tell-Paytm-Once-Demo.mp4">Demo video, 2:49</a></div>
+<nav class="nav"><a href="#why">Why</a><a href="#cases">Cases</a><a href="#checks">Checks</a><a href="#safety">Safety</a><a href="#stack">Tech stack</a><a href="#plan">Plan</a></nav>
+<p class="small" style="margin-top:14px">Team Shadow Monarch. Hackathon prototype on made-up data. Not a Paytm product; nothing is sent to a bank or 1930.</p>
+</div>
+<figure>
+<svg viewBox="0 0 780 470" role="img" aria-label="Voice note and screenshot go to the Gemini agent, which opens records with read-only tools and submits findings; code checks reject wrong findings back to the agent; accepted findings go to the customer to confirm and staff to approve, producing bank and 1930 reports.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--navy)"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker>
+</defs>
+<g font-family="Hind,sans-serif" fill="var(--navy)">
+<!-- phone input -->
+<rect x="20" y="40" width="130" height="230" rx="22" fill="var(--box)" stroke="var(--navy)" stroke-width="5"/>
+<rect x="36" y="78" width="98" height="40" rx="10" fill="var(--navy)"/>
+<g stroke="var(--bg)" stroke-width="3" stroke-linecap="round"><path d="M56 92v12M64 88v20M72 94v8M80 86v24M88 92v12M96 89v18M104 94v8M112 90v16"/></g>
+<rect x="56" y="128" width="78" height="66" rx="8" fill="var(--panel)" stroke="var(--navy)" stroke-width="1.5"/>
+<g stroke="var(--soft)" stroke-width="3" stroke-linecap="round"><path d="M64 142h40M64 154h58M64 166h34M64 178h50"/></g>
+<text x="85" y="226" text-anchor="middle" font-size="13" font-weight="600">voice note</text>
+<text x="85" y="243" text-anchor="middle" font-size="13" font-weight="600">+ screenshot</text>
+<text x="85" y="26" text-anchor="middle" font-size="15" font-weight="600">Meena's phone</text>
+<!-- agent -->
+<rect x="230" y="70" width="170" height="96" rx="14" fill="var(--navy)"/>
+<text x="315" y="108" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">Gemini agent</text>
+<text x="315" y="130" text-anchor="middle" font-size="13" fill="var(--bg)">listens, reads, decides</text>
+<text x="315" y="147" text-anchor="middle" font-size="13" fill="var(--bg)">which records to open</text>
+<!-- records -->
+<g fill="var(--box)" stroke="var(--navy)" stroke-width="2">
+<rect x="236" y="248" width="158" height="120" rx="10"/>
+</g>
+<text x="315" y="272" text-anchor="middle" font-size="14" font-weight="600">Records, read-only</text>
+<g font-size="12" fill="var(--soft)"><text x="252" y="295">payments · payees</text><text x="252" y="314">app sessions · orders</text><text x="252" y="333">ask_customer (max 2)</text><text x="252" y="352">submit_findings</text></g>
+<!-- checks -->
+<rect x="470" y="70" width="150" height="96" rx="14" fill="var(--box)" stroke="var(--navy)" stroke-width="2.5"/>
+<text x="545" y="104" text-anchor="middle" font-size="17" font-weight="600">7 code checks</text>
+<text x="545" y="126" text-anchor="middle" font-size="13" fill="var(--soft)">plain TypeScript,</text>
+<text x="545" y="143" text-anchor="middle" font-size="13" fill="var(--soft)">no AI</text>
+<!-- confirm / approve / reports -->
+<rect x="470" y="236" width="150" height="54" rx="12" fill="var(--box)" stroke="var(--green)" stroke-width="2.5"/>
+<text x="545" y="259" text-anchor="middle" font-size="14" font-weight="600">Meena confirms</text>
+<text x="545" y="277" text-anchor="middle" font-size="12" fill="var(--soft)">summary in Hinglish</text>
+<rect x="470" y="318" width="150" height="54" rx="12" fill="var(--box)" stroke="var(--green)" stroke-width="2.5"/>
+<text x="545" y="341" text-anchor="middle" font-size="14" font-weight="600">Staff approve</text>
+<text x="545" y="359" text-anchor="middle" font-size="12" fill="var(--soft)">reads both reports</text>
+<g fill="var(--box)" stroke="var(--navy)" stroke-width="2">
+<path d="M672 230h70l20 20v74h-90z"/><path d="M682 348h70l20 20v74h-90z"/>
+</g>
+<text x="707" y="280" text-anchor="middle" font-size="14" font-weight="600">Bank</text><text x="707" y="298" text-anchor="middle" font-size="12" fill="var(--soft)">report</text>
+<text x="717" y="398" text-anchor="middle" font-size="14" font-weight="600">1930</text><text x="717" y="416" text-anchor="middle" font-size="12" fill="var(--soft)">report</text>
+<!-- arrows -->
+<g fill="none" stroke-width="2.5">
+<path d="M150 118H224" stroke="var(--navy)" marker-end="url(#a)"/>
+<path d="M300 166V242" stroke="var(--navy)" marker-end="url(#a)"/>
+<path d="M330 242V172" stroke="var(--navy)" marker-end="url(#a)"/>
+<path d="M400 100H464" stroke="var(--navy)" marker-end="url(#a)"/>
+<path d="M545 70C545 20 330 18 320 64" stroke="var(--red)" stroke-width="3.5" marker-end="url(#r)"/>
+<path d="M545 166V230" stroke="var(--green)" stroke-width="3" marker-end="url(#g)"/>
+<path d="M545 290V312" stroke="var(--green)" stroke-width="3" marker-end="url(#g)"/>
+<path d="M620 345C645 345 650 290 666 284" stroke="var(--green)" stroke-width="3" marker-end="url(#g)"/>
+<path d="M620 352C650 360 655 395 676 398" stroke="var(--green)" stroke-width="3" marker-end="url(#g)"/>
+</g>
+<text x="187" y="108" text-anchor="middle" font-size="12">sends</text>
+<text x="288" y="210" text-anchor="end" font-size="12">opens</text>
+<text x="432" y="90" text-anchor="middle" font-size="12">findings</text>
+<text x="432" y="14" text-anchor="middle" font-size="13" font-weight="600" fill="var(--navy)">rejected: exact reason sent back, max 3 times</text>
+<text x="555" y="204" font-size="12" font-weight="600" fill="var(--green)">all pass</text>
+<text x="390" y="420" text-anchor="middle" font-size="13" fill="var(--soft)">Nothing moves past the checks, Meena or the staff member without their yes.</text>
+</g>
+</svg>
+<figcaption>The AI does the investigating; plain code decides whether its answer is true to the records.</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="why"><div class="wrap">
+<h2>Why it matters now</h2>
+<div class="stats">
+<div><div class="big">85%</div><p>of a small fraud loss, up to ₹25,000, that RBI rules let a bank pay back for frauds from 1 January 2027 (RBI/2026-27/167).</p></div>
+<div><div class="big">5 days</div><p>to report to both the bank and 1930. Miss it and the compensation is gone.</p></div>
+<div><div class="big">16.3 lakh</div><p>UPI fraud cases worth ₹1,226 crore reported in FY26 up to 15 March (Ministry of Finance).</p></div>
+<div><div class="big">1 note</div><p>replaces three separate reports: the app, the bank and 1930.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cases"><div class="wrap">
+<h2>Three cases, one voice note each</h2>
+<div class="grid" id="cases-list"></div>
+<p class="small" style="margin-top:16px">All people, payments and records are made up.</p>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap two">
+<div>
+<h2>The seven checks</h2>
+<ol class="checks" id="check-list"></ol>
+</div>
+<div>
+<h2>Code catches the AI</h2>
+<p>In the police-call case, the AI's first answer took the payee's name from the wrong record. The checks rejected it with the exact reason, the AI fixed it, and all seven passed.</p>
+<div class="rej">First answer rejected: the AI took the payee's name from the wrong record. PYE-310 does not hold it.<span>Shown on the staff desk, then folded into "All 7 checks passed".</span></div>
+<h3 style="margin-top:28px">Try to fool the checks</h3>
+<p>One button feeds the checks three lies: a wrong amount (₹28,000 for ₹18,000), a look-alike payment the AI never opened, and a quote Meena never said. Code stops all three.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="safety"><div class="wrap">
+<h2>Safety and limits</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>What</th><th>How</th></tr></thead>
+<tbody id="safe"></tbody></table></div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Results</h2>
+<div class="stats">
+<div><div class="big">15 / 15</div><p>live Gemini runs right: each of the three cases run five times (<code>npm run evaluate -- 5</code>). Our own test cases, so not a general accuracy claim.</p></div>
+<div><div class="big">176</div><p>vitest tests pass, including snapshot tests of every screen state and a contract test of the agent prompt.</p></div>
+<div><div class="big">3</div><p>recorded Gemini runs replayed in the demo, so it never depends on venue Wi-Fi. Live mode calls Gemini for real.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="stack"><div class="wrap">
+<h2>Tech stack</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Part</th><th>Built with</th></tr></thead>
+<tbody id="st"></tbody></table></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>The plan</h2>
+<div class="stats">
+<div><div class="big">30 days</div><p>One sponsor and one partner bank. Run the AI on 200 closed cases; go ahead only at 9 in 10 right.</p></div>
+<div><div class="big">6 weeks</div><p>Pilot with 500 complaints in Hindi and English. Target 70% with bank and 1930 references within 24 hours; below 50% we stop.</p></div>
+<div><div class="big">Year 1</div><p>More banks, direct filing with I4C, more languages. Handle 30% of Paytm's estimated scam cases, about 40,000.</p></div>
+</div>
+<p class="small" style="margin-top:16px">Targets and the ₹12 lakh pilot budget are proposals.</p>
+</div></section>
+
+<footer class="band alt"><div class="wrap">Written from the project's code and README. Source: github.com/The-Thought-Magician/tell-paytm-once</div></footer>
+
+<script>{
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cases=[
+['A call threatened arrest','₹18,000','Coercion → fraud report','fraud','A man in uniform video-called Meena, threatened arrest over a drug parcel and kept messaging on WhatsApp. She paid while on a 112-minute call. Fits RBI\'s definition; the bank decides.'],
+['The shop never delivered','₹18,000','Merchant dispute → refund request','shop','A mixer-grinder that never came. Two ₹18,000 payments look alike; her story tells the AI which one, and that it\'s a shop dispute, not fraud.'],
+['Asked to return a "mistaken" transfer','₹9,500','Deception → fraud report, with a note','fraud','A stranger said he sent money by mistake, and she sent it back. Both reports are prepared, noting RBI\'s definition may not clearly cover it.']];
+document.getElementById('cases-list').innerHTML=cases.map(([t,a,r,k,p])=>`<div class="case"><h3>${esc(t)}</h3><div class="amt">${esc(a)}</div><span class="tag ${k}">${esc(r)}</span><p>${esc(p)}</p></div>`).join('');
+const checks=['The payment exists','The AI actually opened every record it cites','The amount matches the payment record','The time matches the payment record','Every quote appears word for word in her transcript','The summary claims no more than the records show','The category is backed by what she said or showed'];
+document.getElementById('check-list').innerHTML=checks.map(c=>`<li>${esc(c)}</li>`).join('');
+const safe=[
+['Read-only AI','The agent\'s tools only fetch records. Max 10 turns, 2 questions to the customer, 3 rejections.'],
+['Routing by rules','Code maps the category to a route: coercion or stolen credentials → fraud report; deception → fraud report with a caveat; merchant dispute → refund request; unclear → a person reads it.'],
+['People decide','Meena confirms her summary; a staff member approves before reports are final. We never promise a refund. The bank decides.'],
+['Password gate','Signed HttpOnly cookie for 7 days; 10 wrong tries in 10 minutes and that address waits.'],
+['No database','Each run is a signed token that expires in 2 hours; the server keeps nothing.'],
+['Cost caps','Live Gemini runs: 12 a day, 30 an hour, 2 at once.'],
+['Case fingerprint','A SHA-256 hash of the case, which changes if anything is edited.']];
+document.getElementById('safe').innerHTML=safe.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+const st=[
+['Web app','Next.js 16 (App Router), React 19, TypeScript, Tailwind 4'],
+['UI parts','Radix UI, motion, wavesurfer.js for the voice-note waveform, lucide-react icons; Hind and Anek Devanagari fonts'],
+['AI','Google Gemini gemini-3.5-flash-lite, server-side only; takes audio and image directly, transcribes in Hinglish'],
+['Engine','About 2,000 lines in lib/engine: agent loop, tool calls, checks, rules, report writer, replay'],
+['Hosting','Vercel, Mumbai region (bom1), behind a password'],
+['Tests','vitest (176 tests), snapshot fixtures, live score script, Playwright screenshots']];
+document.getElementById('st').innerHTML=st.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+}</script>
+</body></html>
